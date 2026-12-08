@@ -302,7 +302,7 @@ const MUBES_DATA = {
 
   // Rundown Sidang Interaktif
   rundown: [
-    { id: 1, waktu: "08.00–08.45", durasi: "45 Menit", sesi: "Registrasi & Verifikasi Internal", badge: "Pleno Terbuka", uraian: "Registrasi kehadiran seluruh panitia dan pengurus internal Kabinet Artha Jayana serta coffee break pagi.", pic: "Kestari & Keamanan" },
+    { id: 1, waktu: "08.00–08.45", durasi: "45 Menit", sesi: "Registrasi & Verifikasi Internal", badge: "Pleno Terbuka", uraian: "Registrasi kehadiran seluruh panitia dan pengurus internal Kabinet Artha Jayana serta coffee break pagi.", pic: "Sekretaris, Acara & Humas" },
     { id: 2, waktu: "08.45–09.05", durasi: "20 Menit", sesi: "Upacara Pembukaan", badge: "Seremonial", uraian: "Menyanyikan Lagu Kebangsaan Indonesia Raya, Mars Telkom University, Hymne HIPMI & Mars HIPMI.", pic: "Sie Acara & Dirigen" },
     { id: 3, waktu: "09.05–09.15", durasi: "10 Menit", sesi: "Laporan Ketua Pelaksana", badge: "Laporan", uraian: "Laporan kesiapan sidang dan pertanggungjawaban kepanitiaan oleh Yossika Putra Erlangga.", pic: "Ketua Pelaksana" },
     { id: 4, waktu: "09.15–09.30", durasi: "15 Menit", sesi: "Sambutan Ketua Umum HIPMI", badge: "Pidato", uraian: "Pidato refleksi kepengurusan satu periode oleh Raden Aurel Aditya Kusumawaningyun.", pic: "Ketua Umum" },
@@ -343,28 +343,18 @@ const MUBES_DATA = {
     divisi: [
       {
         namaDivisi: "Acara & Persidangan",
-        koordinator: "Muhammad Firdaus Ardiansyah (PO - 109082500126)",
-        anggota: ["Siska Yulianti (KK)", "Putri Rahma Wati (PO)"],
+        koordinator: "Aulia Nurussyifa / Syifa (KK - 104062500045)",
+        anggota: ["Finsa Annisa (IB)", "Almas Mustika Putri Ramadhani (Enterprise)"],
         tugas: [
           "Memandu alur persidangan pleno MUBES, pembahasan LPJ, dan draf tata tertib persidangan",
-          "Menyiapkan konsideran ketetapan sidang dan berita acara pengesahan hasil MUBES",
-          "Mendampingi Presidium Sidang Sementara dan Presidium Sidang Tetap"
-        ]
-      },
-      {
-        namaDivisi: "Registrasi, Kestari & Keanggotaan",
-        koordinator: "Cindy Dwi Cahyaningsih (KK - 104062500012)",
-        anggota: ["Aulia Nurussyifa / Syifa (KK)", "Hanif Fathur Rohman (KK)"],
-        tugas: [
-          "Mengelola meja registrasi presensi dan verifikasi daftar hadir seluruh panitia & pengurus internal",
-          "Menghitung dan memastikan ketercapaian kuorum sah persidangan pleno MUBES",
-          "Mengarsipkan tanda terima berkas draf LPJ, notulensi persidangan, dan presensi resmi"
+          "Mengelola registrasi presensi internal, verifikasi kuorum sah, dan mendampingi Presidium Sidang",
+          "Menyiapkan konsideran ketetapan sidang serta berita acara pengesahan hasil MUBES bersama Sekretaris"
         ]
       },
       {
         namaDivisi: "Perlengkapan & Logistik",
-        koordinator: "Nayaka Shafwan Bagas Adi Prasetyo (IB - 102092400031)",
-        anggota: ["Syahda Nur Lathifah (Enterprise)"],
+        koordinator: "Hanif Fathur Rohman (KK - 104062400132)",
+        anggota: ["Nayaka Shafwan Bagas Adi Prasetyo (IB)", "Muhammad Firdaus Ardiansyah (PO)"],
         tugas: [
           "Menyiapkan tata ruang Kelas Connecting, meja presidium, palu sidang resmi, dan sound system",
           "Pemasangan banner/backdrop MUBES dan tata letak proyektor atau layar kelas",
@@ -373,8 +363,8 @@ const MUBES_DATA = {
       },
       {
         namaDivisi: "Konsumsi & Hospitality",
-        koordinator: "Almas Mustika Putri Ramadhani (Enterprise - 104062400069)",
-        anggota: ["Finsa Annisa (IB)"],
+        koordinator: "Putri Rahma Wati (PO - 103112400138)",
+        anggota: ["Syahda Nur Lathifah (Enterprise)"],
         tugas: [
           "Pengadaan dan distribusi kotak makan siang untuk keseluruhan panitia & pengurus internal",
           "Penyediaan coffee break, snack box, dan konsumsi presidium sidang",
@@ -383,8 +373,8 @@ const MUBES_DATA = {
       },
       {
         namaDivisi: "Humas, Protokoler & Keamanan",
-        koordinator: "Nefiesta Fatmaidy Udiya / Nafiesta (Harex - 104062500091)",
-        anggota: [],
+        koordinator: "Cindy Dwi Cahyaningsih (KK - 104062500012)",
+        anggota: ["Nefiesta Fatmaidy Udiya / Nafiesta (Harex)"],
         tugas: [
           "Pengurusan surat peminjaman Ruang Kelas Connecting & sarana prasarana ke Kemahasiswaan/Sarpras",
           "Koordinasi undangan internal pengurus & panitia (tanpa mengundang atasan eksternal luar)",
@@ -402,7 +392,7 @@ const MUBES_DATA = {
         ]
       },
       {
-        namaDivisi: "Media Kreatif & Dokumentasi (Medkraf)",
+        namaDivisi: "Media Kreatif & Dokumentasi (PDD / Medkraf)",
         koordinator: "M. Devfan Adefrid Sutopo / Defvan (Medcraf - 104062500115)",
         anggota: ["Najla Azizah Daniel (Medcraf)", "Zahra Primanda Shafira / Fira (Medcraf)"],
         tugas: [
@@ -611,9 +601,9 @@ const MUBES_DATA = {
     ],
     inventory: [
       { id: "INV-01", item: "Backdrop Panggung Fleksi 3x2 Meter", divisi: "medkraf", jumlah: "1 Buah", pic: "M. Devfan Adefrid Sutopo", status: "Desain siap", catatan: "Menunggu konfirmasi tanggal acara sebelum cetak." },
-      { id: "INV-02", item: "Palu Sidang & Meja Presidium", divisi: "po", jumlah: "1 Set", pic: "Nayaka Shafwan Bagas", status: "Perlu pinjam sarpras", catatan: "Koordinasi peminjaman aset kampus/sekretariat." },
-      { id: "INV-03", item: "Nasi Kotak Makan Siang Peserta & Tamu", divisi: "enterprise", jumlah: "51 Kotak", pic: "Almas Mustika Putri R.", status: "Survey vendor", catatan: "Estimasi Rp 10.000/kotak (Perlu konfirmasi kuota)." },
-      { id: "INV-04", item: "Air Mineral Galon Refill & Botol Presidium", divisi: "enterprise", jumlah: "1 Paket", pic: "Finsa Annisa", status: "Terencana", catatan: "2 galon refill + 1 dus botol." },
+      { id: "INV-02", item: "Palu Sidang & Meja Presidium", divisi: "po", jumlah: "1 Set", pic: "Hanif Fathur Rohman", status: "Perlu pinjam sarpras", catatan: "Koordinasi peminjaman aset kampus/sekretariat." },
+      { id: "INV-03", item: "Nasi Kotak Makan Siang Peserta & Tamu", divisi: "enterprise", jumlah: "51 Kotak", pic: "Putri Rahma Wati", status: "Survey vendor", catatan: "Estimasi Rp 10.000/kotak (Perlu konfirmasi kuota)." },
+      { id: "INV-04", item: "Air Mineral Galon Refill & Botol Presidium", divisi: "enterprise", jumlah: "1 Paket", pic: "Syahda Nur Lathifah", status: "Terencana", catatan: "2 galon refill + 1 dus botol." },
       { id: "INV-05", item: "Mic Wireless & Baterai Cadangan", divisi: "ti", jumlah: "4 Unit", pic: "Azaila Dwi Putri F.", status: "Cek kelas", catatan: "Verifikasi sound system Ruang Kelas Connecting saat gladi bersih." },
       { id: "INV-06", item: "Kertas HVS, Map Berkas Konsideran & ATK", divisi: "kaderisasi", jumlah: "1 Paket", pic: "Salumita Ardiana", status: "Terencana", catatan: "Untuk presensi, draf tatib, dan berita acara." }
     ],
@@ -635,14 +625,14 @@ const MUBES_DATA = {
     ],
     // Phase 3: Data Eksekusi Hari-H MUBES (Simulasi / Template Operasional)
     readinessChecklist: [
-      { id: "CHK-01", kategori: "Ruangan & Kelas", item: "Konfirmasi izin pemakaian Ruang Kelas Connecting & layout kursi seluruh panitia/pengurus", pic: "Nayaka Shafwan Bagas & Nafiesta", status: "Proses", catatan: "Tanggal fix: Sabtu, 19 Desember 2026." },
+      { id: "CHK-01", kategori: "Ruangan & Kelas", item: "Konfirmasi izin pemakaian Ruang Kelas Connecting & layout kursi seluruh panitia/pengurus", pic: "Hanif Fathur Rohman & Cindy Dwi Cahyaningsih", status: "Proses", catatan: "Tanggal fix: Sabtu, 19 Desember 2026." },
       { id: "CHK-02", kategori: "Ruangan & Kelas", item: "Pemasangan backdrop 3x2M & penunjuk arah Ruang Kelas Connecting", pic: "M. Devfan Adefrid Sutopo", status: "Belum Siap", catatan: "Desain mencantumkan tanggal 19 Des 2026." },
       { id: "CHK-03", kategori: "Audio Visual & TI", item: "Uji coba proyektor/layar kelas, kabel HDMI cadangan, dan mic wireless", pic: "Azaila Dwi Putri Fajarwati", status: "Belum Siap", catatan: "Dilaksanakan saat gladi bersih 18 Des 2026." },
       { id: "CHK-04", kategori: "Audio Visual & TI", item: "Kesiapan terminal listrik & UPS operator layar sidang di Kelas Connecting", pic: "Perkap & TI", status: "Proses", catatan: "Cek stop kontak ruang kelas." },
       { id: "CHK-05", kategori: "Persidangan & Dokumen", item: "Palu sidang, map presidium, draf Tatib, dan berkas konsideran", pic: "Salumita Ardiana", status: "Siap", catatan: "Template konsideran sudah disiapkan." },
-      { id: "CHK-06", kategori: "Registrasi & Keamanan", item: "Meja registrasi, daftar hadir keseluruhan panitia & pengurus internal, kotak P3K", pic: "Cindy Dwi Cahyaningsih", status: "Proses", catatan: "Hitung total pasti peserta internal." },
-      { id: "CHK-07", kategori: "Konsumsi & Hospitality", item: "Konfirmasi vendor kotak makan siang (tiba 1 jam sebelum ISHOMA) & 2 galon air", pic: "Almas Mustika Putri R.", status: "Proses", catatan: "Sesuaikan jumlah kotak dengan total isi panitia/pengurus." },
-      { id: "CHK-08", kategori: "Undangan Internal", item: "Distribusi jadwal fix 19 Des 2026 & lokasi Kelas Connecting ke seluruh panitia/pengurus (tanpa atasan eksternal)", pic: "Nefiesta Fatmaidy Udiya", status: "Proses", catatan: "Acara internal; fokus pengurusan surat izin ruang." }
+      { id: "CHK-06", kategori: "Registrasi & Keamanan", item: "Meja registrasi, daftar hadir keseluruhan panitia & pengurus internal, kotak P3K", pic: "Cindy Dwi Cahyaningsih & Aulia Nurussyifa", status: "Proses", catatan: "Hitung total pasti peserta internal." },
+      { id: "CHK-07", kategori: "Konsumsi & Hospitality", item: "Konfirmasi vendor kotak makan siang (tiba 1 jam sebelum ISHOMA) & 2 galon air", pic: "Putri Rahma Wati & Syahda Nur Lathifah", status: "Proses", catatan: "Sesuaikan jumlah kotak dengan total isi panitia/pengurus." },
+      { id: "CHK-08", kategori: "Undangan Internal", item: "Distribusi jadwal fix 19 Des 2026 & lokasi Kelas Connecting ke seluruh panitia/pengurus (tanpa atasan eksternal)", pic: "Cindy Dwi Cahyaningsih & Nefiesta", status: "Proses", catatan: "Acara internal; fokus pengurusan surat izin ruang." }
     ],
     issuesDecisions: [
       { id: "ISS-01", waktu: "2026-12-08", kategori: "Data Master", isu: "Perbedaan periode (2025/2026 vs 2026/2027) dan target peserta (51 vs 120)", urgensi: "Tinggi", pic: "Ketua Pelaksana & Sekretaris", keputusan: "Dibahas & dikunci pada rapat 9 Desember 2026", status: "Terbuka" },
@@ -740,10 +730,10 @@ const MUBES_DATA = {
         nama: "Konsumsi & Hospitality",
         grupWa: "Konsumsi",
         icon: "utensils",
-        koordinator: "Almas Mustika Putri Ramadhani (104062400069)",
-        anggota: ["Finsa Annisa"],
+        koordinator: "Putri Rahma Wati (103112400138)",
+        anggota: ["Syahda Nur Lathifah"],
         fokusUtama: "Mengurus survei vendor makanan, pencocokan jumlah pasti keseluruhan panitia dan pengurus internal, pengadaan makan siang, serta air minum di Kelas Connecting.",
-        koordinasiLintas: "Konfirmasi angka pasti kepala internal (panitia dan pengurus) dengan Kestari & Ketua Pelaksana; ajukan pencairan dana ke Bendahara; koordinasi area taruh makanan dengan Perkap.",
+        koordinasiLintas: "Konfirmasi angka pasti kepala internal (panitia dan pengurus) dengan Acara, Humas & Ketua Pelaksana; ajukan pencairan dana ke Bendahara; koordinasi area taruh makanan dengan Perkap.",
         checklistPersiapan: [
           { id: "KNS 1", tugas: "Kunci jumlah pasti porsi makan (keseluruhan isi panitia & pengurus internal; est. awal 51 kotak)", target: "13 Des 2026", estBiaya: "Konfirmasi RAB", selesai: false },
           { id: "KNS 2", tugas: "Survei & sampling minimal 2 sampai 3 vendor katering sekitar kampus (menu halal, harga est. Rp 10.000 per kotak)", target: "15 Des 2026", estBiaya: "Est. Rp 510.000", selesai: false },
@@ -758,8 +748,8 @@ const MUBES_DATA = {
         nama: "Perlengkapan & Logistik (Perkap)",
         grupWa: "PERKAP MUBES 2026",
         icon: "wrench",
-        koordinator: "Nayaka Shafwan Bagas Adi Prasetyo (102092400031)",
-        anggota: ["Syahda Nur Lathifah"],
+        koordinator: "Hanif Fathur Rohman (104062400132)",
+        anggota: ["Nayaka Shafwan Bagas Adi Prasetyo", "Muhammad Firdaus Ardiansyah"],
         fokusUtama: "Menyiapkan seluruh perlengkapan fisik Ruang Kelas Connecting, tata letak meja dan kursi sidang, palu sidang, kabel listrik, dan kebersihan setelah acara.",
         koordinasiLintas: "Serahkan daftar barang pinjaman kampus ke Humas untuk dimasukkan ke surat peminjaman Ruang Kelas Connecting; koordinasi backdrop dengan PDD dan tes proyektor mic dengan TI.",
         checklistPersiapan: [
@@ -776,15 +766,15 @@ const MUBES_DATA = {
         nama: "Acara & Persidangan",
         grupWa: "ACARA MUBES 2026",
         icon: "calendar-check",
-        koordinator: "Muhammad Firdaus Ardiansyah (109082500126)",
-        anggota: ["Siska Yulianti", "Putri Rahma Wati"],
-        fokusUtama: "Menyusun rundown teknis detail tiap sesi untuk forum internal (tanpa sambutan atasan eksternal dan tanpa pemilihan umum), menyiapkan Tatib, Sidang Komisi, dan Ketetapan MUBES.",
-        koordinasiLintas: "Berikan rundown final ke Konsumsi (jam ISHOMA), ke Humas (info jadwal internal ke seluruh panitia), dan ke PDD & TI (urutan audio & slide sidang).",
+        koordinator: "Aulia Nurussyifa / Syifa (104062500045)",
+        anggota: ["Finsa Annisa", "Almas Mustika Putri Ramadhani"],
+        fokusUtama: "Menyusun rundown teknis detail tiap sesi untuk forum internal (tanpa sambutan atasan eksternal dan tanpa pemilihan umum), mengelola registrasi & kuorum, serta menyiapkan Tatib, Sidang Komisi, dan Ketetapan MUBES.",
+        koordinasiLintas: "Berikan rundown final ke Konsumsi (jam ISHOMA), ke Humas (info jadwal internal ke seluruh panitia), dan ke PDD & TI (urutan audio & slide sidang); koordinasi arsip presensi & berita acara dengan Sekretaris.",
         checklistPersiapan: [
           { id: "ACR 1", tugas: "Finalisasi Rundown Teknis 19 Des 2026 (Pembukaan Internal, Pleno I Tatib, Pleno II LPJ, Pleno III Komisi, Pleno IV Ketetapan)", target: "14 Des 2026", estBiaya: "Rp 0", selesai: false },
           { id: "ACR 2", tugas: "Tunjuk & briefing MC, Dirigen (Indonesia Raya, Mars Tel U, Hymne & Mars HIPMI), Pembaca Doa, dan Timekeeper", target: "15 Des 2026", estBiaya: "Rp 0", selesai: false },
           { id: "ACR 3", tugas: "Siapkan Cue Card MC, Draf Tata Tertib Persidangan, dan bahan Sidang Komisi A, B, C bersama SC & PO", target: "16 Des 2026", estBiaya: "Rp 80.000 (Cetak Draf)", selesai: false },
-          { id: "ACR 4", tugas: "Siapkan naskah Konsideran Ketetapan MUBES, Berita Acara, dan tunjuk Presidium Sidang Sementara", target: "17 Des 2026", estBiaya: "Rp 30.000 (Map & ATK)", selesai: false },
+          { id: "ACR 4", tugas: "Siapkan naskah Konsideran Ketetapan MUBES, Berita Acara, form presensi/kuorum internal, dan tunjuk Presidium Sidang Sementara", target: "17 Des 2026", estBiaya: "Rp 30.000 (Map & ATK)", selesai: false },
           { id: "ACR 5", tugas: "Pimpin Gladi Bersih 18 Des bersama seluruh pengisi acara, operator TI, dan Perkap di Kelas Connecting", target: "18 Des 2026", estBiaya: "Rp 0", selesai: false }
         ]
       },
@@ -794,32 +784,16 @@ const MUBES_DATA = {
         nama: "Humas, Perizinan & Keamanan",
         grupWa: "HUMAS MUBES 2026",
         icon: "megaphone",
-        koordinator: "Nefiesta Fatmaidy Udiya / Nafiesta (104062500091)",
-        anggota: [],
+        koordinator: "Cindy Dwi Cahyaningsih (104062500012)",
+        anggota: ["Nefiesta Fatmaidy Udiya / Nafiesta"],
         fokusUtama: "Mengurus surat peminjaman Ruang Kelas Connecting & sarana ke kampus, menyampaikan info internal ke keseluruhan panitia & pengurus (tidak mengundang atasan eksternal luar), serta menjaga keamanan & P3K.",
         koordinasiLintas: "Minta daftar alat pinjaman dari Perkap untuk surat Sarpras; pastikan pengumuman tanggal 19 Des 2026 & lokasi Kelas Connecting tersampaikan ke seluruh anggota internal.",
         checklistPersiapan: [
           { id: "HMS 1", tugas: "Ajukan Surat Peminjaman Ruang Kelas Connecting & Peralatan ke Kemahasiswaan atau Sarpras bersama Sekretaris", target: "10 s.d. 12 Des 2026", estBiaya: "Rp 0", selesai: false },
           { id: "HMS 2", tugas: "Distribusikan surat pengumuman jadwal resmi (Sabtu, 19 Des 2026 di Kelas Connecting) ke seluruh panitia & pengurus internal (tanpa tamu atasan eksternal)", target: "13 Des 2026", estBiaya: "Rp 0", selesai: false },
-          { id: "HMS 3", tugas: "Konfirmasi ulang daftar kehadiran internal agar Konsumsi & Kestari mendapat angka pasti", target: "16 Des 2026", estBiaya: "Rp 0", selesai: false },
+          { id: "HMS 3", tugas: "Konfirmasi ulang daftar kehadiran internal agar Konsumsi & Acara mendapat angka pasti kuorum & porsi makan", target: "16 Des 2026", estBiaya: "Rp 0", selesai: false },
           { id: "HMS 4", tugas: "Koordinasi izin penggunaan ruangan pada hari Sabtu (19 Des) dengan pihak gedung & keamanan kampus", target: "16 Des 2026", estBiaya: "Rp 0", selesai: false },
           { id: "HMS 5", tugas: "Siapkan kotak P3K (obat maag, minyak kayu putih, plester, P3K standar) & pengawasan akses pintu Kelas Connecting", target: "18 Des 2026", estBiaya: "Pos Operasional", selesai: false }
-        ]
-      },
-      {
-        id: "kestari",
-        kode: "KESTARI",
-        nama: "Registrasi, Kestari & Keanggotaan",
-        grupWa: "Kesekretariatan & Registrasi",
-        icon: "clipboard-check",
-        koordinator: "Cindy Dwi Cahyaningsih (104062500012)",
-        anggota: ["Aulia Nurussyifa / Syifa", "Hanif Fathur Rohman"],
-        fokusUtama: "Mengelola daftar hadir keseluruhan isi panitia & pengurus internal, meja registrasi, penghitungan kuorum persidangan, dan pengarsipan berkas LPJ & notulensi.",
-        koordinasiLintas: "Berikan jumlah pasti peserta internal terverifikasi ke Konsumsi dan Acara; koordinasi arsip surat berita acara dengan Sekretaris Panitia.",
-        checklistPersiapan: [
-          { id: "KST 1", tugas: "Verifikasi daftar nama keseluruhan panitia & pengurus internal untuk presensi & kuorum", target: "14 Des 2026", estBiaya: "Rp 0", selesai: false },
-          { id: "KST 2", tugas: "Siapkan form presensi fisik atau QR registrasi, rekap kuorum sidang, dan tanda terima berkas LPJ", target: "17 Des 2026", estBiaya: "Rp 0", selesai: false },
-          { id: "KST 3", tugas: "Siapkan meja registrasi di pintu masuk Kelas Connecting beserta ID card & alat tulis", target: "18 & 19 Des 2026", estBiaya: "Rp 0", selesai: false }
         ]
       },
       {

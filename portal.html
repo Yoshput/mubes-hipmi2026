@@ -499,7 +499,6 @@
           <button type="button" class="role-chip" onclick="openPanitiaGuide('perkap')"><i data-lucide="wrench" style="width:14px;height:14px;"></i> Perkap</button>
           <button type="button" class="role-chip" onclick="openPanitiaGuide('acara')"><i data-lucide="calendar-check" style="width:14px;height:14px;"></i> Acara</button>
           <button type="button" class="role-chip" onclick="openPanitiaGuide('humas')"><i data-lucide="megaphone" style="width:14px;height:14px;"></i> Humas</button>
-          <button type="button" class="role-chip" onclick="openPanitiaGuide('kestari')"><i data-lucide="clipboard-check" style="width:14px;height:14px;"></i> Kestari</button>
           <button type="button" class="role-chip" onclick="openPanitiaGuide('ti')"><i data-lucide="monitor" style="width:14px;height:14px;"></i> TI &amp; AV</button>
           <a href="sidang.html" class="role-chip" style="background:var(--text-primary); color:#FFF; border-color:var(--text-primary); text-decoration:none;"><i data-lucide="tv" style="width:14px;height:14px;"></i> Layar Sidang Proyektor</a>
         </div>
@@ -512,7 +511,7 @@
           <h2 style="font-size:1.05rem; font-weight:800; letter-spacing:-0.015em;">Arahan Persiapan 5 Divisi Utama Panitia (Untuk Rapat)</h2>
           <p style="font-size:0.8rem; color:var(--text-secondary);">Klik divisi di bawah ini agar tiap panitia langsung tahu apa yang harus disiapkan mulai sekarang.</p>
         </div>
-        <button class="btn" onclick="openPanitiaGuide('pdd')">Lihat Semua 7 Divisi Panitia &rarr;</button>
+        <button class="btn" onclick="openPanitiaGuide('pdd')">Lihat Semua 6 Divisi Panitia &rarr;</button>
       </div>
       <div class="panitia-spotlight-grid" id="dashPanitiaSpotlight"></div>
 
@@ -550,11 +549,11 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Arahan Persiapan Panitia &amp; Workspace Divisi</h1>
-          <p class="page-sub">Panduan kerja konkret untuk panitia penyelenggara (PDD, Konsumsi, Perkap, Acara, Humas, Kestari, TI) serta 9 Departemen Kabinet.</p>
+          <p class="page-sub">Panduan kerja konkret untuk panitia penyelenggara (PDD, Konsumsi, Perkap, Acara, Humas, TI) serta 9 Departemen Kabinet.</p>
         </div>
         <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
           <div class="sheet-tabs" style="margin-bottom:0; border-bottom:none; padding-bottom:0;" id="divModeTabs">
-            <button type="button" class="sheet-tab active" data-dmode="panitia" onclick="switchDivWorkspaceMode('panitia')">Panitia Acara (5+2 Divisi)</button>
+            <button type="button" class="sheet-tab active" data-dmode="panitia" onclick="switchDivWorkspaceMode('panitia')">Panitia Acara (5+1 Divisi)</button>
             <button type="button" class="sheet-tab" data-dmode="kabinet" onclick="switchDivWorkspaceMode('kabinet')">9 Departemen Kabinet (LPJ)</button>
           </div>
           <select id="panitiaSelector" onchange="renderMyDivision()"></select>
@@ -1278,62 +1277,6 @@
       saveState(`Update ${taskId} (${field} -> ${value})`);
       document.getElementById('btnUndo').disabled = false;
       renderMyDivision();
-    }
-
-    function togglePanitiaChecklist(pid, idx, checked) {
-      const pg = appState.panitiaGuide.find(g => g.id === pid);
-      if (!pg || !pg.checklistPersiapan[idx]) return;
-      pg.checklistPersiapan[idx].selesai = checked;
-      saveState(`Checklist ${pg.kode} (${pg.checklistPersiapan[idx].id} -> ${checked ? 'Siap' : 'Belum'})`);
-      renderMyDivision();
-      renderDashboard();
-    }
-
-    function addPanitiaChecklist(pid) {
-      const pg = appState.panitiaGuide.find(g => g.id === pid);
-      const tugas = document.getElementById('newPanitiaItemText').value.trim();
-      const target = document.getElementById('newPanitiaTarget').value.trim() || 'Segera';
-      const estBiaya = document.getElementById('newPanitiaCost').value.trim() || '-';
-      if (!pg || !tugas) return alert('Isi rincian persiapan terlebih dahulu.');
-      pg.checklistPersiapan.push({
-        id: pg.kode + '-' + (pg.checklistPersiapan.length + 1),
-        tugas, target, estBiaya, selesai: false
-      });
-      saveState(`Tambah arahan ${pg.kode}: ${tugas}`);
-      renderMyDivision();
-      renderDashboard();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-    }
-
-    function copyPanitiaBriefWA(pid) {
-      const pg = appState.panitiaGuide.find(g => g.id === pid);
-      if (!pg) return;
-      const url = `${window.location.origin}${window.location.pathname}?panitia=${pg.id}`;
-      const list = pg.checklistPersiapan.map((c, i) => `${i + 1}. ${c.selesai ? '[SELESAI] ' : ''}${c.tugas} (Target: ${c.target})`).join('\n');
-      const text = `*ARAHAN PERSIAPAN DIVISI ${pg.kode} — MUBES HIPMI PT 2026*\n`
-        + `Jadwal: Sabtu, 19 Desember 2026 (08.00–17.30 WIB)\n`
-        + `Lokasi: Ruang Kelas Connecting (Acara Internal)\n`
-        + `Koordinator: ${pg.koordinator}\n\n`
-        + `*Yang Harus Disiapkan:*\n${list}\n\n`
-        + `*Koordinasi Lintas Divisi:*\n${pg.koordinasiLintas}\n\n`
-        + `Update progres langsung di portal:\n${url}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`Brief WA Divisi ${pg.kode} berhasil disalin!`);
-        }).catch(() => {
-          prompt('Salin teks brief WA di bawah ini:', text);
-        });
-      } else {
-        prompt('Salin teks brief WA di bawah ini:', text);
-      }
     }
 
     // ── SPREADSHEET MODE (10 SHEETS) ──
