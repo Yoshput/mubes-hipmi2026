@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Musyawarah Besar (MUBES) 2026 — HIPMI PT Telkom University Purwokerto</title>
+  <meta name="description" content="Portal Resmi Musyawarah Besar (MUBES) 2026 UKM HIPMI PT Telkom University Purwokerto — Kabinet Artha Jayana. Informasi persidangan, LPJ departemen, dokumen resmi, transparansi anggaran, dan portal kerja divisi.">
+  <meta name="author" content="Panitia Pelaksana MUBES HIPMI PT Telkom University Purwokerto">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MUBES HIPMI PT Tel-U Purwokerto 2026 — Kabinet Artha Jayana">
+  <meta property="og:description" content="Satu portal untuk menyatukan informasi, koordinasi, akuntabilitas, dan keberlanjutan organisasi.">
+  <meta property="og:image" content="https://mubes-hipmi2026.vercel.app/assets/img/hipmi-artha-jayana-emblem.webp">
+  <meta property="og:url" content="https://mubes-hipmi2026.vercel.app/">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-page: #F8F7F3;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F2EFE8;
+      --bg-dark: #171717;
+      --text-primary: #171717;
+      --text-secondary: #737373;
+      --text-on-dark: #F8F7F3;
+      --gold: #B99550;
+      --gold-dark: #9A793A;
+      --gold-soft: #F2E8D5;
+      --border: #E8E4DC;
+      --border-strong: #D6CFC2;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 18px;
+      --shadow-soft: 0 2px 14px rgba(23, 23, 23, 0.04);
+      --shadow-hover: 0 8px 28px rgba(23, 23, 23, 0.07);
+      --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *:not(.live-marquee-track):not(.hero-bg-layer):not(.live-dot),
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+      .btn, .tab-btn, .accordion-trigger, .mobile-nav-list a {
+        min-height: 44px;
+        touch-action: manipulation;
+      }
+      .site-header {
+        top: 0;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+
+    /* ── ANDROID / iOS APP BOTTOM BAR ── */
+    .mobile-app-bar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-app-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 150;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border);
+        padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 24px rgba(23, 23, 23, 0.06);
+      }
+      .mobile-app-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 0.67rem;
+        font-weight: 600;
+        padding: 0.25rem 0.15rem;
+        border-radius: 10px;
+        transition: var(--transition);
+      }
+      .mobile-app-item.active,
+      .mobile-app-item:active {
+        color: var(--text-primary);
+        background: var(--gold-soft);
+      }
+      .mobile-app-item svg {
+        width: 19px;
+        height: 19px;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 247, 243, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .card, .grid-2 > *, .grid-3 > *, .hero-grid > * {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .btn:active, .tab-btn:active, .mobile-app-item:active { transform: scale(0.96); }
+
+    .live-marquee {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.45rem 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      user-select: none;
+    }
+    .live-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: publicTicker 28s linear infinite;
+    }
+    .live-marquee-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.25rem;
+      padding-right: 2.25rem;
+      flex-shrink: 0;
+    }
+    .live-marquee:hover .live-marquee-track { animation-play-state: paused; }
+    @keyframes publicTicker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .brand-logos img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .nav-desktop a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-desktop a:hover { color: var(--text-primary); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+    }
+
+    .btn-primary:hover {
+      background: #2c2c2c;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-soft);
+    }
+
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.8rem; }
+
+    .hamburger-btn {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-page);
+      z-index: 999;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open { display: block; }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mobile-nav-list a {
+      padding: 0.85rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .nav-desktop, .header-actions .hide-mobile { display: none; }
+      .hamburger-btn { display: inline-flex; flex-shrink: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding-inline: 0.9rem; }
+      .header-inner { gap: 0.45rem; }
+      .brand { min-width: 0; gap: 0.45rem; overflow: hidden; }
+      .brand-logos img { width: 24px; height: 24px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-actions { gap: 0.4rem; flex-shrink: 0; }
+      .header-actions .btn-sm { padding: 0.38rem 0.62rem; font-size: 0.74rem; }
+      .hamburger-btn { width: 36px; height: 36px; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -4%;
+      z-index: 0;
+      background-image:
+        linear-gradient(135deg, rgba(248, 247, 243, 0.93) 0%, rgba(248, 247, 243, 0.86) 55%, rgba(242, 232, 213, 0.88) 100%),
+        url('assets/img/foto-kegiatan/06-hipmi/foto-pelantikan-artha-jayana-pendopo.jpg');
+      background-size: cover;
+      background-position: center 55%;
+      pointer-events: none;
+      animation: heroAmbientDrift 22s ease-in-out infinite alternate;
+    }
+
+    /* ── EDITORIAL KABINET SHOWCASE BANNER ── */
+    .showcase-band {
+      padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border);
+    }
+    .showcase-editorial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(23, 23, 23, 0.06);
+    }
+    .showcase-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 500px;
+      overflow: hidden;
+      background: #171717;
+    }
+    .showcase-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .showcase-editorial-card:hover .showcase-photo-frame img {
+      transform: scale(1.02);
+    }
+    .showcase-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem 1.5rem;
+      padding: 1.15rem 1.45rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+    .showcase-caption-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+    .showcase-caption-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+    @media (max-width: 768px) {
+      .showcase-photo-frame { aspect-ratio: 4 / 3; max-height: none; }
+      .showcase-photo-frame img { object-position: center center; }
+      .showcase-caption-bar { padding: 0.95rem 1rem; gap: 0.6rem; }
+      .showcase-caption-title { font-size: 0.96rem; }
+      .showcase-caption-sub { font-size: 0.79rem; }
+    }
+
+    @keyframes heroAmbientDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.04) translate3d(-1.2%, -1%, 0); }
+    }
+
+    /* Ambient hero background gently drifts continuously */
+
+    .hero > .container { position: relative; z-index: 1; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .hero-subtitle-inline {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.2rem, 4.4vw, 3.55rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .hero-theme-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .theme-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+
+    .theme-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+
+    .theme-switch-btn {
+      background: none;
+      border: none;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .theme-switch-btn:hover { color: var(--text-primary); }
+
+    .theme-quote {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Live Countdown Widget (Executive Minimalist) */
+    .live-clock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      margin-right: 0.35rem;
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+    .countdown-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+    .cd-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.35rem;
+      text-align: center;
+    }
+    .cd-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Summary Card */
+    .hero-visual-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emblem-showcase {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .emblem-showcase img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .schedule-notice {
+      background: var(--bg-page);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .schedule-notice-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .schedule-notice-text {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mini-meta-list {
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .mini-meta-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .mini-meta-item > span { flex-shrink: 0; white-space: nowrap; }
+
+    .mini-meta-item strong { color: var(--text-primary); text-align: right; }
+
+    /* ── FACTS STRIP ── */
+    .facts-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.35rem 0;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .fact-item {
+      padding: 0.35rem 0.75rem;
+      border-left: 1px solid var(--border);
+    }
+
+    .fact-item:first-child { border-left: none; padding-left: 0; }
+
+    @media (max-width: 900px) {
+      .fact-item { border-left: none; padding-left: 0; }
+    }
+
+    .fact-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+    }
+
+    .fact-value {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .badge-confirm {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-alt { background: var(--bg-surface); }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── CARDS & GRIDS ── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .section-alt .card { background: var(--bg-page); }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-num {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── TABS (TUJUAN & MANFAAT) ── */
+    .tabs-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── FLOW & RUNDOWN ── */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    @media (max-width: 980px) {
+      .flow-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .flow-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .flow-step-idx {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-step-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text-primary); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      flex-shrink: 0;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .mobile-cards-only {
+      display: none;
+      gap: 0.75rem;
+    }
+    @media (max-width: 768px) {
+      .table-wrap.desktop-table-only { display: none !important; }
+      .mobile-cards-only { display: grid !important; }
+      .pill { white-space: normal; text-align: left; }
+    }
+
+    .pill-gold { background: var(--gold-soft); color: var(--gold-dark); }
+    .pill-green { background: #E7F5EC; color: #166534; }
+    .pill-muted { background: #EFEFEF; color: #525252; }
+
+    /* ── DEPARTEMEN LPJ ── */
+    .dept-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .dept-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .dept-code {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* ── ACCORDION PANITIA ── */
+    .accordion-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 1.25rem 1.15rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .accordion-item.open .accordion-body { display: block; padding-top: 0.9rem; }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 23, 23, 0.52);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 800px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer-title {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .footer-links a {
+      color: #A3A3A3;
+      text-decoration: none;
+      font-size: 0.87rem;
+    }
+
+    .footer-links a:hover { color: #FFFFFF; }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #A3A3A3;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-logos">
+          <img src="assets/img/logo-hipmi-pt-telu-official.webp" alt="Logo HIPMI PT Telkom University Purwokerto">
+          <img src="assets/img/logo-artha-jayana.webp" alt="Logo Kabinet Artha Jayana">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MUBES HIPMI PT 2026</span>
+          <span class="brand-sub">Telkom University Purwokerto</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang MUBES</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#persidangan">Persidangan</a>
+        <a href="#dokumen">Dokumen</a>
+        <a href="#transparansi">Transparansi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="sidang.html" class="btn btn-outline btn-sm hide-mobile"><i data-lucide="tv" style="width:15px;height:15px;"></i><span>Layar Sidang</span></a>
+        <a href="presentation.html" class="btn btn-outline btn-sm hide-mobile"><i data-lucide="presentation" style="width:15px;height:15px;"></i><span>Presentasi</span></a>
+        <a href="portal.html" class="btn btn-primary btn-sm hide-mobile"><i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i><span>Portal Divisi</span></a>
+        <button class="hamburger-btn" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <i data-lucide="menu" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="live-marquee" aria-label="Informasi Berjalan MUBES 2026">
+    <div class="live-marquee-track">
+      <div class="live-marquee-group">
+        <span>MUSYAWARAH BESAR (MUBES) 2026 &bull; HIPMI PT TELKOM UNIVERSITY PURWOKERTO</span>
+        <span>JADWAL RESMI: SABTU, 19 DESEMBER 2026 (08.00–17.30 WIB)</span>
+        <span>LOKASI: RUANG KELAS CONNECTING &bull; ACARA INTERNAL PANITIA &amp; PENGURUS</span>
+        <span>FOKUS: EVALUASI LPJ 9 DEPARTEMEN, SIDANG KOMISI AD/ART &amp; KETETAPAN MUBES</span>
+      </div>
+      <div class="live-marquee-group" aria-hidden="true">
+        <span>MUSYAWARAH BESAR (MUBES) 2026 &bull; HIPMI PT TELKOM UNIVERSITY PURWOKERTO</span>
+        <span>JADWAL RESMI: SABTU, 19 DESEMBER 2026 (08.00–17.30 WIB)</span>
+        <span>LOKASI: RUANG KELAS CONNECTING &bull; ACARA INTERNAL PANITIA &amp; PENGURUS</span>
+        <span>FOKUS: EVALUASI LPJ 9 DEPARTEMEN, SIDANG KOMISI AD/ART &amp; KETETAPAN MUBES</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav-list">
+      <a href="#beranda" onclick="closeMobileMenu()">Beranda</a>
+      <a href="#tentang" onclick="closeMobileMenu()">Tentang MUBES</a>
+      <a href="#agenda" onclick="closeMobileMenu()">Agenda & Rundown</a>
+      <a href="#persidangan" onclick="closeMobileMenu()">LPJ & Persidangan</a>
+      <a href="#dokumen" onclick="closeMobileMenu()">Dokumen MUBES</a>
+      <a href="#transparansi" onclick="closeMobileMenu()">Transparansi & Mitigasi</a>
+      <a href="portal.html">Portal Divisi & Spreadsheet Mode</a>
+      <a href="sidang.html">Layar Sidang Proyektor (Hari H)</a>
+      <a href="presentation.html">Mode Presentasi</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="hero-bg-layer" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="gsap-hero">
+          <h1 class="hero-title">MUSYAWARAH BESAR 2026</h1>
+          <p class="hero-subtitle-inline">HIPMI PT Telkom University Purwokerto &bull; Kabinet Artha Jayana</p>
+
+          <div class="hero-theme-box">
+            <div class="theme-badge-row">
+              <span class="theme-label" id="themeBadgeLabel">Tema Utama</span>
+              <button type="button" class="theme-switch-btn" id="toggleAltThemeBtn">Lihat Tema Alternatif</button>
+            </div>
+            <p class="theme-quote" id="heroThemeText">“Estafet Wirausaha Muda Berintegritas”</p>
+          </div>
+
+          <p class="hero-desc">
+            Forum konstitusional tertinggi UKM HIPMI PT Telkom University Purwokerto untuk evaluasi Laporan Pertanggungjawaban (LPJ) Kabinet Artha Jayana, penyampaian aspirasi, pembahasan AD/ART melalui sidang komisi, serta penetapan keputusan strategis bagi keberlanjutan organisasi.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#tentang" class="btn btn-primary">Jelajahi MUBES</a>
+            <a href="#agenda" class="btn btn-outline">Lihat Agenda</a>
+            <a href="portal.html" class="btn btn-gold">Masuk Portal Divisi</a>
+          </div>
+        </div>
+
+        <aside class="hero-visual-card gsap-hero" aria-label="Ringkasan Informasi Acara">
+          <div class="emblem-showcase">
+            <img src="assets/img/logo-hipmi-pt-telu-official.webp" alt="HIPMI PT Tel-U Purwokerto">
+            <img src="assets/img/logo-artha-jayana.webp" alt="Kabinet Artha Jayana">
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">Kabinet Artha Jayana</div>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">Satu portal, satu data, tata kelola terarah</div>
+            </div>
+          </div>
+
+          <div class="schedule-notice">
+            <div class="live-clock-bar">
+              <span><span class="live-dot"></span><strong id="liveTodayDate">Hari ini</strong></span>
+              <span class="tabular" id="liveTodayTime" style="font-weight:600; color:var(--text-primary);">--:--:-- WIB</span>
+            </div>
+            <div class="schedule-notice-title">Countdown Menuju MUBES 2026</div>
+            <div class="schedule-notice-text" id="heroScheduleText">Sabtu, 19 Desember 2026 &bull; 08.00 WIB</div>
+            <div class="countdown-grid-4" id="heroCountdownGrid">
+              <div class="cd-box"><div class="cd-num tabular" id="cdDays">--</div><div class="cd-lbl">Hari</div></div>
+              <div class="cd-box"><div class="cd-num tabular" id="cdHours">--</div><div class="cd-lbl">Jam</div></div>
+              <div class="cd-box"><div class="cd-num tabular" id="cdMins">--</div><div class="cd-lbl">Menit</div></div>
+              <div class="cd-box"><div class="cd-num tabular" id="cdSecs">--</div><div class="cd-lbl">Detik</div></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.5rem;" id="heroCountdownText">
+              Menghitung mundur menuju pembukaan sidang di Ruang Kelas Connecting.
+            </div>
+          </div>
+
+          <div class="mini-meta-list">
+            <div class="mini-meta-item">
+              <span>Lokasi</span>
+              <strong id="heroLocText">Ruang Kelas Connecting, Tel-U Purwokerto</strong>
+            </div>
+            <div class="mini-meta-item">
+              <span>Sifat &amp; Peserta</span>
+              <strong>Acara Internal (Seluruh Panitia &amp; Pengurus)</strong>
+            </div>
+            <div class="mini-meta-item">
+              <span>Fokus Forum</span>
+              <strong>LPJ, Komisi AD/ART &amp; Ketetapan</strong>
+            </div>
+            <div class="mini-meta-item">
+              <span>Dokumen Proposal</span>
+              <strong><a href="proposal-mubes-hipmi.html" style="color:var(--gold-dark);">Buka Proposal Formal &rarr;</a></strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EVENT FACTS STRIP -->
+    <section class="facts-strip" aria-label="Fakta Acara MUBES">
+      <div class="container facts-grid">
+        <div class="fact-item">
+          <div class="fact-label">Tanggal &amp; Waktu</div>
+          <div class="fact-value" id="factDateVal">Sabtu, 19 Desember 2026</div>
+          <span class="badge-confirm" id="factDateBadge" style="background:#E7F5EC;color:#166534;">Terkonfirmasi</span>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Lokasi Kegiatan</div>
+          <div class="fact-value" id="factLocVal">Ruang Kelas Connecting, Tel-U Purwokerto</div>
+          <span class="badge-confirm" id="factLocBadge" style="background:#E7F5EC;color:#166534;">Terkonfirmasi</span>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Peserta Acara</div>
+          <div class="fact-value tabular" id="factPartVal">Seluruh Panitia &amp; Pengurus Internal</div>
+          <span class="badge-confirm" id="factPartBadge" style="background:#E7F5EC;color:#166534;">Acara Internal (Est. 51 Orang)</span>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Sesi Persidangan</div>
+          <div class="fact-value tabular">4 Sidang Pleno (I–IV)</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Unit &amp; Departemen</div>
+          <div class="fact-value tabular">9 Departemen / Unit</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE BANNER KABINET ARTHA JAYANA -->
+    <section class="showcase-band" aria-label="Dokumentasi Kabinet Artha Jayana">
+      <div class="container">
+        <div class="showcase-editorial-card gsap-reveal">
+          <div class="showcase-photo-frame">
+            <img src="assets/img/foto-kegiatan/06-hipmi/foto-pelantikan-artha-jayana-pendopo.jpg" alt="Pelantikan Pengurus Kabinet Artha Jayana HIPMI PT Telkom University Purwokerto di Pendopo Si Panji Kabupaten Banyumas" loading="eager">
+          </div>
+          <div class="showcase-caption-bar">
+            <div style="flex:1 1 320px;">
+              <div class="showcase-caption-title">Soliditas Kabinet Artha Jayana HIPMI PT Telkom University Purwokerto</div>
+              <div class="showcase-caption-sub">Pelantikan pengurus di Pendopo Si Panji Kabupaten Banyumas menuju Musyawarah Besar (MUBES) 2026 sebagai forum akuntabilitas bersama seluruh panitia dan pengurus internal.</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+              <span class="pill pill-gold">Kabinet Artha Jayana</span>
+              <span class="pill">9 Departemen Resmi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONDASI & TUJUAN -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <h2 class="section-title">Fondasi Musyawarah Besar</h2>
+          <p class="section-subtitle">
+            MUBES 2026 berfokus pada akuntabilitas kinerja Kabinet Artha Jayana, penghargaan atas dedikasi pengurus, dan perumusan ketetapan organisasi tanpa agenda pemilihan umum.
+          </p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 3rem;">
+          <article class="card">
+            <div class="card-num">01</div>
+            <h3 class="card-title">Evaluasi LPJ Objektif</h3>
+            <p class="card-text">Menilai dan mengesahkan Laporan Pertanggungjawaban (LPJ) sembilan unit dan departemen secara terukur, terbuka, dan akuntabel.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02</div>
+            <h3 class="card-title">Apresiasi Pengurus</h3>
+            <p class="card-text">Memberikan penghargaan kelembagaan atas kontribusi seluruh jajaran BPH, Kepala Bidang, Kepala Departemen, dan Staf Kabinet Artha Jayana.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03</div>
+            <h3 class="card-title">Ketetapan &amp; Rekomendasi</h3>
+            <p class="card-text">Menyempurnakan AD/ART, Pedoman Pokok Organisasi, serta menetapkan rekomendasi program kerja strategis untuk periode berikutnya.</p>
+          </article>
+        </div>
+
+        <div class="section-header gsap-reveal" style="margin-bottom: 1.25rem;">
+          <h3 class="section-title" style="font-size: clamp(1.45rem, 2.4vw, 1.9rem);">Nilai Strategis Bagi Pemangku Kepentingan</h3>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button class="tab-btn active" role="tab" onclick="switchBenefitTab(event, 'tab-ukm')">Untuk UKM HIPMI PT</button>
+          <button class="tab-btn" role="tab" onclick="switchBenefitTab(event, 'tab-anggota')">Untuk Anggota &amp; Kader</button>
+          <button class="tab-btn" role="tab" onclick="switchBenefitTab(event, 'tab-kampus')">Untuk Telkom University</button>
+        </div>
+
+        <div class="card">
+          <div class="tab-panel active" id="tab-ukm">
+            <h4 class="card-title">Penguatan Tata Kelola &amp; Keberlanjutan UKM HIPMI PT</h4>
+            <p class="card-text">Menjadi wahana evaluasi objektif atas realisasi program kerja Kabinet Artha Jayana, penataan arsip konstitusional AD/ART, serta penyusunan rekomendasi strategis yang terukur bagi kepengurusan berikutnya.</p>
+          </div>
+          <div class="tab-panel" id="tab-anggota">
+            <h4 class="card-title">Pendidikan Organisasi &amp; Aspirasi Kader</h4>
+            <p class="card-text">Memberikan pengalaman langsung tata tertib persidangan formal, ruang penyampaian aspirasi yang sehat, serta transfer pembelajaran manajemen organisasi wirausaha mahasiswa.</p>
+          </div>
+          <div class="tab-panel" id="tab-kampus">
+            <h4 class="card-title">Integritas Ormawa Telkom University Purwokerto</h4>
+            <p class="card-text">Memperkokoh budaya organisasi mahasiswa yang tertib administrasi, akuntabel dalam pelaporan anggaran kemahasiswaan, dan berdampak bagi ekosistem wirausaha kampus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR PERSIDANGAN & AGENDA -->
+    <section class="section section-alt" id="agenda">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <h2 class="section-title">Alur Persidangan &amp; Rundown</h2>
+          <p class="section-subtitle">
+            Rangkaian persidangan disusun mengikuti draf rundown resmi MUBES 2026 dengan fokus pada Pleno Tatib, Pleno LPJ, Sidang Komisi, dan Pengesahan Ketetapan.
+          </p>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-idx">TAHAP 01</div>
+            <div class="flow-step-name">Registrasi &amp; Pembukaan</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-idx">TAHAP 02</div>
+            <div class="flow-step-name">Sidang Pleno I (Tatib &amp; Presidium)</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-idx">TAHAP 03</div>
+            <div class="flow-step-name">Sidang Pleno II (LPJ Kabinet)</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-idx">TAHAP 04</div>
+            <div class="flow-step-name">Sidang Pleno III (Sidang Komisi)</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-idx">TAHAP 05</div>
+            <div class="flow-step-name">Sidang Pleno IV (Rekomendasi &amp; Ketetapan)</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-step-idx">TAHAP 06</div>
+            <div class="flow-step-name">Apresiasi &amp; Penutupan</div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" style="margin-bottom:1rem;">
+          <button class="tab-btn active" onclick="filterRundown(event, 'all')">Semua Sesi</button>
+          <button class="tab-btn" onclick="filterRundown(event, 'pagi')">Sesi Pagi (08.00–12.00)</button>
+          <button class="tab-btn" onclick="filterRundown(event, 'siang')">Sesi Siang (12.00–15.15)</button>
+          <button class="tab-btn" onclick="filterRundown(event, 'sore')">Sesi Sore (15.15–17.30)</button>
+        </div>
+
+        <div class="table-wrap desktop-table-only">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Waktu (Tentatif)</th>
+                <th>Sesi Persidangan</th>
+                <th>Kategori</th>
+                <th>PIC</th>
+              </tr>
+            </thead>
+            <tbody id="rundownTableBody"></tbody>
+          </table>
+        </div>
+        <div id="rundownMobileCards" class="mobile-cards-only"></div>
+      </div>
+    </section>
+
+    <!-- LPJ PER DEPARTEMEN -->
+    <section class="section" id="persidangan">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <h2 class="section-title">LPJ per Departemen (9 Unit Resmi)</h2>
+          <p class="section-subtitle">
+            Daftar 9 unit dan departemen resmi Kabinet Artha Jayana. Status progres dokumen di bawah ini menggunakan penanda simulasi hingga LPJ final dikumpulkan melalui Portal Divisi.
+          </p>
+        </div>
+
+        <div class="grid-3" id="lpjDeptGrid"></div>
+      </div>
+    </section>
+
+    <!-- DOKUMEN MUBES -->
+    <section class="section section-alt" id="dokumen">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <h2 class="section-title">Dokumen Resmi MUBES</h2>
+          <p class="section-subtitle">
+            Tautan hanya aktif untuk dokumen yang sudah tersedia. Dokumen yang masih dalam penyusunan ditandai secara jelas sebagai “Belum tersedia”.
+          </p>
+        </div>
+
+        <div class="table-wrap desktop-table-only">
+          <table>
+            <thead>
+              <tr>
+                <th>Dokumen</th>
+                <th>Kategori</th>
+                <th>Pemilik</th>
+                <th>Status</th>
+                <th>Akses</th>
+              </tr>
+            </thead>
+            <tbody id="publicDocsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="publicDocsMobileCards" class="mobile-cards-only"></div>
+      </div>
+    </section>
+
+    <!-- STRUKTUR PANITIA -->
+    <section class="section" id="panitia">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <h2 class="section-title">Struktur Panitia MUBES 2026</h2>
+          <p class="section-subtitle">
+            Susunan kepanitiaan dikelompokkan berdasarkan struktur pengarah, pelaksana inti, dan koordinator divisi tanpa duplikasi jabatan.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem; border-left:4px solid var(--gold);">
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.35rem;">Anda Panitia? Langsung Buka Arahan Tugas Divisi Anda:</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <a href="portal.html?panitia=pdd" class="btn btn-outline btn-sm">PDD (Media)</a>
+            <a href="portal.html?panitia=konsumsi" class="btn btn-outline btn-sm">Konsumsi</a>
+            <a href="portal.html?panitia=perkap" class="btn btn-outline btn-sm">Perkap</a>
+            <a href="portal.html?panitia=acara" class="btn btn-outline btn-sm">Acara</a>
+            <a href="portal.html?panitia=humas" class="btn btn-outline btn-sm">Humas</a>
+            <a href="portal.html?panitia=kestari" class="btn btn-outline btn-sm">Kestari</a>
+            <a href="portal.html?panitia=ti" class="btn btn-outline btn-sm">TI &amp; AV</a>
+          </div>
+        </div>
+
+        <div id="panitiaAccordionContainer"></div>
+      </div>
+    </section>
+
+    <!-- RAB & TRANSPARANSI + MITIGASI RISIKO -->
+    <section class="section section-alt" id="transparansi">
+      <div class="container">
+        <div class="section-header gsap-reveal">
+          <h2 class="section-title">Rancangan Anggaran Biaya (RAB) &amp; Mitigasi Risiko</h2>
+          <p class="section-subtitle">
+            Ringkasan anggaran berikut berstatus <strong>Rancangan Awal (Perlu Konfirmasi)</strong> untuk estimasi 51 peserta, menunggu pengesahan Bendahara dan Kemahasiswaan.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2.5rem;">
+          <div class="card">
+            <div style="font-size:0.85rem; color:var(--text-secondary);">Total Rancangan RAB</div>
+            <div class="tabular" style="font-family:var(--font-serif); font-size:2.2rem; font-weight:700; margin:0.25rem 0;">Rp 800.000</div>
+            <p style="font-size:0.78rem; font-weight:600; color:var(--gold-dark); margin-bottom:0.5rem;">Rancangan Awal &bull; Perlu Konfirmasi</p>
+            <p class="card-text">Alokasi rancangan dari Dana Kemahasiswaan Telkom University Purwokerto. Data realisasi dan bukti transaksi dikelola terpisah pada Portal Divisi (khusus Bendahara &amp; Ketua Pelaksana).</p>
+          </div>
+          <div class="card">
+            <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.75rem;">Distribusi Kategori Rancangan</div>
+            <div id="rabSummaryList" style="display:grid; gap:0.65rem; font-size:0.88rem;"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap desktop-table-only" style="margin-bottom: 3rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kategori &amp; Uraian</th>
+                <th>Volume</th>
+                <th>Harga Satuan</th>
+                <th>Subtotal</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rabTableBody"></tbody>
+          </table>
+        </div>
+        <div id="rabMobileCards" class="mobile-cards-only" style="margin-bottom: 2.5rem;"></div>
+
+        <div id="mitigasi">
+          <h3 class="section-title" style="font-size:1.65rem; margin-bottom:1rem;">Ringkasan Mitigasi Risiko</h3>
+          <div class="grid-3" id="riskGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ANDROID & iOS MOBILE APP BOTTOM NAV -->
+  <nav class="mobile-app-bar" aria-label="Navigasi Cepat Mobile">
+    <a href="#beranda" class="mobile-app-item active" data-sec="beranda">
+      <i data-lucide="home" style="width:19px;height:19px;"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="#agenda" class="mobile-app-item" data-sec="agenda">
+      <i data-lucide="calendar-days" style="width:19px;height:19px;"></i>
+      <span>Agenda</span>
+    </a>
+    <a href="#persidangan" class="mobile-app-item" data-sec="persidangan">
+      <i data-lucide="users" style="width:19px;height:19px;"></i>
+      <span>LPJ</span>
+    </a>
+    <a href="#dokumen" class="mobile-app-item" data-sec="dokumen">
+      <i data-lucide="file-text" style="width:19px;height:19px;"></i>
+      <span>Dokumen</span>
+    </a>
+    <a href="portal.html" class="mobile-app-item">
+      <i data-lucide="layout-grid" style="width:19px;height:19px;"></i>
+      <span>Portal</span>
+    </a>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">HIPMI PT Telkom University Purwokerto</div>
+          <p style="color:#A3A3A3; font-size:0.88rem; max-width:44ch; margin-bottom:0.75rem;">
+            Kabinet Artha Jayana. Satu portal untuk menyatukan informasi, koordinasi, akuntabilitas, dan keberlanjutan organisasi.
+          </p>
+          <span style="display:inline-block; font-size:0.8rem; color:#E8D5B0;">
+            Periode Kabinet: 2025/2026 (Validasi admin: 2026/2027)
+          </span>
+        </div>
+        <div>
+          <div style="font-weight:600; margin-bottom:0.75rem; font-size:0.9rem;">Navigasi Publik</div>
+          <ul class="footer-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang MUBES</a></li>
+            <li><a href="#agenda">Agenda &amp; Rundown</a></li>
+            <li><a href="#persidangan">LPJ 9 Departemen</a></li>
+            <li><a href="proposal-mubes-hipmi.html">Proposal Formal A4</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-weight:600; margin-bottom:0.75rem; font-size:0.9rem;">Portal &amp; Rapat</div>
+          <ul class="footer-links">
+            <li><a href="portal.html">Portal Divisi (Internal)</a></li>
+            <li><a href="sidang.html">Layar Sidang Proyektor</a></li>
+            <li><a href="portal.html#spreadsheet">Spreadsheet Mode</a></li>
+            <li><a href="presentation.html">Mode Presentasi</a></li>
+            <li><a href="#transparansi">Transparansi RAB</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Panitia Pelaksana MUBES HIPMI PT Telkom University Purwokerto. Bersama, melangkah untuk HIPMI yang lebih baik.</span>
+        <span>Dikembangkan untuk koordinasi panitia oleh <a href="https://yossikaputra.my.id" target="_blank" rel="noopener" style="color:#E8D5B0; text-decoration:none;">Yossika Putra</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DEPARTMENT DETAIL MODAL -->
+  <div class="modal-backdrop" id="deptModal" role="dialog" aria-modal="true" aria-labelledby="deptModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <h3 id="deptModalTitle" style="font-size:1.5rem; font-weight:800; letter-spacing:-0.02em;">Nama Departemen</h3>
+          <div style="font-size:0.78rem; font-weight:600; color:var(--gold-dark); margin-top:0.2rem;" id="deptModalCode">KODE</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeDeptModal()">Tutup</button>
+      </div>
+      <img id="deptModalPoster" src="" alt="Poster Departemen" style="display:none; width:100%; max-height:240px; object-fit:cover; border-radius:12px; border:1px solid var(--border); margin-bottom:1rem;">
+      <p id="deptModalDesc" style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:1rem;"></p>
+      <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:1rem;">
+        <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--gold-dark); margin-bottom:0.25rem;">Fokus &amp; Program Kerja Utama</div>
+        <div id="deptModalFocus" style="font-weight:600; font-size:0.9rem; margin-bottom:0.35rem;"></div>
+        <div id="deptModalProker" style="font-size:0.86rem; color:var(--text-secondary);"></div>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <div style="font-size:0.82rem; font-weight:700; margin-bottom:0.4rem;">Pimpinan Unit / Departemen</div>
+        <ul id="deptModalLeaders" style="padding-left:1.15rem; font-size:0.88rem; color:var(--text-secondary);"></ul>
+      </div>
+      <div>
+        <div style="font-size:0.82rem; font-weight:700; margin-bottom:0.4rem;">Anggota / Staf</div>
+        <div id="deptModalStaff" style="font-size:0.86rem; color:var(--text-secondary);"></div>
+      </div>
+      <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <span class="pill pill-gold" id="deptModalLpjStatus">Status LPJ: Simulasi</span>
+        <a id="deptModalPortalLink" href="portal.html" class="btn btn-primary btn-sm">Buka Workspace Divisi &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mubes-data.js"></script>
+  <script src="js/supabase-sync.js"></script>
+  <script>
+    // Init cloud read on public page if needed
+    window.addEventListener('mubes:cloud-sync', () => {
+      syncSharedDataToPublic();
+      renderDepartments();
+    });
+  </script>
+  <script>
+    // Mobile drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // Tema Utama vs Tema Alternatif toggle
+    let showingAltTheme = false;
+    const toggleAltThemeBtn = document.getElementById('toggleAltThemeBtn');
+    const themeBadgeLabel = document.getElementById('themeBadgeLabel');
+    const heroThemeText = document.getElementById('heroThemeText');
+    toggleAltThemeBtn.addEventListener('click', () => {
+      showingAltTheme = !showingAltTheme;
+      if (showingAltTheme) {
+        themeBadgeLabel.textContent = 'Tema Alternatif (Opsi Pembahasan)';
+        heroThemeText.textContent = '“' + MUBES_DATA.temaKegiatan.temaAlternatif + '”';
+        toggleAltThemeBtn.textContent = 'Kembali ke Tema Utama';
+      } else {
+        themeBadgeLabel.textContent = 'Tema Utama';
+        heroThemeText.textContent = '“' + MUBES_DATA.temaKegiatan.temaUtama + '”';
+        toggleAltThemeBtn.textContent = 'Lihat Tema Alternatif';
+      }
+    });
+
+    // Benefit tabs
+    function switchBenefitTab(e, panelId) {
+      document.querySelectorAll('#tentang .tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#tentang .tab-panel').forEach(p => p.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    // Rundown rendering & filtering
+    function renderRundown(filter) {
+      const tbody = document.getElementById('rundownTableBody');
+      const items = MUBES_DATA.rundown.filter(item => {
+        if (filter === 'all') return true;
+        const startHour = parseInt(item.waktu.split('.')[0], 10);
+        if (filter === 'pagi') return startHour < 12;
+        if (filter === 'siang') return startHour >= 12 && startHour < 15;
+        return startHour >= 15;
+      });
+      tbody.innerHTML = items.map(r => `
+        <tr>
+          <td class="tabular">${r.id}</td>
+          <td class="tabular"><strong>${r.waktu}</strong><div style="font-size:0.75rem;">${r.durasi}</div></td>
+          <td><strong>${r.sesi}</strong><div style="font-size:0.82rem; margin-top:0.2rem;">${r.uraian}</div></td>
+          <td><span class="pill">${r.badge}</span></td>
+          <td>${r.pic}</td>
+        </tr>
+      `).join('');
+      const mobRundown = document.getElementById('rundownMobileCards');
+      if (mobRundown) {
+        mobRundown.innerHTML = items.map(r => `
+          <article class="card" style="padding:0.95rem; display:grid; gap:0.45rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+              <span class="tabular" style="font-size:0.78rem; font-weight:700; color:var(--gold-dark);">${r.waktu} &bull; ${r.durasi}</span>
+              <span class="pill">${r.badge}</span>
+            </div>
+            <div style="font-weight:700; font-size:0.95rem; color:var(--text-primary);">${r.sesi}</div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">${r.uraian}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); padding-top:0.35rem; border-top:1px solid var(--border);">PIC: <strong style="color:var(--text-primary);">${r.pic}</strong></div>
+          </article>
+        `).join('');
+      }
+    }
+    function filterRundown(e, filter) {
+      document.querySelectorAll('#agenda .tab-btn').forEach(b => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      renderRundown(filter);
+    }
+
+    // LPJ 9 Departemen
+    function renderDepartments() {
+      const grid = document.getElementById('lpjDeptGrid');
+      const lpjMap = {};
+      (MUBES_DATA.portalSeedData?.lpjStatus || []).forEach(l => { lpjMap[l.division_id] = l; });
+
+      grid.innerHTML = MUBES_DATA.departemenKabinet.map(d => {
+        const lpj = lpjMap[d.id];
+        const statusLabel = lpj ? `Simulasi: ${lpj.statusDokumen} (${lpj.progresPersen}%)` : 'Menunggu data';
+        return `
+          <article class="card dept-card">
+            <div>
+              <h3 class="card-title">${d.nama}</h3>
+              <div style="font-size:0.76rem; font-weight:600; color:var(--gold-dark); margin-bottom:0.45rem;">${d.kode} &bull; ${statusLabel}</div>
+              <p class="card-text" style="font-size:0.84rem;">${d.fokus}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.75rem; border-top:1px solid var(--border);">
+              <span style="font-size:0.78rem; color:var(--text-secondary);">${d.pimpinan.length} Pimpinan &bull; ${d.staf.length} Staf</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openDeptModal('${d.id}')">Detail &rarr;</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDeptModal(id) {
+      const d = MUBES_DATA.departemenKabinet.find(x => x.id === id);
+      if (!d) return;
+      const lpj = (MUBES_DATA.portalSeedData?.lpjStatus || []).find(x => x.division_id === id);
+      document.getElementById('deptModalCode').textContent = `Kode Unit: ${d.kode}`;
+      document.getElementById('deptModalTitle').textContent = d.nama;
+      const posterEl = document.getElementById('deptModalPoster');
+      if (posterEl) {
+        if (d.posterUrl) {
+          posterEl.src = d.posterUrl;
+          posterEl.alt = `Poster ${d.nama}`;
+          posterEl.style.display = 'block';
+          posterEl.onerror = () => { posterEl.style.display = 'none'; };
+        } else {
+          posterEl.style.display = 'none';
+        }
+      }
+      document.getElementById('deptModalDesc').textContent = d.deskripsi;
+      document.getElementById('deptModalFocus').textContent = d.fokus;
+      document.getElementById('deptModalProker').textContent = 'Proker Utama: ' + d.prokerUtama;
+      document.getElementById('deptModalLeaders').innerHTML = d.pimpinan.map(p => `<li><strong>${p.nama}</strong> (${p.jabatan}, ${p.prodi})</li>`).join('');
+      document.getElementById('deptModalStaff').innerHTML = d.staf.length
+        ? d.staf.map(s => `<span class="pill" style="margin:0.15rem 0.25rem 0.15rem 0;">${s.nama}</span>`).join('')
+        : '<em>Struktur unit ini terdiri atas pimpinan bidang/bendahara tanpa staf terpisah.</em>';
+      document.getElementById('deptModalLpjStatus').textContent = lpj ? `Status LPJ (Simulasi): ${lpj.statusDokumen} (${lpj.progresPersen}%)` : 'Menunggu data LPJ';
+      document.getElementById('deptModalPortalLink').href = `portal.html?div=${encodeURIComponent(d.id)}#divisi`;
+      document.getElementById('deptModal').classList.add('open');
+    }
+    function closeDeptModal() {
+      document.getElementById('deptModal').classList.remove('open');
+    }
+    document.getElementById('deptModal').addEventListener('click', (e) => {
+      if (e.target.id === 'deptModal') closeDeptModal();
+    });
+
+    // Public Documents
+    function renderPublicDocuments() {
+      const tbody = document.getElementById('publicDocsTableBody');
+      const docs = (MUBES_DATA.portalSeedData?.documents || []).filter(doc => doc.akses.startsWith('Publik'));
+      const extraPublic = [
+        { nama: "Konstitusi & AD/ART HIPMI PT", kategori: "Konstitusi", divisiPemilik: "Steering Committee & PO", statusReview: "Belum tersedia", linkFile: "" },
+        { nama: "Tata Tertib Persidangan MUBES 2026", kategori: "Tata Tertib", divisiPemilik: "PO & Acara", statusReview: "Belum tersedia", linkFile: "" },
+        { nama: "Rundown Persidangan MUBES 2026", kategori: "Rundown", divisiPemilik: "Sie Acara", statusReview: "Tersedia (Tentatif)", linkFile: "#agenda" }
+      ];
+      const all = [...docs, ...extraPublic];
+      tbody.innerHTML = all.map(doc => {
+        const hasValidLink = Boolean(doc.linkFile && doc.linkFile.trim() !== '');
+        const badgeClass = hasValidLink ? 'pill-green' : 'pill-muted';
+        const actionHtml = hasValidLink
+          ? `<a href="${doc.linkFile}" class="btn btn-outline btn-sm">Buka Dokumen</a>`
+          : `<span style="font-size:0.8rem; color:var(--text-secondary);">Belum tersedia</span>`;
+        return `
+          <tr>
+            <td><strong>${doc.nama}</strong></td>
+            <td>${doc.kategori}</td>
+            <td>${doc.divisiPemilik}</td>
+            <td><span class="pill ${badgeClass}">${hasValidLink ? doc.statusReview : 'Belum tersedia'}</span></td>
+            <td>${actionHtml}</td>
+          </tr>
+        `;
+      }).join('');
+      const mobDocs = document.getElementById('publicDocsMobileCards');
+      if (mobDocs) {
+        mobDocs.innerHTML = all.map(doc => {
+          const hasValidLink = Boolean(doc.linkFile && doc.linkFile.trim() !== '');
+          const badgeClass = hasValidLink ? 'pill-green' : 'pill-muted';
+          return `
+            <article class="card" style="padding:0.95rem; display:grid; gap:0.45rem;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--gold-dark);">${doc.kategori}</span>
+                <span class="pill ${badgeClass}">${hasValidLink ? doc.statusReview : 'Belum tersedia'}</span>
+              </div>
+              <div style="font-weight:700; font-size:0.93rem;">${doc.nama}</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">Pemilik: <strong style="color:var(--text-primary);">${doc.divisiPemilik}</strong></div>
+              ${hasValidLink ? `<a href="${doc.linkFile}" class="btn btn-outline btn-sm" style="justify-self:start; margin-top:0.2rem;">Buka Dokumen</a>` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    // Panitia Accordion (Consolidated, NO duplicate Ketua Pelaksana)
+    function renderPanitia() {
+      const p = MUBES_DATA.susunanPanitia;
+      const groups = [
+        {
+          title: "Pelindung, Pengarah, Penanggung Jawab & Pembina",
+          open: true,
+          html: `
+            <div class="grid-2" style="gap:0.85rem;">
+              <div><strong>Pelindung:</strong> ${p.pelindung.nama} <div style="font-size:0.8rem;">${p.pelindung.jabatan} &bull; NIP. ${p.pelindung.nip}</div></div>
+              <div><strong>Pengarah:</strong> ${p.pengarah.nama} <div style="font-size:0.8rem;">${p.pengarah.jabatan} &bull; NIP. ${p.pengarah.nip}</div></div>
+              <div><strong>Penanggung Jawab:</strong> ${p.penanggungJawab.nama} <div style="font-size:0.8rem;">${p.penanggungJawab.jabatan} &bull; NIP. ${p.penanggungJawab.nip}</div></div>
+              <div><strong>Pembina UKM:</strong> ${p.pembina.nama} <div style="font-size:0.8rem;">${p.pembina.jabatan} &bull; NIP. ${p.pembina.nip}</div></div>
+            </div>`
+        },
+        {
+          title: "Steering Committee (SC) & Panitia Inti (Ketua Pelaksana, Sekretaris, Bendahara)",
+          open: true,
+          html: `
+            <div style="margin-bottom:0.85rem;">
+              <strong>Steering Committee:</strong>
+              ${p.steeringCommittee.map(s => `${s.nama} (${s.prodi})`).join(' &bull; ')}
+            </div>
+            <div class="grid-3" style="gap:0.85rem;">
+              <div style="background:var(--bg-page); padding:0.85rem; border-radius:10px; border:1px solid var(--border);">
+                <div style="font-size:0.74rem; color:var(--gold-dark); font-weight:700;">KETUA PELAKSANA</div>
+                <strong>${p.ketuaPelaksana.nama}</strong>
+                <div style="font-size:0.78rem;">${p.ketuaPelaksana.prodi} &bull; NIM ${p.ketuaPelaksana.nim}</div>
+              </div>
+              <div style="background:var(--bg-page); padding:0.85rem; border-radius:10px; border:1px solid var(--border);">
+                <div style="font-size:0.74rem; color:var(--gold-dark); font-weight:700;">SEKRETARIS PANITIA</div>
+                <strong>${p.sekretaris[0].nama}</strong>
+                <div style="font-size:0.78rem;">${p.sekretaris[0].prodi} &bull; NIM ${p.sekretaris[0].nim}</div>
+              </div>
+              <div style="background:var(--bg-page); padding:0.85rem; border-radius:10px; border:1px solid var(--border);">
+                <div style="font-size:0.74rem; color:var(--gold-dark); font-weight:700;">BENDAHARA PANITIA</div>
+                <strong>${p.bendahara[0].nama}</strong>
+                <div style="font-size:0.78rem;">${p.bendahara[0].prodi} &bull; NIM ${p.bendahara[0].nim}</div>
+              </div>
+            </div>`
+        },
+        {
+          title: `Divisi Kepanitiaan (${p.divisi.length} Divisi Operasional)`,
+          open: false,
+          html: `<div class="grid-2" style="gap:0.9rem;">` + p.divisi.map(dv => `
+            <div style="background:var(--bg-page); padding:0.95rem; border-radius:10px; border:1px solid var(--border);">
+              <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;">${dv.namaDivisi}</div>
+              <div style="font-size:0.82rem; margin-bottom:0.35rem;"><strong>Koordinator:</strong> ${dv.koordinator}</div>
+              <div style="font-size:0.8rem; margin-bottom:0.4rem;"><strong>Anggota:</strong> ${dv.anggota.length ? dv.anggota.join(', ') : 'Koordinator / tim lintas bidang'}</div>
+              <ul style="padding-left:1.1rem; font-size:0.8rem;">${dv.tugas.map(t => `<li>${t}</li>`).join('')}</ul>
+            </div>
+          `).join('') + `</div>`
+        }
+      ];
+
+      document.getElementById('panitiaAccordionContainer').innerHTML = groups.map((g, idx) => `
+        <div class="accordion-item ${g.open ? 'open' : ''}">
+          <button type="button" class="accordion-trigger" onclick="this.parentElement.classList.toggle('open')">
+            <span>${g.title}</span>
+            <span style="color:var(--gold-dark); font-size:0.85rem;">Buka / Tutup</span>
+          </button>
+          <div class="accordion-body">${g.html}</div>
+        </div>
+      `).join('');
+    }
+
+    // RAB & Mitigasi
+    function renderTransparency() {
+      const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+      document.getElementById('rabSummaryList').innerHTML = MUBES_DATA.rab.kategori.map(k => `
+        <div style="display:flex; justify-content:space-between; gap:1rem; padding-bottom:0.45rem; border-bottom:1px solid var(--border);">
+          <span>${k.nama}</span>
+          <strong class="tabular">${fmt(k.subtotal)} (${k.persentase}%)</strong>
+        </div>
+      `).join('');
+
+      const rows = [];
+      const mobRows = [];
+      MUBES_DATA.rab.kategori.forEach(k => {
+        k.items.forEach(it => {
+          rows.push(`
+            <tr>
+              <td class="tabular">${it.no}</td>
+              <td><strong>${it.uraian}</strong><div style="font-size:0.78rem;">${k.nama}</div></td>
+              <td class="tabular">${it.volume}</td>
+              <td class="tabular">${fmt(it.satuan)}</td>
+              <td class="tabular"><strong>${fmt(it.jumlah)}</strong></td>
+              <td><span class="pill pill-gold">Rancangan</span></td>
+            </tr>
+          `);
+          mobRows.push(`
+            <article class="card" style="padding:0.95rem; display:grid; gap:0.45rem;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+                <span style="font-size:0.75rem; font-weight:700; color:var(--gold-dark);">${k.nama}</span>
+                <span class="pill pill-gold">Rancangan</span>
+              </div>
+              <div style="font-weight:700; font-size:0.93rem;">${it.uraian}</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; font-size:0.8rem; color:var(--text-secondary); padding-top:0.35rem; border-top:1px solid var(--border);">
+                <span class="tabular">${it.volume} &times; ${fmt(it.satuan)}</span>
+                <strong class="tabular" style="color:var(--text-primary); font-size:0.9rem;">${fmt(it.jumlah)}</strong>
+              </div>
+            </article>
+          `);
+        });
+      });
+      document.getElementById('rabTableBody').innerHTML = rows.join('');
+      const mobRab = document.getElementById('rabMobileCards');
+      if (mobRab) mobRab.innerHTML = mobRows.join('');
+
+      document.getElementById('riskGrid').innerHTML = MUBES_DATA.mitigasiRisiko.map(r => `
+        <article class="card">
+          <h4 class="card-title">${r.risiko}</h4>
+          <div style="font-size:0.75rem; font-weight:600; color:var(--gold-dark); margin-bottom:0.45rem;">${r.id} &bull; Level: ${r.level}</div>
+          <p class="card-text" style="font-size:0.83rem; margin-bottom:0.6rem;"><strong>Dampak:</strong> ${r.dampak}</p>
+          <ul style="padding-left:1.1rem; font-size:0.82rem; color:var(--text-secondary);">
+            ${r.mitigasi.map(m => `<li>${m}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    // Sync shared settings & metrics from Portal (Single Source of Truth)
+    function syncSharedDataToPublic() {
+      if (typeof MUBES_SHARED === 'undefined') return;
+      const st = MUBES_SHARED.getSettings();
+      const metrics = MUBES_SHARED.getMetrics();
+      const heroSch = document.getElementById('heroScheduleText');
+      const heroLoc = document.getElementById('heroLocText');
+      const fDate = document.getElementById('factDateVal');
+      const fLoc = document.getElementById('factLocVal');
+      const fPart = document.getElementById('factPartVal');
+      if (heroSch) heroSch.textContent = st.tanggalResmi + (st.waktuResmi ? ' • ' + st.waktuResmi : '');
+      if (heroLoc) heroLoc.textContent = st.lokasiResmi;
+      if (fDate) fDate.textContent = st.tanggalResmi;
+      if (fLoc) fLoc.textContent = st.lokasiResmi;
+      if (fPart) fPart.textContent = st.targetPesertaResmi;
+      if (st.isConfirmed) {
+        ['factDateBadge', 'factLocBadge', 'factPartBadge'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.textContent = id === 'factPartBadge' ? 'Acara Internal' : 'Terkonfirmasi'; el.style.background = '#E7F5EC'; el.style.color = '#166534'; }
+        });
+      }
+      // Real-time ticking countdown & live clock for verified date (19 Des 2026)
+      startLiveCountdown();
+      if (metrics && metrics.lpjStatus) {
+        MUBES_DATA.portalSeedData.lpjStatus = metrics.lpjStatus;
+      }
+    }
+
+    let countdownTimerId = null;
+    function startLiveCountdown() {
+      const targetIso = MUBES_DATA.waktuTempat.countdownTarget || '2026-12-19T08:00:00+07:00';
+      const targetMs = new Date(targetIso).getTime();
+
+      function tick() {
+        const now = new Date();
+        const todayEl = document.getElementById('liveTodayDate');
+        const timeEl = document.getElementById('liveTodayTime');
+        if (todayEl) {
+          todayEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        if (timeEl) {
+          timeEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).replace(/\./g, ':') + ' WIB';
+        }
+
+        const diff = targetMs - now.getTime();
+        const dEl = document.getElementById('cdDays');
+        const hEl = document.getElementById('cdHours');
+        const mEl = document.getElementById('cdMins');
+        const sEl = document.getElementById('cdSecs');
+        const txtEl = document.getElementById('heroCountdownText');
+
+        if (diff <= 0) {
+          if (dEl) dEl.textContent = '00';
+          if (hEl) hEl.textContent = '00';
+          if (mEl) mEl.textContent = '00';
+          if (sEl) sEl.textContent = '00';
+          if (txtEl) txtEl.textContent = 'Hari pelaksanaan MUBES telah tiba / berlangsung.';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hrs).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+        if (txtEl) txtEl.textContent = `Tersisa ${days} hari ${hrs} jam menuju pembukaan (Ruang Kelas Connecting).`;
+      }
+
+      tick();
+      if (countdownTimerId) clearInterval(countdownTimerId);
+      countdownTimerId = setInterval(tick, 1000);
+    }
+
+    // GSAP ScrollTrigger & Smooth Motion (Respects prefers-reduced-motion)
+    function initGsapAnimations() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || typeof gsap === 'undefined') return;
+      if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.gsap-hero', {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      document.querySelectorAll('.gsap-reveal').forEach(el => {
+        gsap.from(el, {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: typeof ScrollTrigger !== 'undefined' ? {
+            trigger: el,
+            start: 'top 88%',
+            once: true
+          } : undefined
+        });
+      });
+
+      document.querySelectorAll('.grid-3 .card, .flow-steps .flow-step').forEach((card, i) => {
+        gsap.from(card, {
+          y: 16,
+          opacity: 0,
+          duration: 0.45,
+          delay: (i % 3) * 0.05,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: typeof ScrollTrigger !== 'undefined' ? {
+            trigger: card,
+            start: 'top 90%',
+            once: true
+          } : undefined
+        });
+      });
+
+      const showcaseImg = document.querySelector('.showcase-photo-frame img');
+      if (showcaseImg && typeof ScrollTrigger !== 'undefined') {
+        gsap.fromTo(showcaseImg, { scale: 1.06 }, {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.showcase-editorial-card',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+    }
+
+    // Mobile Bottom Bar Active Indicator
+    function initMobileAppBar() {
+      const items = document.querySelectorAll('.mobile-app-item[data-sec]');
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          items.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+        });
+      });
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      syncSharedDataToPublic();
+      renderRundown('all');
+      renderDepartments();
+      renderPublicDocuments();
+      renderPanitia();
+      renderTransparency();
+      initMobileAppBar();
+      initGsapAnimations();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      if (window.MUBES_CLOUD) MUBES_CLOUD.init({});
+    });
+  </script>
+</body>
+</html>

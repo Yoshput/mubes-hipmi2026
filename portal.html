@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Portal Divisi &amp; Spreadsheet Mode — MUBES HIPMI PT 2026</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" defer></script>
+  <style>
+    :root {
+      --bg-page: #F8F7F3;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #F2EFE8;
+      --text-primary: #171717;
+      --text-secondary: #737373;
+      --gold: #B99550;
+      --gold-dark: #9A793A;
+      --gold-soft: #F2E8D5;
+      --border: #E8E4DC;
+      --border-strong: #D6CFC2;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ANDROID / iOS MOBILE APP SHELL */
+    .portal-mobile-bar { display: none; }
+    .panitia-spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 1100px) {
+      .panitia-spotlight-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* SIMULASI BANNER */
+    .sim-banner {
+      background: #171717;
+      color: #F8F7F3;
+      font-size: 0.8rem;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .sim-badge {
+      background: var(--gold);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      margin-right: 0.5rem;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: inherit; }
+    .brand img { width: 28px; height: 28px; object-fit: contain; }
+    .brand-name { font-weight: 700; font-size: 0.92rem; }
+    .nav-tabs { display: flex; gap: 0.28rem; flex-wrap: nowrap; }
+    .nav-tab {
+      background: none; border: 1px solid transparent; border-radius: 8px;
+      padding: 0.42rem 0.68rem; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-secondary); cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .nav-tab.active { background: var(--text-primary); color: #FFF; }
+    .nav-tab:hover:not(.active) { background: var(--bg-soft); color: var(--text-primary); }
+
+    .controls-right { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    select, input[type="text"], input[type="date"], input[type="number"], textarea {
+      font-family: inherit; font-size: 0.84rem;
+      padding: 0.45rem 0.7rem; border: 1px solid var(--border-strong);
+      border-radius: 8px; background: var(--bg-surface); color: var(--text-primary);
+    }
+    textarea { width: 100%; resize: vertical; line-height: 1.5; }
+    .page-title, .kpi-val { letter-spacing: -0.025em; font-weight: 800 !important; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.48rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg-surface);
+      color: var(--text-primary); text-decoration: none; font-family: inherit;
+    }
+    .btn-primary { background: var(--text-primary); color: #FFF; border-color: var(--text-primary); }
+    .btn-gold { background: var(--gold); color: #FFF; border-color: var(--gold); }
+    .btn-danger { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .page-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .page-title { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; line-height: 1.15; }
+    .page-sub { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.9rem; margin-bottom: 1.5rem; }
+    @media (max-width: 1000px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.15rem;
+      min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+      box-shadow: 0 2px 12px rgba(23, 23, 23, 0.03);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+    }
+    .btn, .nav-tab, .sheet-tab, .portal-mob-btn, .role-chip {
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active, .portal-mob-btn:active, .role-chip:active { transform: scale(0.96); }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 1.5rem; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.45rem; }
+    .form-grid-4 { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 0.5rem; }
+    .form-grid-5 { display: grid; grid-template-columns: 1fr 2fr 1fr 2fr auto; gap: 0.5rem; }
+    @media (max-width: 900px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .form-grid-2, .form-grid-3, .form-grid-4, .form-grid-5 { grid-template-columns: 1fr; }
+      .pill { white-space: normal; line-height: 1.35; text-align: left; }
+      .step-arrow { display: none; }
+      .step-flow-list { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+    }
+
+    /* RUNNING MARQUEE TICKER */
+    .live-marquee {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.42rem 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      user-select: none;
+    }
+    .live-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: portalTicker 28s linear infinite;
+    }
+    .live-marquee-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.25rem;
+      padding-right: 2.25rem;
+      flex-shrink: 0;
+    }
+    .live-marquee:hover .live-marquee-track { animation-play-state: paused; }
+    @keyframes portalTicker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* ROLE PICKER BAR */
+    .role-guide-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FDFBF6 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+    .role-chips-row {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem;
+    }
+    .role-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.45rem 0.85rem; border-radius: 999px;
+      background: var(--bg-page); border: 1px solid var(--border-strong);
+      font-size: 0.8rem; font-weight: 600; color: var(--text-primary);
+      cursor: pointer; font-family: inherit;
+    }
+    .role-chip:hover { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-dark); }
+    .kpi-lbl { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; margin-top: 0.2rem; }
+    .progress-bar { height: 7px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-top: 0.5rem; }
+    .progress-fill { height: 100%; background: var(--gold); transition: width 0.3s ease; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.15rem; margin-bottom: 1.5rem; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .pill {
+      display: inline-flex; align-items: center; align-self: flex-start; flex-shrink: 0;
+      width: fit-content; max-width: 100%; height: auto;
+      padding: 0.22rem 0.6rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; background: var(--bg-soft); color: var(--text-primary);
+      white-space: nowrap; line-height: 1.3;
+    }
+    .pill-gold { background: var(--gold-soft); color: var(--gold-dark); }
+    .pill-green { background: #E7F5EC; color: #166534; }
+    .pill-red { background: #FEE2E2; color: #991B1B; }
+
+    /* CIRCULAR STEP FLOW UNDER ROLE GUIDE */
+    .step-flow-list {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem 0.75rem;
+      margin-top: 0.55rem;
+    }
+    .step-flow-item {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.78rem; color: var(--text-secondary); font-weight: 500;
+    }
+    .step-circle {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--text-primary); color: #FFFFFF;
+      font-size: 0.72rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-arrow {
+      display: inline-flex; align-items: center; color: var(--gold-dark); opacity: 0.8;
+    }
+
+    /* RESPONSIVE DESKTOP TABLE VS MOBILE CARD FALLBACK */
+    .desktop-table-only { display: block; overflow-x: auto; }
+    .mobile-cards-only { display: none; gap: 0.75rem; }
+    @media (max-width: 768px) {
+      .desktop-table-only { display: none !important; }
+      .mobile-cards-only { display: grid !important; }
+    }
+
+    /* SPREADSHEET MODE */
+    .sheet-tabs {
+      display: flex; gap: 0.35rem; overflow-x: auto; padding-bottom: 0.5rem;
+      margin-bottom: 0.85rem; border-bottom: 1px solid var(--border);
+    }
+    .sheet-tab {
+      padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-surface); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; font-family: inherit; color: var(--text-secondary);
+    }
+    .sheet-tab.active { background: var(--gold-soft); color: var(--gold-dark); border-color: var(--gold); }
+
+    .sheet-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.85rem;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.75rem;
+    }
+    .sheet-table-wrap {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); overflow: auto; max-height: 62vh;
+    }
+    .sheet-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .sheet-table thead th {
+      position: sticky; top: 0; z-index: 5; background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-strong); border-right: 1px solid var(--border);
+      padding: 0.6rem 0.65rem; text-align: left; font-weight: 600; white-space: nowrap;
+      cursor: pointer; user-select: none;
+    }
+    .sheet-table td {
+      border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+      padding: 0.4rem 0.55rem; vertical-align: middle; min-width: 110px;
+    }
+    .sheet-cell-input, .sheet-cell-select {
+      width: 100%; border: 1px solid transparent; background: transparent;
+      padding: 0.3rem 0.4rem; font-size: 0.81rem; font-family: inherit; border-radius: 5px;
+    }
+    .sheet-cell-input:focus, .sheet-cell-select:focus {
+      outline: none; border-color: var(--gold); background: #FFFDF8;
+    }
+    .sheet-summary-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 0.75rem; padding: 0.7rem 0.9rem; background: var(--bg-soft);
+      border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Mobile spreadsheet card fallback */
+    .mobile-sheet-cards { display: none; gap: 0.75rem; }
+    @media (max-width: 768px) {
+      .sheet-table-wrap { display: none; }
+      .mobile-sheet-cards { display: grid; }
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(23,23,23,0.5);
+      z-index: 200; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); max-width: 720px; width: 100%;
+      max-height: 85vh; overflow-y: auto; padding: 1.5rem;
+    }
+
+    .brand-name-short { display: none; }
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #171717;
+      color: #F8F7F3;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+      .nav-tabs { display: none !important; }
+      .sim-detail-text { display: none; }
+      .sim-banner { padding: 0.35rem 0.75rem; font-size: 0.7rem; flex-wrap: nowrap; gap: 0.4rem; }
+      .sim-badge { font-size: 0.64rem; padding: 0.14rem 0.45rem; margin-right: 0; }
+      .btn, .sheet-tab, select, input { min-height: 40px; touch-action: manipulation; }
+      .topbar { padding: 0.5rem 0.75rem; gap: 0.4rem; flex-wrap: nowrap; }
+      .brand { min-width: 0; flex: 1; gap: 0.4rem; overflow: hidden; }
+      .brand img { width: 26px; height: 26px; flex-shrink: 0; }
+      .brand-name-full, .brand-sub-desktop { display: none; }
+      .brand-name-short { display: block; font-weight: 700; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .controls-right { gap: 0.3rem; flex-wrap: nowrap; flex-shrink: 0; }
+      .controls-right label { display: none; }
+      .controls-right .btn-label { display: none; }
+      .controls-right .btn { padding: 0.36rem 0.5rem; min-height: 34px; }
+      .controls-right select { width: 102px; max-width: 102px; font-size: 0.72rem; padding: 0.28rem 0.35rem; min-height: 34px; text-overflow: ellipsis; }
+      .container { padding: 1rem 0.85rem 3rem; }
+      .page-title { font-size: 1.45rem; }
+      .card, .grid-2 > * { min-width: 0; max-width: 100%; }
+      #divModeTabs { flex-wrap: wrap; width: 100%; }
+      #panitiaSelector, #myDivSelector { width: 100%; max-width: 100%; }
+      .portal-mobile-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        z-index: 160;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 0.42rem 0.3rem calc(0.42rem + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 22px rgba(23, 23, 23, 0.07);
+      }
+      .portal-mob-btn {
+        background: none; border: none; font-family: inherit;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.2rem; padding: 0.32rem 0.1rem; border-radius: 10px;
+        color: var(--text-secondary); font-size: 0.67rem; font-weight: 600; cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .portal-mob-btn.active { background: var(--gold-soft); color: var(--text-primary); }
+      .portal-mob-btn svg { width: 19px; height: 19px; }
+    }
+    @media (max-width: 520px) {
+      .panitia-spotlight-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .sim-banner, .topbar, .sheet-toolbar, .sheet-tabs, .portal-mobile-bar, .no-print { display: none !important; }
+      .sheet-table-wrap { max-height: none !important; overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sim-banner">
+    <div style="display:flex; align-items:center; gap:0.4rem; min-width:0;">
+      <span class="sim-badge" id="cloudBadge">CLOUD SYNC</span>
+      <span class="sim-detail-text">Sinkronisasi real-time antar HP panitia aktif via <strong>Supabase Cloud</strong> &amp; cadangan lokal browser.</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.4rem; flex-shrink:0;">
+      <span id="saveStatusIndicator" class="pill pill-gold">Menghubungkan...</span>
+      <button type="button" class="btn" style="padding:0.2rem 0.55rem; font-size:0.72rem; min-height:26px;" onclick="resetDemoData()">Reset</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a href="mubes-hipmi.html" class="brand">
+      <img src="assets/img/logo-hipmi-pt-telu-official.webp" alt="Logo HIPMI">
+      <div style="min-width:0;">
+        <div class="brand-name brand-name-full">Portal MUBES HIPMI PT</div>
+        <div class="brand-name-short">Portal MUBES</div>
+        <div class="brand-sub-desktop" style="font-size:0.72rem; color:var(--text-secondary);">Kabinet Artha Jayana &bull; Ruang Kerja Internal</div>
+      </div>
+    </a>
+
+    <nav class="nav-tabs" aria-label="Navigasi Portal">
+      <button class="nav-tab active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard Utama</button>
+      <button class="nav-tab" data-view="divisi" onclick="switchView('divisi')">Arahan Panitia &amp; Divisi</button>
+      <button class="nav-tab" data-view="spreadsheet" onclick="switchView('spreadsheet')">Spreadsheet Mode</button>
+      <button class="nav-tab" data-view="harih" onclick="switchView('harih')">Eksekusi Hari H</button>
+      <button class="nav-tab" data-view="dokumen" onclick="switchView('dokumen')">Dokumen</button>
+      <button class="nav-tab" data-view="pasca" onclick="switchView('pasca')">Arsip &amp; Pasca</button>
+    </nav>
+
+    <div class="controls-right">
+      <label for="roleSelector" style="font-size:0.76rem; color:var(--text-secondary);">Role:</label>
+      <select id="roleSelector" onchange="changeRole(this.value)"></select>
+      <a href="presentation.html" class="btn btn-gold" title="Mode Presentasi"><i data-lucide="presentation" style="width:16px;height:16px;"></i><span class="btn-label">Presentasi</span></a>
+      <a href="mubes-hipmi.html" class="btn" title="Website Publik"><i data-lucide="globe" style="width:16px;height:16px;"></i><span class="btn-label">Publik</span></a>
+    </div>
+  </header>
+
+  <div class="live-marquee" aria-label="Informasi Berjalan MUBES 2026">
+    <div class="live-marquee-track">
+      <div class="live-marquee-group">
+        <span>MUBES HIPMI PT TELKOM UNIVERSITY PURWOKERTO &bull; SABTU, 19 DESEMBER 2026</span>
+        <span>LOKASI: RUANG KELAS CONNECTING &bull; ACARA INTERNAL PANITIA &amp; PENGURUS</span>
+        <span>FOKUS: LPJ 9 DEPARTEMEN &bull; SIDANG KOMISI AD/ART &bull; KETETAPAN MUBES (TANPA PEMILU)</span>
+        <span>KLIK DIVISI ANDA (PDD, KONSUMSI, PERKAP, ACARA, HUMAS) UNTUK LIHAT CHECKLIST PERSIAPAN</span>
+      </div>
+      <div class="live-marquee-group" aria-hidden="true">
+        <span>MUBES HIPMI PT TELKOM UNIVERSITY PURWOKERTO &bull; SABTU, 19 DESEMBER 2026</span>
+        <span>LOKASI: RUANG KELAS CONNECTING &bull; ACARA INTERNAL PANITIA &amp; PENGURUS</span>
+        <span>FOKUS: LPJ 9 DEPARTEMEN &bull; SIDANG KOMISI AD/ART &bull; KETETAPAN MUBES (TANPA PEMILU)</span>
+        <span>KLIK DIVISI ANDA (PDD, KONSUMSI, PERKAP, ACARA, HUMAS) UNTUK LIHAT CHECKLIST PERSIAPAN</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. DASHBOARD UTAMA -->
+    <section id="view-dashboard" class="view-panel active">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Dashboard Koordinasi MUBES 2026</h1>
+          <p class="page-sub">Ringkasan progres lintas 9 departemen resmi, validasi data master, dan isu yang memerlukan keputusan rapat.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <select id="dashDivFilter" onchange="renderDashboard()">
+            <option value="all">Semua Departemen (9 Unit)</option>
+          </select>
+          <select id="dashStatusFilter" onchange="renderDashboard()">
+            <option value="all">Semua Status</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="role-guide-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div style="font-size:0.95rem; font-weight:800;">Saya Panitia Divisi Apa? (Klik untuk Langsung Lihat Tugas Anda)</div>
+          <div class="pill pill-gold" id="portalLiveCountdown">H-10 &bull; 19 Des 2026</div>
+        </div>
+        <div class="step-flow-list">
+          <span class="step-flow-item"><span class="step-circle tabular">1</span><span>Pilih divisi Anda</span></span>
+          <span class="step-arrow" aria-hidden="true"><i data-lucide="arrow-right" style="width:14px;height:14px;"></i></span>
+          <span class="step-flow-item"><span class="step-circle tabular">2</span><span>Centang item yang sudah siap</span></span>
+          <span class="step-arrow" aria-hidden="true"><i data-lucide="arrow-right" style="width:14px;height:14px;"></i></span>
+          <span class="step-flow-item"><span class="step-circle tabular">3</span><span>Cek kolom Koordinasi Lintas Divisi</span></span>
+        </div>
+        <div class="role-chips-row">
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('pdd')"><i data-lucide="camera" style="width:14px;height:14px;"></i> PDD (Media)</button>
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('konsumsi')"><i data-lucide="utensils" style="width:14px;height:14px;"></i> Konsumsi</button>
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('perkap')"><i data-lucide="wrench" style="width:14px;height:14px;"></i> Perkap</button>
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('acara')"><i data-lucide="calendar-check" style="width:14px;height:14px;"></i> Acara</button>
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('humas')"><i data-lucide="megaphone" style="width:14px;height:14px;"></i> Humas</button>
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('kestari')"><i data-lucide="clipboard-check" style="width:14px;height:14px;"></i> Kestari</button>
+          <button type="button" class="role-chip" onclick="openPanitiaGuide('ti')"><i data-lucide="monitor" style="width:14px;height:14px;"></i> TI &amp; AV</button>
+          <a href="sidang.html" class="role-chip" style="background:var(--text-primary); color:#FFF; border-color:var(--text-primary); text-decoration:none;"><i data-lucide="tv" style="width:14px;height:14px;"></i> Layar Sidang Proyektor</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="dashKpiGrid"></div>
+
+      <div style="margin-bottom:0.65rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <h2 style="font-size:1.05rem; font-weight:800; letter-spacing:-0.015em;">Arahan Persiapan 5 Divisi Utama Panitia (Untuk Rapat)</h2>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Klik divisi di bawah ini agar tiap panitia langsung tahu apa yang harus disiapkan mulai sekarang.</p>
+        </div>
+        <button class="btn" onclick="openPanitiaGuide('pdd')">Lihat Semua 7 Divisi Panitia &rarr;</button>
+      </div>
+      <div class="panitia-spotlight-grid" id="dashPanitiaSpotlight"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+            <h2 style="font-size:1.05rem; font-weight:700;">Progres Tugas Lintas Divisi (Simulasi)</h2>
+            <button class="btn" onclick="switchView('spreadsheet')">Buka Spreadsheet &rarr;</button>
+          </div>
+          <div id="dashTaskList" style="display:grid; gap:0.65rem;"></div>
+        </div>
+
+        <div style="display:grid; gap:1rem; align-content:start;">
+          <div class="card">
+            <h2 style="font-size:1rem; font-weight:700; margin-bottom:0.65rem;">Validasi Data Master (Sinkron ke Publik &amp; Presentasi)</h2>
+            <div id="dashValidationList" style="display:grid; gap:0.55rem; font-size:0.83rem; margin-bottom:0.85rem;"></div>
+            <div id="dashSettingsFormWrap" style="border-top:1px solid var(--border); padding-top:0.75rem; display:grid; gap:0.45rem;"></div>
+          </div>
+
+          <div class="card" id="dashBudgetCard">
+            <h2 style="font-size:1rem; font-weight:700; margin-bottom:0.45rem;">Ringkasan Anggaran (Akses Terbatas)</h2>
+            <div id="dashBudgetContent" style="font-size:0.85rem;"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem;">Aktivitas Terbaru</h2>
+            <ul id="dashActivityLog" style="padding-left:1.1rem; font-size:0.81rem; color:var(--text-secondary); display:grid; gap:0.35rem;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ARAHAN PANITIA & DIVISI SAYA -->
+    <section id="view-divisi" class="view-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Arahan Persiapan Panitia &amp; Workspace Divisi</h1>
+          <p class="page-sub">Panduan kerja konkret untuk panitia penyelenggara (PDD, Konsumsi, Perkap, Acara, Humas, Kestari, TI) serta 9 Departemen Kabinet.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+          <div class="sheet-tabs" style="margin-bottom:0; border-bottom:none; padding-bottom:0;" id="divModeTabs">
+            <button type="button" class="sheet-tab active" data-dmode="panitia" onclick="switchDivWorkspaceMode('panitia')">Panitia Acara (5+2 Divisi)</button>
+            <button type="button" class="sheet-tab" data-dmode="kabinet" onclick="switchDivWorkspaceMode('kabinet')">9 Departemen Kabinet (LPJ)</button>
+          </div>
+          <select id="panitiaSelector" onchange="renderMyDivision()"></select>
+          <select id="myDivSelector" style="display:none;" onchange="renderMyDivision()"></select>
+        </div>
+      </div>
+
+      <div class="grid-2" id="myDivContent"></div>
+    </section>
+
+    <!-- 3. SPREADSHEET MODE -->
+    <section id="view-spreadsheet" class="view-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Spreadsheet Mode</h1>
+          <p class="page-sub">Pengelolaan data MUBES terstruktur dalam 10 sheet aktif. Klik sel untuk mengedit langsung, urutkan kolom, atau ekspor CSV/XLSX.</p>
+        </div>
+      </div>
+
+      <div class="sheet-tabs" id="sheetTabsBar"></div>
+
+      <div class="sheet-toolbar">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="sheetSearch" placeholder="Cari di sheet aktif..." oninput="renderActiveSheet()">
+          <select id="sheetDivFilter" onchange="renderActiveSheet()">
+            <option value="all">Semua Divisi</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button class="btn" id="btnAddRow" onclick="addSheetRow()">+ Tambah Baris</button>
+          <button class="btn" id="btnUndo" onclick="undoSheetChange()" disabled>Undo</button>
+          <button class="btn" onclick="openImportModal()">Import CSV</button>
+          <button class="btn" onclick="exportActiveCSV()">Export CSV</button>
+          <button class="btn btn-primary" onclick="exportAllXLSX()">Export XLSX</button>
+          <button class="btn" onclick="window.print()">Cetak</button>
+        </div>
+      </div>
+
+      <div class="sheet-table-wrap">
+        <table class="sheet-table" id="sheetTable"></table>
+      </div>
+      <div class="mobile-sheet-cards" id="mobileSheetCards"></div>
+      <div class="sheet-summary-bar" id="sheetSummaryBar"></div>
+    </section>
+
+    <!-- 4. EKSEKUSI HARI H (PHASE 3) -->
+    <section id="view-harih" class="view-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Eksekusi Hari H MUBES (Phase 3)</h1>
+          <p class="page-sub">Monitoring kesiapan Ruang Kelas Connecting &amp; perlengkapan, rundown operasional live, pencatatan isu &amp; keputusan, notulensi sidang, LPJ, realisasi RAB, dan risk register.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="sidang.html" class="btn btn-gold"><i data-lucide="tv" style="width:15px;height:15px;"></i> Layar Sidang Proyektor</a>
+          <button class="btn" onclick="window.print()">Cetak Laporan Hari H</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="hariHKpiGrid"></div>
+
+      <div class="sheet-tabs" id="hariHTabsBar">
+        <button class="sheet-tab active" data-hh="checklist" onclick="switchHariHTab('checklist')">1. Checklist Kesiapan &amp; Ruangan</button>
+        <button class="sheet-tab" data-hh="rundown" onclick="switchHariHTab('rundown')">2. Rundown Operasional Live</button>
+        <button class="sheet-tab" data-hh="issues" onclick="switchHariHTab('issues')">3. Isu &amp; Keputusan</button>
+        <button class="sheet-tab" data-hh="minutes" onclick="switchHariHTab('minutes')">4. Notulensi Rapat &amp; Sidang</button>
+        <button class="sheet-tab" data-hh="lpj_rab_risk" onclick="switchHariHTab('lpj_rab_risk')">5. LPJ, RAB Realisasi &amp; Risiko</button>
+      </div>
+
+      <div id="hariHContent"></div>
+    </section>
+
+    <!-- 5. DOKUMEN & REVIEW -->
+    <section id="view-dokumen" class="view-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Pusat Dokumen &amp; Review</h1>
+          <p class="page-sub">Pengendalian versi dokumen publik, internal, dan terbatas. Tautan hanya aktif jika file sumber tersedia.</p>
+        </div>
+      </div>
+      <div class="card desktop-table-only" style="padding:0; overflow-x:auto;">
+        <table class="sheet-table" id="portalDocsTable"></table>
+      </div>
+      <div id="portalDocsMobileCards" class="mobile-cards-only"></div>
+    </section>
+
+    <!-- 6. PASCA MUBES & KNOWLEDGE BASE (PHASE 4) -->
+    <section id="view-pasca" class="view-panel">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Arsip Pasca MUBES &amp; Knowledge Base</h1>
+          <p class="page-sub">Arsip ketetapan resmi MUBES, rekap evaluasi &amp; rekomendasi 9 departemen, rekap RAB final, dan paket handover kepengurusan berikutnya.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn" onclick="switchView('dokumen')">Pusat Dokumen</button>
+          <button class="btn btn-primary" onclick="exportFullBackupJSON()">Export Backup JSON Lengkap</button>
+          <button class="btn" onclick="exportAllXLSX()">Export XLSX</button>
+        </div>
+      </div>
+      <div id="pascaContent"></div>
+    </section>
+  </main>
+
+  <!-- ANDROID & iOS MOBILE APP BOTTOM NAV -->
+  <nav class="portal-mobile-bar" aria-label="Navigasi Mobile Portal">
+    <button type="button" class="portal-mob-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+      <i data-lucide="layout-dashboard" style="width:19px;height:19px;"></i>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" class="portal-mob-btn" data-view="divisi" onclick="switchView('divisi')">
+      <i data-lucide="clipboard-list" style="width:19px;height:19px;"></i>
+      <span>Panitia</span>
+    </button>
+    <button type="button" class="portal-mob-btn" data-view="spreadsheet" onclick="switchView('spreadsheet')">
+      <i data-lucide="table-2" style="width:19px;height:19px;"></i>
+      <span>Sheet</span>
+    </button>
+    <button type="button" class="portal-mob-btn" data-view="harih" onclick="switchView('harih')">
+      <i data-lucide="check-square" style="width:19px;height:19px;"></i>
+      <span>Hari H</span>
+    </button>
+    <button type="button" class="portal-mob-btn" data-view="pasca" onclick="switchView('pasca')">
+      <i data-lucide="archive" style="width:19px;height:19px;"></i>
+      <span>Arsip</span>
+    </button>
+  </nav>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- IMPORT CSV MODAL -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 style="font-family:var(--font-serif); font-size:1.5rem;">Import CSV ke Sheet Aktif</h3>
+        <button class="btn" onclick="closeImportModal()">Tutup</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+        Pilih file <code>.csv</code> dengan header yang sesuai kolom sheet aktif. Sistem akan menampilkan pratinjau baris sebelum menimpa atau menambahkan data.
+      </p>
+      <input type="file" id="csvFileInput" accept=".csv" onchange="previewCsvImport(event)" style="margin-bottom:1rem;">
+      <div id="csvPreviewContainer" style="font-size:0.8rem; max-height:240px; overflow:auto; border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:1rem; display:none;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn" onclick="closeImportModal()">Batal</button>
+        <button class="btn btn-primary" id="confirmImportBtn" onclick="confirmCsvImport()" disabled>Konfirmasi Import</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mubes-data.js"></script>
+  <script src="js/supabase-sync.js"></script>
+  <script>
+    const STORAGE_KEY = 'mubes_hipmi_portal_state_v2';
+    let currentRole = 'ketua_pelaksana';
+    let activeSheetKey = 'tasks';
+    let sortState = { col: null, asc: true };
+    let undoStack = [];
+    let pendingImportRows = null;
+
+    function buildInitialState() {
+      const s = JSON.parse(JSON.stringify(MUBES_DATA.portalSeedData));
+      const rabRows = [];
+      MUBES_DATA.rab.kategori.forEach(k => {
+        k.items.forEach(it => {
+          const volNum = parseFloat(String(it.volume).replace(/[^\d.]/g, '')) || 1;
+          const unitText = String(it.volume).replace(/[\d.\s]/g, '') || 'Paket';
+          rabRows.push({
+            kode: it.no,
+            divisi: k.nama.includes('Konsumsi') ? 'enterprise' : k.nama.includes('Kesekretariatan') ? 'po' : k.nama.includes('Perlengkapan') ? 'medkraf' : 'ti',
+            kategori: k.nama,
+            uraian: it.uraian,
+            volume: volNum,
+            satuan: unitText,
+            hargaSatuan: it.satuan,
+            statusPersetujuan: 'Rancangan',
+            realisasi: 0,
+            bukti: ''
+          });
+        });
+      });
+      const riskRows = MUBES_DATA.mitigasiRisiko.map(r => ({
+        id: r.id,
+        risiko: r.risiko,
+        divisi: r.kategori,
+        dampak: r.dampak,
+        kemungkinan: r.level === 'Kritis' ? 'Sedang' : r.level,
+        level: r.level,
+        mitigasi: r.mitigasi[0] || '',
+        pic: 'Panitia Terkait',
+        status: 'Terpantau'
+      }));
+      return {
+        tasks: s.tasks,
+        workPrograms: s.workPrograms,
+        milestones: s.milestones,
+        raciAssignments: s.raciAssignments,
+        rabItems: rabRows,
+        documents: s.documents,
+        risks: riskRows,
+        inventory: s.inventory,
+        lpjStatus: s.lpjStatus,
+        evaluations: s.evaluations,
+        activityLogs: [
+          'Portal MUBES dimuat dengan jadwal resmi Sabtu, 19 Desember 2026 di Ruang Kelas Connecting (Acara Internal).',
+          'Panduan persiapan 5 divisi utama panitia (PDD, Konsumsi, Perkap, Acara, Humas) siap dipakai.'
+        ],
+        readinessChecklist: s.readinessChecklist || [],
+        operationalRundown: MUBES_DATA.rundown.map(r => ({
+          ...r,
+          statusOperasional: 'Menunggu',
+          waktuAktual: r.waktu,
+          catatanLapangan: ''
+        })),
+        issuesDecisions: s.issuesDecisions || [],
+        meetingMinutes: s.meetingMinutes || [],
+        decrees: s.decrees || [],
+        handoverNotes: s.handoverNotes || [],
+        panitiaGuide: s.panitiaActionGuide || [],
+        sidangLive: s.sidangLive || {
+          activeRundownId: 1, quorumCount: 42, timerSeconds: 600, timerDuration: 600,
+          timerRunning: false, timerLabel: "Pembacaan LPJ Departemen (10 Menit)", timerStartedAt: null, bellMuted: false
+        },
+        settings: s.defaultSettings || {
+          tanggalResmi: "Sabtu, 19 Desember 2026",
+          waktuResmi: "08.00–17.30 WIB",
+          lokasiResmi: "Ruang Kelas Connecting, Telkom University Purwokerto",
+          periodeResmi: "2025/2026 (Validasi 2026/2027)",
+          targetPesertaResmi: "Seluruh Panitia & Pengurus Internal (Est. 51 Orang)",
+          isConfirmed: true
+        }
+      };
+    }
+
+    function ensurePhase3State(st) {
+      const seed = buildInitialState();
+      if (!Array.isArray(st.readinessChecklist)) st.readinessChecklist = seed.readinessChecklist;
+      if (!Array.isArray(st.operationalRundown)) st.operationalRundown = seed.operationalRundown;
+      if (!Array.isArray(st.issuesDecisions)) st.issuesDecisions = seed.issuesDecisions;
+      if (!Array.isArray(st.meetingMinutes)) st.meetingMinutes = seed.meetingMinutes;
+      if (!Array.isArray(st.decrees)) st.decrees = seed.decrees;
+      if (!Array.isArray(st.handoverNotes)) st.handoverNotes = seed.handoverNotes;
+      if (!Array.isArray(st.panitiaGuide) || st.panitiaGuide.length === 0) st.panitiaGuide = seed.panitiaGuide;
+      if (!st.sidangLive) st.sidangLive = seed.sidangLive;
+      if (!st.settings) st.settings = seed.settings;
+      return st;
+    }
+
+    let appState = (() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return ensurePhase3State(JSON.parse(saved));
+      } catch (e) {}
+      return buildInitialState();
+    })();
+
+    function saveState(logMessage) {
+      if (logMessage) {
+        appState.activityLogs.unshift(`[${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})}] ${logMessage}`);
+        appState.activityLogs = appState.activityLogs.slice(0, 15);
+      }
+      const indicator = document.getElementById('saveStatusIndicator');
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        indicator.textContent = 'Menyimpan...';
+        indicator.className = 'pill pill-gold';
+        if (window.MUBES_CLOUD) {
+          MUBES_CLOUD.pushState(appState, getRoleObj().label, logMessage || 'Update Portal MUBES', true);
+        } else {
+          indicator.textContent = 'Tersimpan (Lokal)';
+          indicator.className = 'pill pill-green';
+        }
+      } catch (e) {
+        indicator.textContent = 'Gagal menyimpan';
+        indicator.className = 'pill pill-red';
+      }
+    }
+
+    function resetDemoData() {
+      if (!confirm('Reset seluruh perubahan lokal kembali ke data simulasi awal?')) return;
+      appState = buildInitialState();
+      undoStack = [];
+      saveState('Data simulasi direset ke kondisi awal.');
+      renderAll();
+    }
+
+    function getRoleObj() {
+      return MUBES_DATA.portalSeedData.roles.find(r => r.id === currentRole) || MUBES_DATA.portalSeedData.roles[0];
+    }
+
+    function canEditSheet(sheetKey) {
+      const role = getRoleObj();
+      if (role.id === 'viewer') return false;
+      if (role.id === 'admin' || role.id === 'ketua_pelaksana') return true;
+      if (sheetKey === 'rabItems') return role.canEditBudget;
+      if (role.id === 'sekretaris') return ['documents', 'milestones', 'raciAssignments', 'tasks'].includes(sheetKey);
+      if (role.id === 'koor_divisi' || role.id === 'anggota') return ['tasks', 'workPrograms', 'inventory', 'lpjStatus'].includes(sheetKey);
+      return false;
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewName));
+      document.querySelectorAll('.portal-mob-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + viewName));
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'divisi') renderMyDivision();
+      if (viewName === 'spreadsheet') renderActiveSheet();
+      if (viewName === 'harih') renderHariH();
+      if (viewName === 'dokumen') renderDocumentsPanel();
+      if (viewName === 'pasca') renderPascaMubes();
+      if (typeof gsap !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        gsap.fromTo('#view-' + viewName, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' });
+        gsap.fromTo('#view-' + viewName + ' .card', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' });
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      startPortalCountdown();
+    }
+
+    function startPortalCountdown() {
+      const el = document.getElementById('portalLiveCountdown');
+      if (!el) return;
+      const target = new Date((MUBES_DATA.waktuTempat && MUBES_DATA.waktuTempat.countdownTarget) || '2026-12-19T08:00:00+07:00').getTime();
+      function update() {
+        const diff = target - Date.now();
+        if (diff <= 0) { el.textContent = 'Hari H MUBES • Kelas Connecting'; return; }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        el.textContent = `${d} Hari ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} • 19 Des 2026`;
+      }
+      update();
+      if (window._portalCdTimer) clearInterval(window._portalCdTimer);
+      window._portalCdTimer = setInterval(update, 1000);
+    }
+
+    function changeRole(roleId) {
+      currentRole = roleId;
+      renderAll();
+    }
+
+    function getDeptName(id) {
+      const d = MUBES_DATA.departemenKabinet.find(x => x.id === id);
+      return d ? d.nama : id;
+    }
+
+    // ── DASHBOARD ──
+    function renderDashboard() {
+      const divF = document.getElementById('dashDivFilter').value;
+      const stF = document.getElementById('dashStatusFilter').value;
+      const filtered = appState.tasks.filter(t =>
+        (divF === 'all' || t.division_id === divF) &&
+        (stF === 'all' || t.status === stF)
+      );
+
+      const total = filtered.length;
+      const done = filtered.filter(t => t.status === 'Selesai').length;
+      const active = filtered.filter(t => t.status === 'Berjalan').length;
+      const review = filtered.filter(t => t.status === 'Menunggu review' || t.status === 'Perlu revisi').length;
+      const avgProg = total ? Math.round(filtered.reduce((a, b) => a + Number(b.progress || 0), 0) / total) : 0;
+
+      document.getElementById('dashKpiGrid').innerHTML = `
+        <div class="card">
+          <div class="kpi-lbl">Progres Keseluruhan</div>
+          <div class="kpi-val tabular">${avgProg}%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${avgProg}%"></div></div>
+        </div>
+        <div class="card"><div class="kpi-lbl">Total Program / Tugas</div><div class="kpi-val tabular">${total}</div></div>
+        <div class="card"><div class="kpi-lbl">Berjalan</div><div class="kpi-val tabular">${active}</div></div>
+        <div class="card"><div class="kpi-lbl">Menunggu Review</div><div class="kpi-val tabular">${review}</div></div>
+        <div class="card"><div class="kpi-lbl">Selesai</div><div class="kpi-val tabular">${done}</div></div>
+      `;
+
+      const spotlightIds = ['pdd', 'konsumsi', 'perkap', 'acara', 'humas'];
+      document.getElementById('dashPanitiaSpotlight').innerHTML = spotlightIds.map(pid => {
+        const pg = appState.panitiaGuide.find(g => g.id === pid);
+        if (!pg) return '';
+        const doneCount = pg.checklistPersiapan.filter(c => c.selesai).length;
+        const totCount = pg.checklistPersiapan.length;
+        const pct = totCount ? Math.round((doneCount / totCount) * 100) : 0;
+        return `
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; padding:1rem;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.35rem;">
+                <div style="font-weight:700; font-size:0.94rem; line-height:1.25;">${pg.nama}</div>
+                <i data-lucide="${pg.icon || 'clipboard-check'}" style="width:17px;height:17px;color:var(--gold-dark);flex-shrink:0;"></i>
+              </div>
+              <div style="font-size:0.74rem; color:var(--gold-dark); font-weight:600;">${pg.kode} &bull; Koor: ${pg.koordinator.split('(')[0].trim()}</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:0.35rem;">${pg.checklistPersiapan[0]?.tugas || ''}</div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:600; margin-bottom:0.25rem;">
+                <span>Kesiapan Persiapan</span>
+                <span class="tabular">${doneCount}/${totCount} (${pct}%)</span>
+              </div>
+              <div class="progress-bar" style="margin-top:0; margin-bottom:0.6rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; font-size:0.78rem; padding:0.42rem;" onclick="openPanitiaGuide('${pg.id}')">Buka Arahan &amp; Checklist</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('dashTaskList').innerHTML = filtered.length ? filtered.map(t => `
+        <div style="border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem; display:flex; justify-content:space-between; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:600; font-size:0.9rem;">${t.title}</div>
+            <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:0.15rem;">${t.task_id} &bull; ${getDeptName(t.division_id)} &bull; PIC: ${t.owner} &bull; Tenggat: ${t.due_date}</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="pill pill-gold">${t.status}</span>
+            <div class="tabular" style="font-size:0.78rem; font-weight:700; margin-top:0.25rem;">${t.progress}%</div>
+          </div>
+        </div>
+      `).join('') : '<p style="color:var(--text-secondary); font-size:0.86rem;">Tidak ada tugas untuk filter ini.</p>';
+
+      document.getElementById('dashValidationList').innerHTML = MUBES_DATA.validationFlags.map(v => `
+        <div style="padding:0.55rem 0.7rem; background:var(--bg-page); border-radius:8px; border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+            <strong>${v.field}</strong>
+            <span class="pill ${appState.settings.isConfirmed ? 'pill-green' : 'pill-gold'}">${appState.settings.isConfirmed ? 'Terkonfirmasi' : v.status}</span>
+          </div>
+          <div style="color:var(--text-secondary); font-size:0.78rem; margin-top:0.2rem;">${v.detail}</div>
+        </div>
+      `).join('');
+
+      const canVal = getRoleObj().canValidate;
+      const st = appState.settings;
+      document.getElementById('dashSettingsFormWrap').innerHTML = `
+        <div style="font-size:0.78rem; font-weight:700;">Pengaturan Data Master (Sinkron ke Publik &amp; Presentasi)</div>
+        <div class="form-grid-2">
+          <input type="text" id="setTanggal" value="${String(st.tanggalResmi).replace(/"/g, '&quot;')}" ${canVal ? '' : 'disabled'} placeholder="Tanggal Acara">
+          <input type="text" id="setLokasi" value="${String(st.lokasiResmi).replace(/"/g, '&quot;')}" ${canVal ? '' : 'disabled'} placeholder="Lokasi">
+          <input type="text" id="setPeserta" value="${String(st.targetPesertaResmi).replace(/"/g, '&quot;')}" ${canVal ? '' : 'disabled'} placeholder="Target Peserta">
+          <input type="text" id="setPeriode" value="${String(st.periodeResmi).replace(/"/g, '&quot;')}" ${canVal ? '' : 'disabled'} placeholder="Periode Kabinet">
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.2rem;">
+          <label style="font-size:0.76rem; display:flex; align-items:center; gap:0.35rem;">
+            <input type="checkbox" id="setConfirmed" ${st.isConfirmed ? 'checked' : ''} ${canVal ? '' : 'disabled'}> Tandai Data Terkonfirmasi
+          </label>
+          <button class="btn btn-primary" style="padding:0.35rem 0.7rem; font-size:0.76rem;" ${canVal ? '' : 'disabled'} onclick="saveMasterSettings()">Simpan &amp; Sinkronkan</button>
+        </div>
+      `;
+
+      const role = getRoleObj();
+      const budgetEl = document.getElementById('dashBudgetContent');
+      if (role.canViewBudget) {
+        const totalRab = appState.rabItems.reduce((s, r) => s + (Number(r.volume) * Number(r.hargaSatuan)), 0);
+        const totalReal = appState.rabItems.reduce((s, r) => s + Number(r.realisasi || 0), 0);
+        budgetEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;"><span>Total Rancangan RAB:</span><strong class="tabular">Rp ${totalRab.toLocaleString('id-ID')}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;"><span>Total Realisasi:</span><strong class="tabular">Rp ${totalReal.toLocaleString('id-ID')}</strong></div>
+          <span class="pill pill-gold">Akses terbuka untuk role: ${role.label}</span>
+        `;
+      } else {
+        budgetEl.innerHTML = `<span class="pill">Ringkasan finansial hanya tampil untuk role Bendahara, Ketua Pelaksana, SC, atau Admin.</span>`;
+      }
+
+      document.getElementById('dashActivityLog').innerHTML = appState.activityLogs.map(l => `<li>${l}</li>`).join('');
+    }
+
+    function saveMasterSettings() {
+      appState.settings = {
+        tanggalResmi: document.getElementById('setTanggal').value.trim() || 'Jadwal segera dikonfirmasi',
+        waktuResmi: appState.settings.waktuResmi || '08.00–17.30 WIB',
+        lokasiResmi: document.getElementById('setLokasi').value.trim() || 'Ruang Kelas Connecting, Telkom University Purwokerto',
+        targetPesertaResmi: document.getElementById('setPeserta').value.trim() || '51 Peserta Sidang',
+        periodeResmi: document.getElementById('setPeriode').value.trim() || '2025/2026',
+        isConfirmed: document.getElementById('setConfirmed').checked
+      };
+      saveState('Pengaturan master disinkronkan ke website publik & presentasi.');
+      renderDashboard();
+    }
+
+    // ── ARAHAN PANITIA & DIVISI SAYA ──
+    let divWorkspaceMode = 'panitia';
+
+    function switchDivWorkspaceMode(mode) {
+      divWorkspaceMode = mode;
+      document.querySelectorAll('#divModeTabs .sheet-tab').forEach(b => b.classList.toggle('active', b.dataset.dmode === mode));
+      document.getElementById('panitiaSelector').style.display = mode === 'panitia' ? 'inline-block' : 'none';
+      document.getElementById('myDivSelector').style.display = mode === 'kabinet' ? 'inline-block' : 'none';
+      renderMyDivision();
+    }
+
+    function openPanitiaGuide(panitiaId) {
+      divWorkspaceMode = 'panitia';
+      document.querySelectorAll('#divModeTabs .sheet-tab').forEach(b => b.classList.toggle('active', b.dataset.dmode === 'panitia'));
+      document.getElementById('panitiaSelector').style.display = 'inline-block';
+      document.getElementById('myDivSelector').style.display = 'none';
+      document.getElementById('panitiaSelector').value = panitiaId;
+      switchView('divisi');
+    }
+
+    function renderMyDivision() {
+      const editable = canEditSheet('tasks');
+      if (divWorkspaceMode === 'panitia') {
+        const pid = document.getElementById('panitiaSelector').value || 'pdd';
+        const pg = appState.panitiaGuide.find(g => g.id === pid) || appState.panitiaGuide[0];
+        const doneCount = pg.checklistPersiapan.filter(c => c.selesai).length;
+        const totCount = pg.checklistPersiapan.length;
+        const pct = totCount ? Math.round((doneCount / totCount) * 100) : 0;
+
+        document.getElementById('myDivContent').innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.3rem;">
+              <h2 style="font-size:1.4rem; font-weight:800; letter-spacing:-0.02em;">${pg.nama}</h2>
+              <i data-lucide="${pg.icon || 'clipboard-check'}" style="width:22px;height:22px;color:var(--gold-dark);flex-shrink:0;"></i>
+            </div>
+            <div style="font-size:0.8rem; font-weight:600; color:var(--gold-dark); margin-bottom:0.65rem;">Divisi ${pg.kode} &bull; Grup WA: ${pg.grupWa}</div>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1rem;">${pg.fokusUtama}</p>
+
+            <div style="background:var(--bg-page); padding:0.9rem; border-radius:10px; border:1px solid var(--border); margin-bottom:1rem; font-size:0.84rem; display:grid; gap:0.35rem;">
+              <div><strong>Koordinator:</strong> ${pg.koordinator}</div>
+              <div><strong>Anggota Tim:</strong> ${pg.anggota.length ? pg.anggota.join(', ') : 'Koordinator & koordinasi lintas bidang'}</div>
+            </div>
+
+            <div style="background:var(--gold-soft); padding:0.9rem; border-radius:10px; border:1px solid var(--border); font-size:0.84rem; margin-bottom:1rem;">
+              <div style="font-weight:700; color:var(--gold-dark); margin-bottom:0.25rem; display:flex; align-items:center; gap:0.35rem;">
+                <i data-lucide="git-merge" style="width:15px;height:15px;"></i>
+                <span>Koordinasi Lintas Divisi (Jangan Sampai Terlewat)</span>
+              </div>
+              <div>${pg.koordinasiLintas}</div>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" onclick="copyPanitiaBriefWA('${pg.id}')">
+                <i data-lucide="share-2" style="width:15px;height:15px;"></i>
+                <span>Salin Brief Grup WA</span>
+              </button>
+              <button type="button" class="btn" onclick="window.print()">
+                <i data-lucide="printer" style="width:15px;height:15px;"></i>
+                <span>Cetak Kartu Tugas</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem; flex-wrap:wrap; gap:0.5rem;">
+              <h3 style="font-size:1rem; font-weight:700;">Apa yang Harus Disiapkan? (${doneCount}/${totCount} Selesai &bull; ${pct}%)</h3>
+              <span class="pill ${pct === 100 ? 'pill-green' : 'pill-gold'}">${pct}% Siap</span>
+            </div>
+            <div class="progress-bar" style="margin-top:0; margin-bottom:0.9rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+            <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:10px; padding:0.7rem; margin-bottom:0.9rem; display:grid; gap:0.4rem;">
+              <div style="font-size:0.78rem; font-weight:700;">+ Tambah Item Persiapan Divisi ${pg.kode}</div>
+              <input type="text" id="newPanitiaItemText" placeholder="Contoh: Survey harga cetak banner di Purwokerto" ${editable ? '' : 'disabled'}>
+              <div class="form-grid-3">
+                <input type="text" id="newPanitiaTarget" placeholder="Target (mis. 15 Des)" ${editable ? '' : 'disabled'}>
+                <input type="text" id="newPanitiaCost" placeholder="Est. Biaya / -" ${editable ? '' : 'disabled'}>
+                <button class="btn btn-primary" ${editable ? '' : 'disabled'} onclick="addPanitiaChecklist('${pg.id}')">Tambah</button>
+              </div>
+            </div>
+
+            <div style="display:grid; gap:0.6rem;">
+              ${pg.checklistPersiapan.map((item, idx) => `
+                <label style="display:flex; gap:0.65rem; align-items:flex-start; border:1px solid var(--border); border-radius:10px; padding:0.75rem; cursor:pointer; background:${item.selesai ? '#F4FAF6' : 'var(--bg-surface)'};">
+                  <input type="checkbox" ${item.selesai ? 'checked' : ''} ${editable ? '' : 'disabled'} onchange="togglePanitiaChecklist('${pg.id}', ${idx}, this.checked)" style="margin-top:0.2rem; width:18px; height:18px; accent-color:var(--gold);">
+                  <div style="flex:1;">
+                    <div style="font-weight:600; font-size:0.86rem; text-decoration:${item.selesai ? 'line-through' : 'none'}; color:${item.selesai ? 'var(--text-secondary)' : 'var(--text-primary)'};">${item.tugas}</div>
+                    <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:0.2rem;">
+                      <span class="pill">${item.id}</span> &bull; Target: <strong>${item.target}</strong> &bull; Anggaran: ${item.estBiaya}
+                    </div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      const divId = document.getElementById('myDivSelector').value;
+      const d = MUBES_DATA.departemenKabinet.find(x => x.id === divId) || MUBES_DATA.departemenKabinet[0];
+      const divTasks = appState.tasks.filter(t => t.division_id === d.id);
+      const divPrograms = appState.workPrograms.filter(w => w.division_id === d.id);
+      const lpj = appState.lpjStatus.find(l => l.division_id === d.id);
+
+      document.getElementById('myDivContent').innerHTML = `
+        <div class="card">
+          <h2 style="font-size:1.45rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.25rem;">${d.nama}</h2>
+          <div style="font-size:0.78rem; font-weight:600; color:var(--gold-dark); margin-bottom:0.65rem;">Kode Unit: ${d.kode} &bull; Departemen Resmi</div>
+          <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:1rem;">${d.deskripsi}</p>
+
+          <div style="background:var(--bg-page); padding:0.85rem; border-radius:10px; border:1px solid var(--border); margin-bottom:1rem; font-size:0.84rem;">
+            <div><strong>Mandat / Fokus:</strong> ${d.fokus}</div>
+            <div style="margin-top:0.3rem;"><strong>Pimpinan:</strong> ${d.pimpinan.map(p => `${p.nama} (${p.jabatan})`).join(', ')}</div>
+            <div style="margin-top:0.3rem;"><strong>Anggota:</strong> ${d.staf.length ? d.staf.map(s => s.nama).join(', ') : 'Unit Pimpinan'}</div>
+          </div>
+
+          <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:0.45rem;">Program Kerja &amp; KPI Divisi (${divPrograms.length})</h3>
+          <div style="display:grid; gap:0.5rem; margin-bottom:1rem;">
+            ${divPrograms.map(wp => `
+              <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:8px; padding:0.65rem; font-size:0.82rem;">
+                <div><strong>${wp.program}</strong> <span class="pill">${wp.status}</span></div>
+                <div style="color:var(--text-secondary); margin-top:0.2rem;">Output: ${wp.output} &bull; KPI: ${wp.kpi} &bull; Timeline: ${wp.timeline}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:0.85rem;">
+            <h4 style="font-size:0.85rem; font-weight:700; margin-bottom:0.45rem;">Panduan Onboarding Koordinator Divisi</h4>
+            <ol style="padding-left:1.15rem; font-size:0.78rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+              ${(MUBES_DATA.portalSeedData.coordinatorOnboarding || []).map(step => `<li>${step.replace(/^\d+\.\s*/, '')}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="font-size:1rem; font-weight:700;">Tugas &amp; Deliverables Divisi (${divTasks.length})</h3>
+            <span class="pill pill-gold">LPJ: ${lpj ? lpj.statusDokumen + ' (' + lpj.progresPersen + '%)' : '-'}</span>
+          </div>
+
+          <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:10px; padding:0.75rem; margin-bottom:0.9rem; display:grid; gap:0.45rem;">
+            <div style="font-size:0.78rem; font-weight:700;">+ Tambah Tugas Divisi Baru</div>
+            <input type="text" id="newDivTaskTitle" placeholder="Judul tugas / deliverable divisi" ${editable ? '' : 'disabled'}>
+            <div class="form-grid-3">
+              <input type="text" id="newDivTaskPic" placeholder="PIC" ${editable ? '' : 'disabled'}>
+              <input type="date" id="newDivTaskDue" value="2026-12-16" ${editable ? '' : 'disabled'}>
+              <button class="btn btn-primary" ${editable ? '' : 'disabled'} onclick="addDivisionTask('${d.id}')">Tambah</button>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:0.75rem;">
+            ${divTasks.map(t => `
+              <div style="border:1px solid var(--border); border-radius:10px; padding:0.8rem;">
+                <div style="font-weight:600; font-size:0.88rem;">${t.task_id}: ${t.title}</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin:0.2rem 0 0.5rem;">PIC: ${t.owner} &bull; Deadline: ${t.due_date} &bull; Ketergantungan: ${t.dependency || '-'}</div>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                  <select ${editable ? '' : 'disabled'} onchange="updateTaskField('${t.task_id}', 'status', this.value)">
+                    ${MUBES_DATA.portalSeedData.statuses.map(st => `<option value="${st}" ${t.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                  <input type="number" min="0" max="100" value="${t.progress}" style="width:76px;" ${editable ? '' : 'disabled'} onchange="updateTaskField('${t.task_id}', 'progress', Number(this.value))"> %
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addDivisionTask(divId) {
+      const title = document.getElementById('newDivTaskTitle').value.trim();
+      const owner = document.getElementById('newDivTaskPic').value.trim() || 'Koordinator Divisi';
+      const due = document.getElementById('newDivTaskDue').value || '2026-12-16';
+      if (!title) return alert('Isi judul tugas terlebih dahulu.');
+      undoStack.push(JSON.stringify(appState));
+      const id = 'TSK-' + String(appState.tasks.length + 1).padStart(2, '0');
+      appState.tasks.unshift({
+        task_id: id, division_id: divId, title, description: '', category: 'Persiapan MUBES',
+        owner, contributors: '', priority: 'Sedang', status: 'Belum dimulai',
+        start_date: new Date().toISOString().slice(0, 10), due_date: due, progress: 0,
+        budget_estimate: 0, dependency: '-', risk: '-', attachment_url: '', notes: 'Ditambahkan dari Workspace Divisi',
+        updated_at: new Date().toISOString().slice(0, 10)
+      });
+      saveState(`Tambah tugas ${id} pada ${getDeptName(divId)}`);
+      document.getElementById('btnUndo').disabled = false;
+      renderMyDivision();
+    }
+
+    function togglePanitiaChecklist(pid, idx, checked) {
+      const pg = appState.panitiaGuide.find(g => g.id === pid);
+      if (!pg || !pg.checklistPersiapan[idx]) return;
+      pg.checklistPersiapan[idx].selesai = checked;
+      saveState(`Checklist ${pg.kode} (${pg.checklistPersiapan[idx].id} -> ${checked ? 'Siap' : 'Belum'})`);
+      renderMyDivision();
+      renderDashboard();
+    }
+
+    function addPanitiaChecklist(pid) {
+      const pg = appState.panitiaGuide.find(g => g.id === pid);
+      const tugas = document.getElementById('newPanitiaItemText').value.trim();
+      const target = document.getElementById('newPanitiaTarget').value.trim() || 'Segera';
+      const estBiaya = document.getElementById('newPanitiaCost').value.trim() || '-';
+      if (!pg || !tugas) return alert('Isi rincian persiapan terlebih dahulu.');
+      pg.checklistPersiapan.push({
+        id: pg.kode + '-' + (pg.checklistPersiapan.length + 1),
+        tugas, target, estBiaya, selesai: false
+      });
+      saveState(`Tambah arahan ${pg.kode}: ${tugas}`);
+      renderMyDivision();
+      renderDashboard();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function copyPanitiaBriefWA(pid) {
+      const pg = appState.panitiaGuide.find(g => g.id === pid);
+      if (!pg) return;
+      const url = `${window.location.origin}${window.location.pathname}?panitia=${pg.id}`;
+      const list = pg.checklistPersiapan.map((c, i) => `${i + 1}. ${c.selesai ? '[SELESAI] ' : ''}${c.tugas} (Target: ${c.target})`).join('\n');
+      const text = `*ARAHAN PERSIAPAN DIVISI ${pg.kode} — MUBES HIPMI PT 2026*\n`
+        + `Jadwal: Sabtu, 19 Desember 2026 (08.00–17.30 WIB)\n`
+        + `Lokasi: Ruang Kelas Connecting (Acara Internal)\n`
+        + `Koordinator: ${pg.koordinator}\n\n`
+        + `*Yang Harus Disiapkan:*\n${list}\n\n`
+        + `*Koordinasi Lintas Divisi:*\n${pg.koordinasiLintas}\n\n`
+        + `Update progres langsung di portal:\n${url}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`Brief WA Divisi ${pg.kode} berhasil disalin!`);
+        }).catch(() => {
+          prompt('Salin teks brief WA di bawah ini:', text);
+        });
+      } else {
+        prompt('Salin teks brief WA di bawah ini:', text);
+      }
+    }
+
+    function updateTaskField(taskId, field, value) {
+      const idx = appState.tasks.findIndex(t => t.task_id === taskId);
+      if (idx === -1) return;
+      undoStack.push(JSON.stringify(appState));
+      appState.tasks[idx][field] = value;
+      appState.tasks[idx].updated_at = new Date().toISOString().slice(0, 10);
+      saveState(`Update ${taskId} (${field} -> ${value})`);
+      document.getElementById('btnUndo').disabled = false;
+      renderMyDivision();
+    }
+
+    function togglePanitiaChecklist(pid, idx, checked) {
+      const pg = appState.panitiaGuide.find(g => g.id === pid);
+      if (!pg || !pg.checklistPersiapan[idx]) return;
+      pg.checklistPersiapan[idx].selesai = checked;
+      saveState(`Checklist ${pg.kode} (${pg.checklistPersiapan[idx].id} -> ${checked ? 'Siap' : 'Belum'})`);
+      renderMyDivision();
+      renderDashboard();
+    }
+
+    function addPanitiaChecklist(pid) {
+      const pg = appState.panitiaGuide.find(g => g.id === pid);
+      const tugas = document.getElementById('newPanitiaItemText').value.trim();
+      const target = document.getElementById('newPanitiaTarget').value.trim() || 'Segera';
+      const estBiaya = document.getElementById('newPanitiaCost').value.trim() || '-';
+      if (!pg || !tugas) return alert('Isi rincian persiapan terlebih dahulu.');
+      pg.checklistPersiapan.push({
+        id: pg.kode + '-' + (pg.checklistPersiapan.length + 1),
+        tugas, target, estBiaya, selesai: false
+      });
+      saveState(`Tambah arahan ${pg.kode}: ${tugas}`);
+      renderMyDivision();
+      renderDashboard();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function copyPanitiaBriefWA(pid) {
+      const pg = appState.panitiaGuide.find(g => g.id === pid);
+      if (!pg) return;
+      const url = `${window.location.origin}${window.location.pathname}?panitia=${pg.id}`;
+      const list = pg.checklistPersiapan.map((c, i) => `${i + 1}. ${c.selesai ? '[SELESAI] ' : ''}${c.tugas} (Target: ${c.target})`).join('\n');
+      const text = `*ARAHAN PERSIAPAN DIVISI ${pg.kode} — MUBES HIPMI PT 2026*\n`
+        + `Jadwal: Sabtu, 19 Desember 2026 (08.00–17.30 WIB)\n`
+        + `Lokasi: Ruang Kelas Connecting (Acara Internal)\n`
+        + `Koordinator: ${pg.koordinator}\n\n`
+        + `*Yang Harus Disiapkan:*\n${list}\n\n`
+        + `*Koordinasi Lintas Divisi:*\n${pg.koordinasiLintas}\n\n`
+        + `Update progres langsung di portal:\n${url}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`Brief WA Divisi ${pg.kode} berhasil disalin!`);
+        }).catch(() => {
+          prompt('Salin teks brief WA di bawah ini:', text);
+        });
+      } else {
+        prompt('Salin teks brief WA di bawah ini:', text);
+      }
+    }
+
+    // ── SPREADSHEET MODE (10 SHEETS) ──
+    const SHEETS_META = [
+      { key: 'tasks', label: '1. Master Tugas', divField: 'division_id', cols: [
+        { k: 'task_id', l: 'ID' }, { k: 'division_id', l: 'Divisi', type: 'div' }, { k: 'title', l: 'Program/Tugas' },
+        { k: 'category', l: 'Kategori', type: 'cat' }, { k: 'owner', l: 'PIC' },
+        { k: 'priority', l: 'Prioritas', type: 'prio' }, { k: 'status', l: 'Status', type: 'status' },
+        { k: 'start_date', l: 'Mulai', type: 'date' }, { k: 'due_date', l: 'Deadline', type: 'date' },
+        { k: 'progress', l: 'Progres (%)', type: 'number' }, { k: 'budget_estimate', l: 'Est. Biaya', type: 'number' },
+        { k: 'dependency', l: 'Ketergantungan' }, { k: 'notes', l: 'Catatan' }
+      ]},
+      { key: 'workPrograms', label: '2. Rencana Kerja Divisi', divField: 'division_id', cols: [
+        { k: 'division_id', l: 'Divisi', type: 'div' }, { k: 'program', l: 'Program Kerja' }, { k: 'tujuan', l: 'Tujuan' },
+        { k: 'output', l: 'Output' }, { k: 'kpi', l: 'KPI' }, { k: 'pic', l: 'PIC' },
+        { k: 'timeline', l: 'Timeline' }, { k: 'kebutuhan', l: 'Kebutuhan' }, { k: 'anggaran', l: 'Est. Anggaran', type: 'number' },
+        { k: 'status', l: 'Status', type: 'status' }
+      ]},
+      { key: 'milestones', label: '3. Timeline & Milestone', cols: [
+        { k: 'id', l: 'ID' }, { k: 'fase', l: 'Fase' }, { k: 'judul', l: 'Milestone' },
+        { k: 'targetDate', l: 'Target Tanggal' }, { k: 'pic', l: 'PIC' }, { k: 'status', l: 'Status', type: 'status' }, { k: 'catatan', l: 'Catatan' }
+      ]},
+      { key: 'raciAssignments', label: '4. Matriks PIC / RACI', cols: [
+        { k: 'id', l: 'ID' }, { k: 'aktivitas', l: 'Aktivitas' }, { k: 'responsible', l: 'Responsible (R)' },
+        { k: 'accountable', l: 'Accountable (A)' }, { k: 'consulted', l: 'Consulted (C)' }, { k: 'informed', l: 'Informed (I)' },
+        { k: 'deadline', l: 'Deadline' }, { k: 'status', l: 'Status', type: 'status' }
+      ]},
+      { key: 'rabItems', label: '5. Anggaran & RAB', divField: 'divisi', cols: [
+        { k: 'kode', l: 'Kode' }, { k: 'divisi', l: 'Divisi', type: 'div' }, { k: 'kategori', l: 'Kategori' },
+        { k: 'uraian', l: 'Uraian' }, { k: 'volume', l: 'Volume', type: 'number' }, { k: 'satuan', l: 'Satuan' },
+        { k: 'hargaSatuan', l: 'Harga Satuan', type: 'number' }, { k: '_subtotal', l: 'Subtotal (Formula)', readonly: true },
+        { k: 'statusPersetujuan', l: 'Status Persetujuan' }, { k: 'realisasi', l: 'Realisasi', type: 'number' }, { k: 'bukti', l: 'Bukti' }
+      ]},
+      { key: 'documents', label: '6. Dokumen & Deliverables', cols: [
+        { k: 'nama', l: 'Nama Dokumen' }, { k: 'kategori', l: 'Kategori' }, { k: 'divisiPemilik', l: 'Divisi Pemilik' },
+        { k: 'versi', l: 'Versi' }, { k: 'pic', l: 'PIC' }, { k: 'statusReview', l: 'Status Review' },
+        { k: 'tanggalUpdate', l: 'Tanggal Update', type: 'date' }, { k: 'linkFile', l: 'Link File' }, { k: 'catatan', l: 'Catatan' }
+      ]},
+      { key: 'risks', label: '7. Risiko & Mitigasi', cols: [
+        { k: 'id', l: 'ID' }, { k: 'risiko', l: 'Risiko' }, { k: 'divisi', l: 'Kategori/Divisi' },
+        { k: 'dampak', l: 'Dampak' }, { k: 'kemungkinan', l: 'Kemungkinan' }, { k: 'level', l: 'Level' },
+        { k: 'mitigasi', l: 'Mitigasi' }, { k: 'pic', l: 'PIC' }, { k: 'status', l: 'Status' }
+      ]},
+      { key: 'inventory', label: '8. Inventaris/Kebutuhan', divField: 'divisi', cols: [
+        { k: 'id', l: 'ID' }, { k: 'item', l: 'Item Kebutuhan' }, { k: 'divisi', l: 'Divisi', type: 'div' },
+        { k: 'jumlah', l: 'Jumlah' }, { k: 'pic', l: 'PIC' }, { k: 'status', l: 'Status' }, { k: 'catatan', l: 'Catatan' }
+      ]},
+      { key: 'lpjStatus', label: '9. LPJ per Departemen', divField: 'division_id', cols: [
+        { k: 'division_id', l: 'Departemen', type: 'div' }, { k: 'kadep', l: 'Kepala Departemen / Unit' },
+        { k: 'statusDokumen', l: 'Status Dokumen', type: 'status' }, { k: 'progresPersen', l: 'Progres (%)', type: 'number' },
+        { k: 'catatan', l: 'Catatan' }
+      ]},
+      { key: 'evaluations', label: '10. Evaluasi & Rekomendasi', cols: [
+        { k: 'id', l: 'ID' }, { k: 'divisi', l: 'Divisi' }, { k: 'aspek', l: 'Aspek Evaluasi' },
+        { k: 'kondisiSaatIni', l: 'Kondisi Saat Ini' }, { k: 'rekomendasi', l: 'Rekomendasi' },
+        { k: 'pic', l: 'PIC' }, { k: 'prioritas', l: 'Prioritas', type: 'prio' }
+      ]}
+    ];
+
+    function renderSheetTabs() {
+      document.getElementById('sheetTabsBar').innerHTML = SHEETS_META.map(s => `
+        <button class="sheet-tab ${s.key === activeSheetKey ? 'active' : ''}" onclick="selectSheet('${s.key}')">${s.label}</button>
+      `).join('');
+    }
+
+    function selectSheet(key) {
+      activeSheetKey = key;
+      sortState = { col: null, asc: true };
+      renderSheetTabs();
+      renderActiveSheet();
+    }
+
+    function getFilteredRows(meta) {
+      const q = (document.getElementById('sheetSearch').value || '').toLowerCase();
+      const divF = document.getElementById('sheetDivFilter').value;
+      let rows = appState[meta.key].map((r, origIdx) => ({ r, origIdx }));
+      if (divF !== 'all' && meta.divField) {
+        rows = rows.filter(x => x.r[meta.divField] === divF);
+      }
+      if (q) {
+        rows = rows.filter(x => JSON.stringify(x.r).toLowerCase().includes(q));
+      }
+      if (sortState.col) {
+        rows.sort((a, b) => {
+          const va = String(a.r[sortState.col] ?? '');
+          const vb = String(b.r[sortState.col] ?? '');
+          return sortState.asc ? va.localeCompare(vb, undefined, { numeric: true }) : vb.localeCompare(va, undefined, { numeric: true });
+        });
+      }
+      return rows;
+    }
+
+    function renderCellControl(meta, rowObj, origIdx, col, editable) {
+      if (col.k === '_subtotal') {
+        const sub = (Number(rowObj.volume || 0) * Number(rowObj.hargaSatuan || 0));
+        return `<strong class="tabular">Rp ${sub.toLocaleString('id-ID')}</strong>`;
+      }
+      const val = rowObj[col.k] ?? '';
+      if (!editable || col.readonly) {
+        if (col.type === 'div') return `<span>${getDeptName(val)}</span>`;
+        return `<span>${val}</span>`;
+      }
+      if (col.type === 'div') {
+        return `<select class="sheet-cell-select" onchange="editCell('${meta.key}', ${origIdx}, '${col.k}', this.value)">
+          ${MUBES_DATA.departemenKabinet.map(d => `<option value="${d.id}" ${val === d.id ? 'selected' : ''}>${d.nama}</option>`).join('')}
+        </select>`;
+      }
+      if (col.type === 'status') {
+        return `<select class="sheet-cell-select" onchange="editCell('${meta.key}', ${origIdx}, '${col.k}', this.value)">
+          ${MUBES_DATA.portalSeedData.statuses.map(st => `<option value="${st}" ${val === st ? 'selected' : ''}>${st}</option>`).join('')}
+        </select>`;
+      }
+      if (col.type === 'prio') {
+        return `<select class="sheet-cell-select" onchange="editCell('${meta.key}', ${origIdx}, '${col.k}', this.value)">
+          ${MUBES_DATA.portalSeedData.priorities.map(pr => `<option value="${pr}" ${val === pr ? 'selected' : ''}>${pr}</option>`).join('')}
+        </select>`;
+      }
+      if (col.type === 'cat') {
+        return `<select class="sheet-cell-select" onchange="editCell('${meta.key}', ${origIdx}, '${col.k}', this.value)">
+          ${MUBES_DATA.portalSeedData.categories.map(c => `<option value="${c}" ${val === c ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>`;
+      }
+      const inputType = col.type === 'number' ? 'number' : (col.type === 'date' ? 'date' : 'text');
+      return `<input class="sheet-cell-input tabular" type="${inputType}" value="${String(val).replace(/"/g, '&quot;')}" onchange="editCell('${meta.key}', ${origIdx}, '${col.k}', ${col.type === 'number' ? 'Number(this.value)' : 'this.value'})">`;
+    }
+
+    function renderActiveSheet() {
+      const meta = SHEETS_META.find(s => s.key === activeSheetKey);
+      const role = getRoleObj();
+      const editable = canEditSheet(meta.key);
+      document.getElementById('btnAddRow').disabled = !editable;
+
+      // Role-gate RAB sheet
+      if (meta.key === 'rabItems' && !role.canViewBudget) {
+        document.getElementById('sheetTable').innerHTML = `<tbody><tr><td style="padding:2rem; text-align:center;">Akses sheet Anggaran &amp; RAB dibatasi untuk role Bendahara, Ketua Pelaksana, Steering Committee, atau Admin.</td></tr></tbody>`;
+        document.getElementById('mobileSheetCards').innerHTML = '';
+        document.getElementById('sheetSummaryBar').innerHTML = `<span>Akses terbatas sesuai role (${role.label})</span>`;
+        return;
+      }
+
+      const rows = getFilteredRows(meta);
+      const thead = `<thead><tr>${meta.cols.map(c => `<th onclick="sortSheet('${c.k}')">${c.l} ${sortState.col === c.k ? (sortState.asc ? '▲' : '▼') : ''}</th>`).join('')}${editable ? '<th>Aksi</th>' : ''}</tr></thead>`;
+      const tbody = `<tbody>${rows.map(({ r, origIdx }) => `
+        <tr>
+          ${meta.cols.map(c => `<td>${renderCellControl(meta, r, origIdx, c, editable)}</td>`).join('')}
+          ${editable ? `<td><button class="btn btn-danger" style="padding:0.25rem 0.5rem; font-size:0.74rem;" onclick="deleteSheetRow('${meta.key}', ${origIdx})">Hapus</button></td>` : ''}
+        </tr>
+      `).join('')}</tbody>`;
+      document.getElementById('sheetTable').innerHTML = thead + tbody;
+
+      // Mobile card-row editor
+      document.getElementById('mobileSheetCards').innerHTML = rows.map(({ r, origIdx }) => `
+        <div class="card" style="display:grid; gap:0.45rem;">
+          ${meta.cols.map(c => `
+            <div>
+              <div style="font-size:0.72rem; color:var(--text-secondary); font-weight:600;">${c.l}</div>
+              <div>${renderCellControl(meta, r, origIdx, c, editable)}</div>
+            </div>
+          `).join('')}
+          ${editable ? `<button class="btn btn-danger" onclick="deleteSheetRow('${meta.key}', ${origIdx})">Hapus Baris</button>` : ''}
+        </div>
+      `).join('');
+
+      let summaryExtra = '';
+      if (meta.key === 'rabItems') {
+        const tot = rows.reduce((s, x) => s + (Number(x.r.volume || 0) * Number(x.r.hargaSatuan || 0)), 0);
+        summaryExtra = `<strong>Total RAB Terfilter: Rp ${tot.toLocaleString('id-ID')}</strong>`;
+      } else if (meta.key === 'tasks') {
+        const avg = rows.length ? Math.round(rows.reduce((s, x) => s + Number(x.r.progress || 0), 0) / rows.length) : 0;
+        summaryExtra = `<strong>Rata-rata Progres: ${avg}%</strong>`;
+      }
+      document.getElementById('sheetSummaryBar').innerHTML = `
+        <span>Menampilkan ${rows.length} baris pada <strong>${meta.label}</strong> &bull; Mode: ${editable ? 'Dapat diedit' : 'Read-only (' + role.label + ')'}</span>
+        <span class="tabular">${summaryExtra}</span>
+      `;
+    }
+
+    function sortSheet(colKey) {
+      if (colKey === '_subtotal') return;
+      if (sortState.col === colKey) sortState.asc = !sortState.asc;
+      else { sortState.col = colKey; sortState.asc = true; }
+      renderActiveSheet();
+    }
+
+    function editCell(sheetKey, origIdx, colKey, val) {
+      undoStack.push(JSON.stringify(appState));
+      appState[sheetKey][origIdx][colKey] = val;
+      if (sheetKey === 'tasks') appState[sheetKey][origIdx].updated_at = new Date().toISOString().slice(0, 10);
+      saveState(`Edit ${sheetKey} baris ${origIdx + 1} (${colKey})`);
+      document.getElementById('btnUndo').disabled = false;
+      if (colKey === 'volume' || colKey === 'hargaSatuan' || colKey === 'progress') renderActiveSheet();
+    }
+
+    function addSheetRow() {
+      const meta = SHEETS_META.find(s => s.key === activeSheetKey);
+      if (!canEditSheet(meta.key)) return;
+      undoStack.push(JSON.stringify(appState));
+      const newObj = {};
+      meta.cols.forEach(c => {
+        if (c.k === '_subtotal') return;
+        if (c.type === 'div') newObj[c.k] = MUBES_DATA.departemenKabinet[0].id;
+        else if (c.type === 'status') newObj[c.k] = 'Belum dimulai';
+        else if (c.type === 'prio') newObj[c.k] = 'Sedang';
+        else if (c.type === 'cat') newObj[c.k] = MUBES_DATA.portalSeedData.categories[0];
+        else if (c.type === 'number') newObj[c.k] = 0;
+        else newObj[c.k] = '';
+      });
+      if ('task_id' in newObj) newObj.task_id = 'TSK-' + String(appState.tasks.length + 1).padStart(2, '0');
+      appState[meta.key].push(newObj);
+      saveState(`Tambah baris baru di ${meta.label}`);
+      document.getElementById('btnUndo').disabled = false;
+      renderActiveSheet();
+    }
+
+    function deleteSheetRow(sheetKey, origIdx) {
+      if (!confirm('Hapus baris ini? (Anda dapat membatalkan dengan Undo)')) return;
+      undoStack.push(JSON.stringify(appState));
+      appState[sheetKey].splice(origIdx, 1);
+      saveState(`Hapus baris di ${sheetKey}`);
+      document.getElementById('btnUndo').disabled = false;
+      renderActiveSheet();
+    }
+
+    function undoSheetChange() {
+      if (!undoStack.length) return;
+      appState = JSON.parse(undoStack.pop());
+      saveState('Undo perubahan terakhir');
+      document.getElementById('btnUndo').disabled = undoStack.length === 0;
+      renderAll();
+    }
+
+    // ── EXPORT CSV & XLSX ──
+    function exportActiveCSV() {
+      const meta = SHEETS_META.find(s => s.key === activeSheetKey);
+      const cols = meta.cols.filter(c => c.k !== '_subtotal');
+      const header = cols.map(c => `"${c.l}"`).join(',');
+      const body = appState[meta.key].map(r => cols.map(c => `"${String(r[c.k] ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([header + '\n' + body], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mubes-hipmi-${meta.key}.csv`;
+      a.click();
+    }
+
+    function exportAllXLSX() {
+      if (typeof XLSX === 'undefined') {
+        alert('Library XLSX belum termuat (perlu koneksi internet). Menggunakan Export CSV sebagai cadangan.');
+        exportActiveCSV();
+        return;
+      }
+      const wb = XLSX.utils.book_new();
+      SHEETS_META.forEach(meta => {
+        if (meta.key === 'rabItems' && !getRoleObj().canViewBudget) return;
+        const rows = appState[meta.key].map(r => {
+          const out = {};
+          meta.cols.forEach(c => {
+            out[c.l] = c.k === '_subtotal' ? (Number(r.volume || 0) * Number(r.hargaSatuan || 0)) : (r[c.k] ?? '');
+          });
+          return out;
+        });
+        const ws = XLSX.utils.json_to_sheet(rows);
+        XLSX.utils.book_append_sheet(wb, ws, meta.label.slice(0, 28));
+      });
+      XLSX.writeFile(wb, 'MUBES-HIPMI-2026-Portal-Data.xlsx');
+    }
+
+    // ── IMPORT CSV WITH PREVIEW & VALIDATION ──
+    function openImportModal() {
+      pendingImportRows = null;
+      document.getElementById('csvFileInput').value = '';
+      document.getElementById('csvPreviewContainer').style.display = 'none';
+      document.getElementById('confirmImportBtn').disabled = true;
+      document.getElementById('importModal').classList.add('open');
+    }
+    function closeImportModal() { document.getElementById('importModal').classList.remove('open'); }
+
+    function previewCsvImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const lines = ev.target.result.split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) {
+          alert('CSV harus memiliki minimal 1 header dan 1 baris data.');
+          return;
+        }
+        const meta = SHEETS_META.find(s => s.key === activeSheetKey);
+        const cols = meta.cols.filter(c => c.k !== '_subtotal');
+        const headers = lines[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
+        const parsed = lines.slice(1).map(line => {
+          const vals = line.split(',').map(v => v.replace(/^"|"$/g, '').trim());
+          const obj = {};
+          cols.forEach((c, i) => {
+            const hIdx = headers.indexOf(c.l);
+            const raw = hIdx >= 0 ? vals[hIdx] : (vals[i] ?? '');
+            obj[c.k] = c.type === 'number' ? (Number(raw) || 0) : raw;
+          });
+          return obj;
+        });
+        pendingImportRows = parsed;
+        const prev = document.getElementById('csvPreviewContainer');
+        prev.style.display = 'block';
+        prev.innerHTML = `<strong>Pratinjau (${parsed.length} baris terdeteksi untuk ${meta.label}):</strong><pre style="margin-top:0.4rem; white-space:pre-wrap;">${JSON.stringify(parsed.slice(0, 5), null, 2)}</pre>`;
+        document.getElementById('confirmImportBtn').disabled = false;
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmCsvImport() {
+      if (!pendingImportRows) return;
+      undoStack.push(JSON.stringify(appState));
+      appState[activeSheetKey] = appState[activeSheetKey].concat(pendingImportRows);
+      saveState(`Import ${pendingImportRows.length} baris ke ${activeSheetKey}`);
+      document.getElementById('btnUndo').disabled = false;
+      closeImportModal();
+      renderActiveSheet();
+    }
+
+    // ── PHASE 3: EKSEKUSI HARI-H ──
+    let activeHariHTab = 'checklist';
+
+    function switchHariHTab(tabKey) {
+      activeHariHTab = tabKey;
+      document.querySelectorAll('#hariHTabsBar .sheet-tab').forEach(b => b.classList.toggle('active', b.dataset.hh === tabKey));
+      renderHariH();
+    }
+
+    function canEditHariH() {
+      const role = getRoleObj();
+      return role.id !== 'viewer';
+    }
+
+    function renderHariH() {
+      const chk = appState.readinessChecklist;
+      const chkReady = chk.filter(c => c.status === 'Siap').length;
+      const chkPct = chk.length ? Math.round((chkReady / chk.length) * 100) : 0;
+      const runDone = appState.operationalRundown.filter(r => r.statusOperasional === 'Selesai').length;
+      const runLive = appState.operationalRundown.find(r => r.statusOperasional === 'Berjalan');
+      const openIssues = appState.issuesDecisions.filter(i => i.status === 'Terbuka').length;
+      const lpjDone = appState.lpjStatus.filter(l => l.statusDokumen === 'Disahkan' || l.statusDokumen === 'Selesai').length;
+
+      document.getElementById('hariHKpiGrid').innerHTML = `
+        <div class="card">
+          <div class="kpi-lbl">Kesiapan Kelas &amp; Teknis</div>
+          <div class="kpi-val tabular">${chkPct}%</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${chkPct}%"></div></div>
+        </div>
+        <div class="card"><div class="kpi-lbl">Item Kesiapan Siap</div><div class="kpi-val tabular">${chkReady} / ${chk.length}</div></div>
+        <div class="card"><div class="kpi-lbl">Sesi Rundown Selesai</div><div class="kpi-val tabular">${runDone} / ${appState.operationalRundown.length}</div><div style="font-size:0.74rem; color:var(--text-secondary); margin-top:0.2rem;">Aktif: ${runLive ? runLive.sesi : 'Belum mulai'}</div></div>
+        <div class="card"><div class="kpi-lbl">Isu Terbuka</div><div class="kpi-val tabular">${openIssues}</div></div>
+        <div class="card"><div class="kpi-lbl">LPJ Siap / Disahkan</div><div class="kpi-val tabular">${lpjDone} / ${appState.lpjStatus.length}</div></div>
+      `;
+
+      const container = document.getElementById('hariHContent');
+      const editable = canEditHariH();
+      const role = getRoleObj();
+
+      if (activeHariHTab === 'checklist') {
+        container.innerHTML = `
+          <div class="card" style="margin-bottom:1rem;">
+            <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:0.65rem;">Tambah Item Checklist Kesiapan</h3>
+            <div class="form-grid-4">
+              <input type="text" id="newChkKat" placeholder="Kategori (mis. Ruangan &amp; Kelas)">
+              <input type="text" id="newChkItem" placeholder="Nama item kesiapan / perlengkapan">
+              <input type="text" id="newChkPic" placeholder="PIC">
+              <button class="btn btn-primary" ${editable ? '' : 'disabled'} onclick="addChecklistItem()">+ Tambah</button>
+            </div>
+          </div>
+          <div class="card desktop-table-only" style="padding:0; overflow-x:auto;">
+            <table class="sheet-table">
+              <thead><tr><th>ID</th><th>Kategori</th><th>Item Kesiapan Ruangan / Perlengkapan</th><th>PIC</th><th>Status</th><th>Catatan Lapangan</th></tr></thead>
+              <tbody>
+                ${chk.map((c, idx) => `
+                  <tr>
+                    <td class="tabular">${c.id}</td>
+                    <td><span class="pill">${c.kategori}</span></td>
+                    <td><strong>${c.item}</strong></td>
+                    <td>${c.pic}</td>
+                    <td>
+                      <select class="sheet-cell-select" ${editable ? '' : 'disabled'} onchange="updateChecklistField(${idx}, 'status', this.value)">
+                        ${['Belum Siap', 'Proses', 'Siap'].map(st => `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td><input class="sheet-cell-input" type="text" value="${String(c.catatan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateChecklistField(${idx}, 'catatan', this.value)"></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards-only">
+            ${chk.map((c, idx) => `
+              <article class="card" style="padding:0.9rem; display:grid; gap:0.55rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);" class="tabular">${c.id}</span>
+                  <span class="pill">${c.kategori}</span>
+                </div>
+                <div style="font-weight:700; font-size:0.9rem; line-height:1.4;">${c.item}</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary);">PIC: <strong style="color:var(--text-primary);">${c.pic}</strong></div>
+                <div style="display:grid; gap:0.45rem; padding-top:0.35rem; border-top:1px solid var(--border);">
+                  <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.25rem;">
+                    <span>Status Kesiapan</span>
+                    <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.42rem 0.55rem;" ${editable ? '' : 'disabled'} onchange="updateChecklistField(${idx}, 'status', this.value)">
+                      ${['Belum Siap', 'Proses', 'Siap'].map(st => `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.25rem;">
+                    <span>Catatan Lapangan</span>
+                    <input class="sheet-cell-input" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.42rem 0.55rem;" type="text" placeholder="Catat progres..." value="${String(c.catatan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateChecklistField(${idx}, 'catatan', this.value)">
+                  </label>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeHariHTab === 'rundown') {
+        container.innerHTML = `
+          <div class="card desktop-table-only" style="padding:0; overflow-x:auto;">
+            <table class="sheet-table">
+              <thead><tr><th>No</th><th>Waktu Rencana</th><th>Waktu Aktual</th><th>Sesi Persidangan</th><th>PIC</th><th>Status Live</th><th>Catatan Lapangan</th></tr></thead>
+              <tbody>
+                ${appState.operationalRundown.map((r, idx) => `
+                  <tr>
+                    <td class="tabular">${r.id}</td>
+                    <td class="tabular"><strong>${r.waktu}</strong><div style="font-size:0.74rem;">${r.durasi}</div></td>
+                    <td><input class="sheet-cell-input tabular" type="text" value="${String(r.waktuAktual || r.waktu).replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateOperationalRundown(${idx}, 'waktuAktual', this.value)"></td>
+                    <td><strong>${r.sesi}</strong><div style="font-size:0.75rem; color:var(--text-secondary);">${r.uraian}</div></td>
+                    <td>${r.pic}</td>
+                    <td>
+                      <select class="sheet-cell-select" ${editable ? '' : 'disabled'} onchange="updateOperationalRundown(${idx}, 'statusOperasional', this.value)">
+                        ${['Menunggu', 'Berjalan', 'Selesai', 'Tertunda'].map(st => `<option value="${st}" ${r.statusOperasional === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td><input class="sheet-cell-input" type="text" placeholder="Catat kendala/waktu..." value="${String(r.catatanLapangan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateOperationalRundown(${idx}, 'catatanLapangan', this.value)"></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards-only">
+            ${appState.operationalRundown.map((r, idx) => `
+              <article class="card" style="padding:0.9rem; display:grid; gap:0.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--gold-dark);" class="tabular">Sesi ${r.id} &bull; ${r.waktu}</span>
+                  <span class="pill">${r.durasi}</span>
+                </div>
+                <div style="font-weight:700; font-size:0.92rem;">${r.sesi}</div>
+                <div style="font-size:0.79rem; color:var(--text-secondary);">${r.uraian}</div>
+                <div style="font-size:0.77rem; color:var(--text-secondary);">PIC: <strong style="color:var(--text-primary);">${r.pic}</strong></div>
+                <div style="display:grid; gap:0.45rem; padding-top:0.35rem; border-top:1px solid var(--border);">
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
+                    <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                      <span>Waktu Aktual</span>
+                      <input class="sheet-cell-input tabular" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.4rem 0.5rem;" type="text" value="${String(r.waktuAktual || r.waktu).replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateOperationalRundown(${idx}, 'waktuAktual', this.value)">
+                    </label>
+                    <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                      <span>Status Live</span>
+                      <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.4rem 0.5rem;" ${editable ? '' : 'disabled'} onchange="updateOperationalRundown(${idx}, 'statusOperasional', this.value)">
+                        ${['Menunggu', 'Berjalan', 'Selesai', 'Tertunda'].map(st => `<option value="${st}" ${r.statusOperasional === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </label>
+                  </div>
+                  <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                    <span>Catatan Lapangan</span>
+                    <input class="sheet-cell-input" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.4rem 0.5rem;" type="text" placeholder="Catat kendala/waktu..." value="${String(r.catatanLapangan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateOperationalRundown(${idx}, 'catatanLapangan', this.value)">
+                  </label>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeHariHTab === 'issues') {
+        container.innerHTML = `
+          <div class="card" style="margin-bottom:1rem;">
+            <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:0.65rem;">Catat Isu &amp; Keputusan Baru</h3>
+            <div class="form-grid-5">
+              <input type="text" id="newIssKat" placeholder="Kategori (mis. Teknis Kelas)">
+              <input type="text" id="newIssDesc" placeholder="Deskripsi isu / kendala">
+              <input type="text" id="newIssPic" placeholder="PIC">
+              <input type="text" id="newIssDec" placeholder="Keputusan / tindak lanjut">
+              <button class="btn btn-primary" ${editable ? '' : 'disabled'} onclick="addIssueDecision()">+ Catat</button>
+            </div>
+          </div>
+          <div class="card desktop-table-only" style="padding:0; overflow-x:auto;">
+            <table class="sheet-table">
+              <thead><tr><th>ID</th><th>Tanggal</th><th>Kategori</th><th>Isu / Kendala</th><th>Urgensi</th><th>PIC</th><th>Keputusan</th><th>Status</th></tr></thead>
+              <tbody>
+                ${appState.issuesDecisions.map((iss, idx) => `
+                  <tr>
+                    <td class="tabular">${iss.id}</td>
+                    <td class="tabular">${iss.waktu}</td>
+                    <td><span class="pill">${iss.kategori}</span></td>
+                    <td><strong>${iss.isu}</strong></td>
+                    <td>${iss.urgensi}</td>
+                    <td>${iss.pic}</td>
+                    <td><input class="sheet-cell-input" type="text" value="${String(iss.keputusan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateIssueField(${idx}, 'keputusan', this.value)"></td>
+                    <td>
+                      <select class="sheet-cell-select" ${editable ? '' : 'disabled'} onchange="updateIssueField(${idx}, 'status', this.value)">
+                        ${['Terbuka', 'Diputuskan', 'Selesai'].map(st => `<option value="${st}" ${iss.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards-only">
+            ${appState.issuesDecisions.map((iss, idx) => `
+              <article class="card" style="padding:0.9rem; display:grid; gap:0.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);" class="tabular">${iss.id} &bull; ${iss.waktu}</span>
+                  <span class="pill">${iss.kategori}</span>
+                </div>
+                <div style="font-weight:700; font-size:0.9rem;">${iss.isu}</div>
+                <div style="font-size:0.77rem; color:var(--text-secondary);">Urgensi: <strong style="color:var(--text-primary);">${iss.urgensi}</strong> &bull; PIC: <strong style="color:var(--text-primary);">${iss.pic}</strong></div>
+                <div style="display:grid; gap:0.45rem; padding-top:0.35rem; border-top:1px solid var(--border);">
+                  <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                    <span>Keputusan / Tindak Lanjut</span>
+                    <input class="sheet-cell-input" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.4rem 0.5rem;" type="text" value="${String(iss.keputusan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateIssueField(${idx}, 'keputusan', this.value)">
+                  </label>
+                  <label style="font-size:0.74rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                    <span>Status Penyelesaian</span>
+                    <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:var(--bg-page); padding:0.4rem 0.5rem;" ${editable ? '' : 'disabled'} onchange="updateIssueField(${idx}, 'status', this.value)">
+                      ${['Terbuka', 'Diputuskan', 'Selesai'].map(st => `<option value="${st}" ${iss.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </label>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeHariHTab === 'minutes') {
+        container.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem;">Tambah Notulensi Rapat / Sidang</h3>
+              <div style="display:grid; gap:0.6rem;">
+                <input type="text" id="minTitle" placeholder="Judul Rapat / Sidang Pleno">
+                <div class="form-grid-2">
+                  <input type="text" id="minLeader" placeholder="Pimpinan Rapat / Presidium">
+                  <input type="text" id="minSecretary" placeholder="Notulis">
+                </div>
+                <input type="text" id="minAgenda" placeholder="Agenda Utama">
+                <textarea id="minNotes" rows="3" placeholder="Poin pembahasan &amp; dinamika forum..."></textarea>
+                <textarea id="minDecision" rows="2" placeholder="Keputusan / Ketetapan resmi..."></textarea>
+                <button class="btn btn-primary" ${editable ? '' : 'disabled'} onclick="addMeetingMinute()">Simpan Notulensi</button>
+              </div>
+            </div>
+            <div style="display:grid; gap:0.85rem; align-content:start;">
+              ${appState.meetingMinutes.map(m => `
+                <article class="card">
+                  <h4 style="font-size:0.98rem; font-weight:700; margin-bottom:0.25rem;">${m.judul}</h4>
+                  <div style="font-size:0.76rem; font-weight:600; color:var(--gold-dark); margin-bottom:0.35rem;">${m.id} &bull; ${m.tanggal} (${m.waktu})</div>
+                  <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.5rem;"><strong>Pimpinan:</strong> ${m.pimpinan} &bull; <strong>Notulis:</strong> ${m.notulis}</div>
+                  <div style="font-size:0.83rem; margin-bottom:0.3rem;"><strong>Agenda:</strong> ${m.agenda}</div>
+                  <div style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:0.3rem;"><strong>Pembahasan:</strong> ${m.pembahasan}</div>
+                  <div style="font-size:0.83rem; background:var(--bg-page); padding:0.55rem 0.7rem; border-radius:8px; border:1px solid var(--border);"><strong>Keputusan:</strong> ${m.keputusan}</div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeHariHTab === 'lpj_rab_risk') {
+        const rabSection = role.canViewBudget ? `
+          <div class="card" style="padding:0; margin-bottom:1.25rem;">
+            <div style="padding:1rem 1.15rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem;">
+              <h3 style="font-size:1rem; font-weight:700;">RAB: Rencana vs Persetujuan vs Realisasi &amp; Bukti</h3>
+              <span class="pill pill-gold">Akses: ${role.label}</span>
+            </div>
+            <div class="desktop-table-only">
+              <table class="sheet-table">
+                <thead><tr><th>Kode</th><th>Uraian</th><th>Rencana (Rp)</th><th>Status Persetujuan</th><th>Realisasi (Rp)</th><th>Selisih (Rp)</th><th>Bukti / No. Kwitansi</th></tr></thead>
+                <tbody>
+                  ${appState.rabItems.map((r, idx) => {
+                    const rencana = Number(r.volume || 0) * Number(r.hargaSatuan || 0);
+                    const real = Number(r.realisasi || 0);
+                    const selisih = rencana - real;
+                    return `
+                      <tr>
+                        <td class="tabular">${r.kode}</td>
+                        <td><strong>${r.uraian}</strong></td>
+                        <td class="tabular">Rp ${rencana.toLocaleString('id-ID')}</td>
+                        <td>
+                          <select class="sheet-cell-select" ${role.canEditBudget || role.canEditAll ? '' : 'disabled'} onchange="updateRabField(${idx}, 'statusPersetujuan', this.value)">
+                            ${['Rancangan', 'Disetujui', 'Direvisi'].map(st => `<option value="${st}" ${r.statusPersetujuan === st ? 'selected' : ''}>${st}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td><input class="sheet-cell-input tabular" type="number" value="${real}" ${role.canEditBudget || role.canEditAll ? '' : 'disabled'} onchange="updateRabField(${idx}, 'realisasi', Number(this.value))"></td>
+                        <td class="tabular">Rp ${selisih.toLocaleString('id-ID')}</td>
+                        <td><input class="sheet-cell-input" type="text" placeholder="Link / No. Nota" value="${String(r.bukti || '').replace(/"/g, '&quot;')}" ${role.canEditBudget || role.canEditAll ? '' : 'disabled'} onchange="updateRabField(${idx}, 'bukti', this.value)"></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="mobile-cards-only" style="padding:0.85rem;">
+              ${appState.rabItems.map((r, idx) => {
+                const rencana = Number(r.volume || 0) * Number(r.hargaSatuan || 0);
+                const real = Number(r.realisasi || 0);
+                const selisih = rencana - real;
+                return `
+                  <div style="border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:var(--bg-page); display:grid; gap:0.45rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                      <strong style="font-size:0.88rem;">${r.uraian}</strong>
+                      <span class="pill tabular">${r.kode}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-secondary);">
+                      <span>Rencana: <strong class="tabular" style="color:var(--text-primary);">Rp ${rencana.toLocaleString('id-ID')}</strong></span>
+                      <span>Selisih: <strong class="tabular" style="color:var(--text-primary);">Rp ${selisih.toLocaleString('id-ID')}</strong></span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
+                      <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                        <span>Persetujuan</span>
+                        <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" ${role.canEditBudget || role.canEditAll ? '' : 'disabled'} onchange="updateRabField(${idx}, 'statusPersetujuan', this.value)">
+                          ${['Rancangan', 'Disetujui', 'Direvisi'].map(st => `<option value="${st}" ${r.statusPersetujuan === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                      </label>
+                      <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                        <span>Realisasi (Rp)</span>
+                        <input class="sheet-cell-input tabular" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" type="number" value="${real}" ${role.canEditBudget || role.canEditAll ? '' : 'disabled'} onchange="updateRabField(${idx}, 'realisasi', Number(this.value))">
+                      </label>
+                    </div>
+                    <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                      <span>Bukti / No. Kwitansi</span>
+                      <input class="sheet-cell-input" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" type="text" placeholder="Link / No. Nota" value="${String(r.bukti || '').replace(/"/g, '&quot;')}" ${role.canEditBudget || role.canEditAll ? '' : 'disabled'} onchange="updateRabField(${idx}, 'bukti', this.value)">
+                    </label>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : `<div class="card" style="margin-bottom:1.25rem;"><span class="pill">Detail Realisasi RAB &amp; Bukti hanya dibuka untuk Bendahara, Ketua Pelaksana, SC, atau Admin.</span></div>`;
+
+        container.innerHTML = `
+          <div class="card" style="padding:0; margin-bottom:1.25rem;">
+            <div style="padding:1rem 1.15rem; border-bottom:1px solid var(--border);"><h3 style="font-size:1rem; font-weight:700;">Pemantauan Pengesahan LPJ 9 Departemen</h3></div>
+            <div class="desktop-table-only">
+              <table class="sheet-table">
+                <thead><tr><th>Departemen</th><th>Kepala Departemen / Unit</th><th>Progres (%)</th><th>Status Pengesahan</th><th>Catatan Sidang</th></tr></thead>
+                <tbody>
+                  ${appState.lpjStatus.map((l, idx) => `
+                    <tr>
+                      <td><strong>${getDeptName(l.division_id)}</strong></td>
+                      <td>${l.kadep}</td>
+                      <td><input class="sheet-cell-input tabular" type="number" min="0" max="100" value="${l.progresPersen}" ${editable ? '' : 'disabled'} onchange="updateHariHLpj(${idx}, 'progresPersen', Number(this.value))"></td>
+                      <td>
+                        <select class="sheet-cell-select" ${editable ? '' : 'disabled'} onchange="updateHariHLpj(${idx}, 'statusDokumen', this.value)">
+                          ${['Draft', 'Berjalan', 'Menunggu review', 'Perlu revisi', 'Dipaparkan', 'Disahkan'].map(st => `<option value="${st}" ${l.statusDokumen === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td><input class="sheet-cell-input" type="text" value="${String(l.catatan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateHariHLpj(${idx}, 'catatan', this.value)"></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="mobile-cards-only" style="padding:0.85rem;">
+              ${appState.lpjStatus.map((l, idx) => `
+                <div style="border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:var(--bg-page); display:grid; gap:0.45rem;">
+                  <div style="font-weight:700; font-size:0.88rem;">${getDeptName(l.division_id)}</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary);">Kadep: ${l.kadep}</div>
+                  <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:0.45rem;">
+                    <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                      <span>Progres (%)</span>
+                      <input class="sheet-cell-input tabular" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" type="number" min="0" max="100" value="${l.progresPersen}" ${editable ? '' : 'disabled'} onchange="updateHariHLpj(${idx}, 'progresPersen', Number(this.value))">
+                    </label>
+                    <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                      <span>Status</span>
+                      <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" ${editable ? '' : 'disabled'} onchange="updateHariHLpj(${idx}, 'statusDokumen', this.value)">
+                        ${['Draft', 'Berjalan', 'Menunggu review', 'Perlu revisi', 'Dipaparkan', 'Disahkan'].map(st => `<option value="${st}" ${l.statusDokumen === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </label>
+                  </div>
+                  <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                    <span>Catatan Sidang</span>
+                    <input class="sheet-cell-input" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" type="text" value="${String(l.catatan || '').replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateHariHLpj(${idx}, 'catatan', this.value)">
+                  </label>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ${rabSection}
+          <div class="card" style="padding:0;">
+            <div style="padding:1rem 1.15rem; border-bottom:1px solid var(--border);"><h3 style="font-size:1rem; font-weight:700;">Risk Register &amp; Status Mitigasi Hari H</h3></div>
+            <div class="desktop-table-only">
+              <table class="sheet-table">
+                <thead><tr><th>ID</th><th>Risiko</th><th>Level</th><th>Langkah Mitigasi</th><th>Status Hari H</th></tr></thead>
+                <tbody>
+                  ${appState.risks.map((rk, idx) => `
+                    <tr>
+                      <td class="tabular">${rk.id}</td>
+                      <td><strong>${rk.risiko}</strong><div style="font-size:0.75rem; color:var(--text-secondary);">${rk.dampak}</div></td>
+                      <td><span class="pill">${rk.level}</span></td>
+                      <td>${rk.mitigasi}</td>
+                      <td>
+                        <select class="sheet-cell-select" ${editable ? '' : 'disabled'} onchange="updateRiskStatus(${idx}, this.value)">
+                          ${['Terpantau', 'Mitigasi Aktif', 'Terkendali', 'Eskalasi'].map(st => `<option value="${st}" ${rk.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="mobile-cards-only" style="padding:0.85rem;">
+              ${appState.risks.map((rk, idx) => `
+                <div style="border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:var(--bg-page); display:grid; gap:0.45rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+                    <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary);" class="tabular">${rk.id}</span>
+                    <span class="pill">${rk.level}</span>
+                  </div>
+                  <div style="font-weight:700; font-size:0.88rem;">${rk.risiko}</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary);">${rk.dampak}</div>
+                  <div style="font-size:0.78rem;"><strong>Mitigasi:</strong> ${rk.mitigasi}</div>
+                  <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                    <span>Status Hari H</span>
+                    <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" ${editable ? '' : 'disabled'} onchange="updateRiskStatus(${idx}, this.value)">
+                      ${['Terpantau', 'Mitigasi Aktif', 'Terkendali', 'Eskalasi'].map(st => `<option value="${st}" ${rk.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </label>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateChecklistField(idx, field, val) {
+      appState.readinessChecklist[idx][field] = val;
+      saveState(`Checklist ${appState.readinessChecklist[idx].id} (${field})`);
+      renderHariH();
+    }
+    function addChecklistItem() {
+      const kat = document.getElementById('newChkKat').value.trim() || 'Umum';
+      const item = document.getElementById('newChkItem').value.trim();
+      const pic = document.getElementById('newChkPic').value.trim() || 'Panitia';
+      if (!item) return alert('Isi nama item kesiapan terlebih dahulu.');
+      appState.readinessChecklist.push({
+        id: 'CHK-' + String(appState.readinessChecklist.length + 1).padStart(2, '0'),
+        kategori: kat, item, pic, status: 'Belum Siap', catatan: ''
+      });
+      saveState(`Tambah checklist: ${item}`);
+      renderHariH();
+    }
+    function updateOperationalRundown(idx, field, val) {
+      appState.operationalRundown[idx][field] = val;
+      saveState(`Rundown sesi ${appState.operationalRundown[idx].id} -> ${val}`);
+      if (field === 'statusOperasional') renderHariH();
+    }
+    function updateIssueField(idx, field, val) {
+      appState.issuesDecisions[idx][field] = val;
+      saveState(`Isu ${appState.issuesDecisions[idx].id} (${field})`);
+      if (field === 'status') renderHariH();
+    }
+    function addIssueDecision() {
+      const kategori = document.getElementById('newIssKat').value.trim() || 'Operasional';
+      const isu = document.getElementById('newIssDesc').value.trim();
+      const pic = document.getElementById('newIssPic').value.trim() || 'Ketua Pelaksana';
+      const keputusan = document.getElementById('newIssDec').value.trim() || 'Menunggu pembahasan';
+      if (!isu) return alert('Isi deskripsi isu terlebih dahulu.');
+      appState.issuesDecisions.unshift({
+        id: 'ISS-' + String(appState.issuesDecisions.length + 1).padStart(2, '0'),
+        waktu: new Date().toISOString().slice(0, 10),
+        kategori, isu, urgensi: 'Sedang', pic, keputusan,
+        status: keputusan === 'Menunggu pembahasan' ? 'Terbuka' : 'Diputuskan'
+      });
+      saveState(`Catat isu baru: ${isu}`);
+      renderHariH();
+    }
+    function addMeetingMinute() {
+      const judul = document.getElementById('minTitle').value.trim();
+      if (!judul) return alert('Isi judul rapat/sidang.');
+      appState.meetingMinutes.unshift({
+        id: 'NOT-' + String(appState.meetingMinutes.length + 1).padStart(2, '0'),
+        judul,
+        tanggal: new Date().toISOString().slice(0, 10),
+        waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB',
+        pimpinan: document.getElementById('minLeader').value.trim() || 'Pimpinan Sidang',
+        notulis: document.getElementById('minSecretary').value.trim() || 'Sekretaris',
+        agenda: document.getElementById('minAgenda').value.trim() || '-',
+        pembahasan: document.getElementById('minNotes').value.trim() || '-',
+        keputusan: document.getElementById('minDecision').value.trim() || '-'
+      });
+      saveState(`Simpan notulensi: ${judul}`);
+      renderHariH();
+    }
+    function updateHariHLpj(idx, field, val) {
+      appState.lpjStatus[idx][field] = val;
+      saveState(`LPJ ${appState.lpjStatus[idx].division_id} (${field})`);
+      renderHariH();
+    }
+    function updateRabField(idx, field, val) {
+      appState.rabItems[idx][field] = val;
+      saveState(`RAB ${appState.rabItems[idx].kode} (${field})`);
+      if (field === 'realisasi') renderHariH();
+    }
+    function updateRiskStatus(idx, val) {
+      appState.risks[idx].status = val;
+      saveState(`Risiko ${appState.risks[idx].id} -> ${val}`);
+    }
+
+    // ── PHASE 4: ARSIP PASCA-MUBES & KNOWLEDGE BASE ──
+    function renderPascaMubes() {
+      const role = getRoleObj();
+      const editable = role.id !== 'viewer';
+      const totalRencana = appState.rabItems.reduce((s, r) => s + (Number(r.volume || 0) * Number(r.hargaSatuan || 0)), 0);
+      const totalReal = appState.rabItems.reduce((s, r) => s + Number(r.realisasi || 0), 0);
+      const selisih = totalRencana - totalReal;
+
+      document.getElementById('pascaContent').innerHTML = `
+        <div class="kpi-grid-4">
+          <div class="card"><div class="kpi-lbl">Ketetapan MUBES</div><div class="kpi-val tabular">${appState.decrees.length}</div></div>
+          <div class="card"><div class="kpi-lbl">Notulensi Tersimpan</div><div class="kpi-val tabular">${appState.meetingMinutes.length}</div></div>
+          <div class="card"><div class="kpi-lbl">Rekomendasi Divisi</div><div class="kpi-val tabular">${appState.evaluations.length}</div></div>
+          <div class="card"><div class="kpi-lbl">Item Handover</div><div class="kpi-val tabular">${appState.handoverNotes.length}</div></div>
+        </div>
+
+        <div class="card" style="padding:0; margin-bottom:1.25rem;">
+          <div style="padding:1rem 1.15rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h2 style="font-size:1rem; font-weight:700;">Arsip Ketetapan &amp; Dokumen Final MUBES 2026</h2>
+            <button class="btn btn-primary" ${editable ? '' : 'disabled'} onclick="addDecreeRow()">+ Tambah Ketetapan</button>
+          </div>
+          <div class="desktop-table-only">
+            <table class="sheet-table">
+              <thead><tr><th>No. Ketetapan</th><th>Judul Ketetapan</th><th>Sidang</th><th>PIC</th><th>Status Arsip</th></tr></thead>
+              <tbody>
+                ${appState.decrees.map((dc, idx) => `
+                  <tr>
+                    <td><input class="sheet-cell-input tabular" type="text" value="${String(dc.nomor).replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateDecree(${idx}, 'nomor', this.value)"></td>
+                    <td><input class="sheet-cell-input" type="text" value="${String(dc.judul).replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateDecree(${idx}, 'judul', this.value)"></td>
+                    <td>${dc.sidang}</td>
+                    <td>${dc.pic}</td>
+                    <td>
+                      <select class="sheet-cell-select" ${editable ? '' : 'disabled'} onchange="updateDecree(${idx}, 'status', this.value)">
+                        ${['Draft Template', 'Menunggu Pengesahan', 'Disahkan', 'Diarsipkan'].map(st => `<option value="${st}" ${dc.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mobile-cards-only" style="padding:0.85rem;">
+            ${appState.decrees.map((dc, idx) => `
+              <div style="border:1px solid var(--border); border-radius:10px; padding:0.8rem; background:var(--bg-page); display:grid; gap:0.45rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.4rem;">
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--gold-dark);">${dc.sidang}</span>
+                  <span class="pill">${dc.pic}</span>
+                </div>
+                <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                  <span>Nomor Ketetapan</span>
+                  <input class="sheet-cell-input tabular" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" type="text" value="${String(dc.nomor).replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateDecree(${idx}, 'nomor', this.value)">
+                </label>
+                <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                  <span>Judul Ketetapan</span>
+                  <input class="sheet-cell-input" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" type="text" value="${String(dc.judul).replace(/"/g, '&quot;')}" ${editable ? '' : 'disabled'} onchange="updateDecree(${idx}, 'judul', this.value)">
+                </label>
+                <label style="font-size:0.73rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                  <span>Status Arsip</span>
+                  <select class="sheet-cell-select" style="border:1px solid var(--border-strong); background:#fff; padding:0.38rem;" ${editable ? '' : 'disabled'} onchange="updateDecree(${idx}, 'status', this.value)">
+                    ${['Draft Template', 'Menunggu Pengesahan', 'Disahkan', 'Diarsipkan'].map(st => `<option value="${st}" ${dc.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </label>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem;">Rekap Evaluasi &amp; Rekomendasi Kepengurusan</h2>
+            <div style="display:grid; gap:0.65rem;">
+              ${appState.evaluations.map(ev => `
+                <div style="background:var(--bg-page); border:1px solid var(--border); border-radius:10px; padding:0.75rem; font-size:0.83rem;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.3rem;">
+                    <strong style="flex:1 1 180px;">${ev.divisi}: ${ev.aspek}</strong>
+                    <span class="pill pill-gold">${ev.prioritas}</span>
+                  </div>
+                  <div style="color:var(--text-secondary);"><strong>Rekomendasi:</strong> ${ev.rekomendasi}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="display:grid; gap:1rem; align-content:start;">
+            <div class="card">
+              <h2 style="font-size:1rem; font-weight:700; margin-bottom:0.5rem;">Rekap RAB Final &amp; Realisasi</h2>
+              ${role.canViewBudget ? `
+                <div style="display:grid; gap:0.35rem; font-size:0.86rem;">
+                  <div style="display:flex; justify-content:space-between;"><span>Total Rencana:</span><strong class="tabular">Rp ${totalRencana.toLocaleString('id-ID')}</strong></div>
+                  <div style="display:flex; justify-content:space-between;"><span>Total Realisasi:</span><strong class="tabular">Rp ${totalReal.toLocaleString('id-ID')}</strong></div>
+                  <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:0.35rem;"><span>Selisih / Sisa:</span><strong class="tabular">Rp ${selisih.toLocaleString('id-ID')}</strong></div>
+                </div>
+              ` : `<span class="pill">Akses rekap finansial dibatasi untuk Bendahara, Ketua Pelaksana, SC, dan Admin.</span>`}
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1rem; font-weight:700; margin-bottom:0.65rem;">Handover Kepengurusan Berikutnya</h2>
+              <div style="display:grid; gap:0.55rem;">
+                ${appState.handoverNotes.map(h => `
+                  <div style="font-size:0.82rem; border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.75rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.25rem;">
+                      <strong style="flex:1 1 170px;">${h.bidang}</strong>
+                      <span class="pill">${h.status.replace(/-/g, ' ')}</span>
+                    </div>
+                    <div style="color:var(--text-secondary); margin-top:0.2rem;">${h.ringkasan}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateDecree(idx, field, val) {
+      appState.decrees[idx][field] = val;
+      saveState(`Ketetapan ${appState.decrees[idx].id} (${field})`);
+    }
+    function addDecreeRow() {
+      const judul = prompt('Masukkan judul Ketetapan MUBES:');
+      if (!judul) return;
+      appState.decrees.push({
+        id: 'TAP-' + String(appState.decrees.length + 1).padStart(2, '0'),
+        nomor: `0${appState.decrees.length + 1}/MUBES/HIPMI-TUP/2026`,
+        judul, sidang: 'Sidang Pleno', status: 'Draft Template', pic: 'Presidium & Sekretaris', linkArsip: ''
+      });
+      saveState(`Tambah ketetapan: ${judul}`);
+      renderPascaMubes();
+    }
+    function exportFullBackupJSON() {
+      const payload = { exportedAt: new Date().toISOString(), organization: MUBES_DATA.meta.namaSingkat, data: appState };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `MUBES-HIPMI-2026-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    // ── DOKUMEN PANEL ──
+    function renderDocumentsPanel() {
+      document.getElementById('portalDocsTable').innerHTML = `
+        <thead><tr><th>Nama Dokumen</th><th>Kategori</th><th>Divisi Pemilik</th><th>Versi</th><th>PIC</th><th>Status</th><th>Akses</th><th>Tautan</th></tr></thead>
+        <tbody>
+          ${appState.documents.map(doc => `
+            <tr>
+              <td><strong>${doc.nama}</strong><div style="font-size:0.75rem; color:var(--text-secondary);">${doc.catatan}</div></td>
+              <td>${doc.kategori}</td>
+              <td>${doc.divisiPemilik}</td>
+              <td class="tabular">${doc.versi}</td>
+              <td>${doc.pic}</td>
+              <td><span class="pill pill-gold">${doc.statusReview}</span></td>
+              <td><span class="pill">${doc.akses}</span></td>
+              <td>${doc.linkFile ? `<a href="${doc.linkFile}" target="_blank" class="btn">Buka</a>` : '<span style="font-size:0.76rem; color:var(--text-secondary);">Belum tersedia</span>'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+      const mobEl = document.getElementById('portalDocsMobileCards');
+      if (mobEl) {
+        mobEl.innerHTML = appState.documents.map(doc => `
+          <article class="card" style="padding:0.9rem; display:grid; gap:0.45rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.45rem;">
+              <span class="pill pill-gold">${doc.statusReview}</span>
+              <span class="pill">${doc.akses}</span>
+            </div>
+            <div style="font-weight:700; font-size:0.92rem;">${doc.nama}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">${doc.catatan}</div>
+            <div style="font-size:0.77rem; color:var(--text-secondary); padding-top:0.35rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem;">
+              <span>${doc.kategori} &bull; ${doc.divisiPemilik}</span>
+              <span class="tabular">v${doc.versi} &bull; PIC: ${doc.pic}</span>
+            </div>
+            ${doc.linkFile ? `<a href="${doc.linkFile}" target="_blank" class="btn btn-primary" style="justify-self:start; margin-top:0.2rem;">Buka Dokumen</a>` : ''}
+          </article>
+        `).join('');
+      }
+    }
+
+    function populateSelectors() {
+      document.getElementById('roleSelector').innerHTML = MUBES_DATA.portalSeedData.roles.map(r => `<option value="${r.id}" ${r.id === currentRole ? 'selected' : ''}>${r.label}</option>`).join('');
+      const divOpts = MUBES_DATA.departemenKabinet.map(d => `<option value="${d.id}">${d.nama}</option>`).join('');
+      const panitiaOpts = (appState.panitiaGuide || []).map(p => `<option value="${p.id}">${p.nama}</option>`).join('');
+      document.getElementById('panitiaSelector').innerHTML = panitiaOpts;
+      document.getElementById('dashDivFilter').innerHTML = '<option value="all">Semua Departemen (9 Unit)</option>' + divOpts;
+      document.getElementById('sheetDivFilter').innerHTML = '<option value="all">Semua Divisi</option>' + divOpts;
+      document.getElementById('myDivSelector').innerHTML = divOpts;
+      document.getElementById('dashStatusFilter').innerHTML = '<option value="all">Semua Status</option>' + MUBES_DATA.portalSeedData.statuses.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('div')) {
+        switchDivWorkspaceMode('kabinet');
+        document.getElementById('myDivSelector').value = params.get('div');
+      }
+      if (params.get('panitia')) {
+        openPanitiaGuide(params.get('panitia'));
+      }
+      if (window.location.hash === '#spreadsheet') switchView('spreadsheet');
+      if (window.location.hash === '#divisi') switchView('divisi');
+      if (window.location.hash === '#harih') switchView('harih');
+      if (window.location.hash === '#pasca') switchView('pasca');
+    }
+
+    function renderAll() {
+      renderSheetTabs();
+      renderDashboard();
+      renderMyDivision();
+      renderActiveSheet();
+      renderHariH();
+      renderDocumentsPanel();
+      renderPascaMubes();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      startPortalCountdown();
+    }
+
+    function startPortalCountdown() {
+      const el = document.getElementById('portalLiveCountdown');
+      if (!el) return;
+      const target = new Date((MUBES_DATA.waktuTempat && MUBES_DATA.waktuTempat.countdownTarget) || '2026-12-19T08:00:00+07:00').getTime();
+      function update() {
+        const diff = target - Date.now();
+        if (diff <= 0) { el.textContent = 'Hari H MUBES • Kelas Connecting'; return; }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        el.textContent = `${d} Hari ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} • 19 Des 2026`;
+      }
+      update();
+      if (window._portalCdTimer) clearInterval(window._portalCdTimer);
+      window._portalCdTimer = setInterval(update, 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateSelectors();
+      renderAll();
+
+      if (window.MUBES_CLOUD) {
+        MUBES_CLOUD.init({
+          initialState: appState,
+          onRemoteState: (remotePayload, row, source) => {
+            appState = ensurePhase3State(remotePayload);
+            const activeEl = document.activeElement;
+            const isTyping = activeEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName) && document.getElementById('view-spreadsheet')?.classList.contains('active');
+            if (!isTyping) renderAll();
+            else renderDashboard();
+            if (source === 'realtime' && row && row.updated_by) {
+              showToast(`Sinkronisasi masuk dari ${row.updated_by}`);
+            }
+          },
+          onStatusChange: (status, detail) => {
+            const indicator = document.getElementById('saveStatusIndicator');
+            const badge = document.getElementById('cloudBadge');
+            if (indicator) {
+              indicator.textContent = detail || status;
+              indicator.className = 'pill ' + (status === 'live' ? 'pill-green' : status === 'offline' ? 'pill-red' : 'pill-gold');
+            }
+            if (badge) {
+              badge.textContent = status === 'live' ? 'SUPABASE LIVE' : status === 'offline' ? 'MODE LOKAL' : 'SYNCING';
+            }
+          },
+          onLogsUpdated: (logs) => {
+            if (Array.isArray(logs) && logs.length > 0) {
+              appState.activityLogs = logs.map(l => {
+                const t = l.created_at ? new Date(l.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+                return `[${t} • ${l.actor_role || 'Tim'}] ${l.action_summary}`;
+              });
+              const logUl = document.getElementById('dashActivityLog');
+              if (logUl) logUl.innerHTML = appState.activityLogs.map(x => `<li>${x}</li>`).join('');
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal Kegiatan Musyawarah Besar (MUBES) 2026 — UKM HIPMI PT Telkom University Purwokerto</title>
+  <meta name="description" content="Dokumen Resmi Proposal Kegiatan Musyawarah Besar (MUBES) Himpunan Pengusaha Muda Indonesia (HIPMI) Perguruan Tinggi Telkom University Purwokerto Tahun 2026. Standar Baku Ormawa Tel-U.">
+  <link rel="icon" type="image/png" href="assets/img/logo-hipmi-pt-telu-official.png">
+  
+  <!-- Google Fonts: Times New Roman alternative & System Serif fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* RESET & BASE VARIABLES */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary-red: #c51a1b;
+      --primary-dark: #111827;
+      --text-main: #1a1a1a;
+      --text-muted: #4b5563;
+      --border-color: #000000;
+      --border-light: #9ca3af;
+      --font-formal: "Times New Roman", "Tinos", Times, serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-formal);
+      color: var(--text-main);
+      background-color: #f1f5f9;
+      line-height: 1.5;
+      font-size: 12pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* FLOATING ACTION BAR (SCREEN ONLY) */
+    .screen-toolbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.35);
+      font-family: var(--font-ui);
+    }
+
+    .screen-toolbar .badge-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      padding-right: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .screen-toolbar .badge-status .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .screen-toolbar a, .screen-toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-portal {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    .btn-portal:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-print {
+      color: #ffffff;
+      background: linear-gradient(135deg, #c51a1b, #991b1b);
+      box-shadow: 0 4px 12px rgba(197, 26, 27, 0.35);
+    }
+    .btn-print:hover {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(197, 26, 27, 0.45);
+    }
+
+    /* DOCUMENT CONTAINER */
+    .doc-wrapper {
+      max-width: 210mm;
+      margin: 80px auto 60px auto;
+      padding: 0;
+    }
+
+    /* A4 PAGE CONTAINER */
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 30px auto;
+      padding: 20mm 25mm 20mm 25mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    /* PAGE BREAKS FOR PRINT */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 12pt;
+      }
+      .screen-toolbar {
+        display: none !important;
+      }
+      .doc-wrapper {
+        margin: 0;
+        max-width: 100%;
+      }
+      .a4-page {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 15mm 20mm 15mm 20mm;
+        box-shadow: none;
+        page-break-before: always;
+        break-before: page;
+      }
+      .a4-page:first-child {
+        page-break-before: avoid;
+        break-before: avoid;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+
+    /* KOP SURAT (LETTERHEAD) */
+    .kop-surat {
+      width: 100%;
+      border-bottom: 3px double #000000;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    .kop-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: none;
+    }
+
+    .kop-table td {
+      border: none;
+      padding: 0;
+      vertical-align: middle;
+    }
+
+    .kop-logo-left {
+      width: 75px;
+      text-align: left;
+    }
+    .kop-logo-left img {
+      width: 70px;
+      height: auto;
+      display: block;
+    }
+
+    .kop-text-center {
+      text-align: center;
+      padding: 0 10px;
+    }
+    .kop-text-center .kop-line-1 {
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000000;
+    }
+    .kop-text-center .kop-line-2 {
+      font-size: 13pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000000;
+      margin-top: 1px;
+    }
+    .kop-text-center .kop-line-3 {
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000000;
+      margin-top: 1px;
+    }
+    .kop-text-center .kop-line-address {
+      font-size: 9pt;
+      margin-top: 3px;
+      color: #1a1a1a;
+    }
+    .kop-text-center .kop-line-contact {
+      font-size: 9pt;
+      font-style: italic;
+      color: #1a1a1a;
+    }
+
+    .kop-logo-right {
+      width: 75px;
+      text-align: right;
+    }
+    .kop-logo-right img {
+      width: 70px;
+      height: auto;
+      display: block;
+      margin-left: auto;
+    }
+
+    /* TYPOGRAPHY STANDARDS */
+    h1, h2, h3, h4, p {
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-title-main {
+      font-size: 13pt;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .doc-nomor-surat {
+      font-size: 11pt;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 12pt;
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      color: #000000;
+    }
+
+    .body-paragraph {
+      font-size: 12pt;
+      text-align: justify;
+      text-justify: inter-word;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    ol.formal-list, ul.formal-list {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+    ol.formal-list li, ul.formal-list li {
+      font-size: 12pt;
+      text-align: justify;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    /* FORMAL TABLES */
+    table.formal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 10pt;
+    }
+
+    table.formal-table th, table.formal-table td {
+      border: 1px solid #000000;
+      padding: 5px 8px;
+      vertical-align: middle;
+    }
+
+    table.formal-table th {
+      background-color: #f3f4f6;
+      font-weight: 700;
+      text-align: center;
+      font-size: 9.5pt;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+    .font-bold { font-weight: 700; }
+
+    /* LEMBAR DISPOSISI TEL-U (HALAMAN 1) */
+    .disposisi-card {
+      border: 2px solid #000000;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .disposisi-header-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .disposisi-header-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #000000;
+      vertical-align: middle;
+    }
+
+    .disposisi-table-main {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+    }
+    .disposisi-table-main td {
+      border: 1px solid #000000;
+      padding: 6px 10px;
+      vertical-align: top;
+    }
+
+    .disp-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 9pt;
+      width: 28%;
+    }
+    .disp-colon {
+      width: 2%;
+      text-align: center;
+    }
+    .disp-val {
+      width: 70%;
+    }
+
+    .disp-sig-box {
+      border: 1px solid #000000;
+      padding: 10px;
+      min-height: 85px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      font-size: 9pt;
+    }
+
+    /* COVER PAGE (HALAMAN 2) */
+    .cover-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 250mm;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .cover-top {
+      width: 100%;
+    }
+    .cover-nomor {
+      font-size: 11pt;
+      margin-bottom: 20px;
+    }
+    .cover-title-1 {
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .cover-title-2 {
+      font-size: 16pt;
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+    .cover-title-3 {
+      font-size: 14pt;
+      font-weight: 700;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .cover-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      margin: 40px 0;
+    }
+    .cover-logos img.cover-logo-telu {
+      width: 115px;
+      height: auto;
+    }
+    .cover-logos img.cover-logo-hipmi {
+      width: 115px;
+      height: auto;
+    }
+    .cover-logos img.cover-logo-kabinet {
+      width: 95px;
+      height: auto;
+    }
+
+    .cover-bottom {
+      width: 100%;
+    }
+    .cover-bottom-1 {
+      font-size: 12pt;
+      font-weight: 700;
+    }
+    .cover-bottom-2 {
+      font-size: 13pt;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .cover-bottom-3 {
+      font-size: 13pt;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* PENGESAHAN TABLE */
+    .pengesahan-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: none;
+      margin-top: 16px;
+      font-size: 11pt;
+    }
+    .pengesahan-table td {
+      border: none;
+      padding: 8px 12px;
+      text-align: center;
+      vertical-align: top;
+      width: 50%;
+    }
+    .sig-space {
+      height: 70px;
+    }
+
+    /* CHECKLIST RISK */
+    .risk-box {
+      border: 1px solid #000000;
+      display: inline-block;
+      padding: 6px 14px;
+      margin-top: 10px;
+      font-size: 11pt;
+    }
+    .risk-item {
+      display: inline-block;
+      margin-right: 18px;
+    }
+
+    /* BADGE TAG */
+    .status-stamp {
+      display: inline-block;
+      border: 2px solid #000000;
+      padding: 4px 12px;
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING INTERACTIVE TOOLBAR (SCREEN ONLY) -->
+  <aside class="screen-toolbar" aria-label="Proposal Controls">
+    <div class="badge-status">
+      <span class="dot"></span>
+      <span>TEL-U OFFICIAL TEMPLATE</span>
+    </div>
+    <a href="mubes-hipmi.html" class="btn-portal" title="Kembali ke Portal Interaktif MUBES">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+      <span>Portal MUBES</span>
+    </a>
+    <button onclick="window.print()" class="btn-print" title="Cetak atau Ekspor Dokumen ke PDF">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      <span>Cetak / PDF (A4)</span>
+    </button>
+  </aside>
+
+  <main class="doc-wrapper">
+
+    <!-- ==========================================
+         HALAMAN 1: LEMBAR DISPOSISI / NOTA PENGAJUAN
+         Format Resmi Telkom University Purwokerto (PROPOSAL TW 3.docx)
+         ========================================== -->
+    <section class="a4-page" id="halaman-disposisi">
+      <div class="disposisi-card">
+        <!-- Header Disposisi -->
+        <table class="disposisi-header-table">
+          <tr>
+            <td style="width: 50%;">
+              <img src="assets/img/logo-telkom-university-horizontal.png" alt="Telkom University" style="height: 38px; display: block;">
+            </td>
+            <td style="width: 50%; text-align: right; font-size: 8.5pt; font-weight: 700; color: #374151;">
+              DIHAPUSKAN SESUDAH ................ TAHUN
+            </td>
+          </tr>
+        </table>
+
+        <!-- Main Metadata Grid -->
+        <table class="disposisi-table-main">
+          <tr>
+            <td class="disp-label">SUB UNIT</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val font-bold">Aktivitas Kemahasiswaan Universitas Telkom Kampus Purwokerto</td>
+            <td style="width: 25%; font-weight: 700; font-size: 8.5pt;">AGENDA NO.</td>
+          </tr>
+          <tr>
+            <td class="disp-label">UNIT ORGANISASI</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val font-bold">Akademik dan Riset Universitas Telkom Kampus Purwokerto</td>
+            <td style="font-weight: 700; font-size: 8.5pt;">DIKIRIM TANGGAL :</td>
+          </tr>
+          <tr>
+            <td class="disp-label">KONSEPTOR</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val">Yossika Putra Erlangga</td>
+            <td rowspan="3" style="vertical-align: top; font-size: 8.5pt;">
+              <strong>MENGETAHUI OLEH :</strong>
+            </td>
+          </tr>
+          <tr>
+            <td class="disp-label">DIKETIK / DIKERJAKAN</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val">Salumita Ardiana</td>
+          </tr>
+          <tr>
+            <td class="disp-label">DIPERIKSA OLEH</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val font-bold">Kadarisman, S.Si.</td>
+          </tr>
+          <tr>
+            <td class="disp-label">NOMOR</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val font-bold">001/0002/A.1/PRD.1/HIPMI-TUP/V/2026</td>
+            <td style="font-size: 9pt; font-weight: 700;">Purwokerto, 20 Mei 2026</td>
+          </tr>
+          <tr>
+            <td class="disp-label">DITETAPKAN</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val">
+              <strong>Direktur Telkom University Purwokerto</strong><br><br>
+              <div style="height: 45px;"></div>
+              <strong>Dr. Tenia Wahyuningrum, S.Kom., M.T.</strong>
+            </td>
+            <td rowspan="2" style="vertical-align: top; font-size: 9.5pt;">
+              <strong>Kepada Yth :</strong><br>
+              Direktur Telkom University Purwokerto<br><br>
+              <strong>Perihal :</strong><br>
+              Proposal Kegiatan Musyawarah Besar (MUBES) HIPMI PT Telkom University Purwokerto Tahun 2026
+            </td>
+          </tr>
+          <tr>
+            <td class="disp-label">SEBELUM DITETAPKAN</td>
+            <td class="disp-colon">:</td>
+            <td class="disp-val">
+              <strong>Wakil Direktur Bidang Akademik dan Riset</strong><br><br>
+              <div style="height: 45px;"></div>
+              <strong>Dr. Catur Nugroho, S.Sos., M.I.Kom.</strong>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Approvers Row 1 -->
+        <table class="disposisi-table-main" style="border-top: none;">
+          <tr>
+            <td style="width: 33.33%; text-align: center;">
+              <strong>Kepala Urusan Sekretaris Pimpinan, Legal dan Public Relation</strong>
+              <div style="height: 50px;"></div>
+              <strong>Silvia Van Marsally, S.E., M.M.</strong>
+            </td>
+            <td style="width: 33.33%; text-align: center;">
+              <strong>Kepala Urusan Kemahasiswaan, Karier dan Alumni</strong>
+              <div style="height: 50px;"></div>
+              <strong>Kadarisman, S.Si.</strong>
+            </td>
+            <td style="width: 33.33%; text-align: center;">
+              <strong>Pembina HIPMI PT TUP</strong>
+              <div style="height: 50px;"></div>
+              <strong>Kurnia Indah Sumunar, S.E., M.S.Ak</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              <strong>Ketua HIPMI PT TUP</strong>
+              <div style="height: 50px;"></div>
+              <strong>Raden Aurel Aditya Kusumawaningyun</strong>
+            </td>
+            <td style="text-align: center;">
+              <strong>Ketua Panitia MUBES</strong>
+              <div style="height: 50px;"></div>
+              <strong>Yossika Putra Erlangga</strong>
+            </td>
+            <td style="text-align: center;">
+              <strong>Sekretaris Panitia MUBES</strong>
+              <div style="height: 50px;"></div>
+              <strong>Salumita Ardiana</strong>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" style="font-size: 9pt;">
+              <strong>Berkas Kembali Pada Unit :</strong> Kemahasiswaan Universitas Telkom Kampus Purwokerto
+            </td>
+            <td style="font-size: 9pt;">
+              <strong>Lampiran :</strong> 5 (Lima) Berkas
+            </td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 2: COVER PROPOSAL FORMAL
+         Format Resmi Telkom University Purwokerto
+         ========================================== -->
+    <section class="a4-page" id="halaman-cover">
+      <div class="cover-wrapper">
+        <div class="cover-top">
+          <div class="cover-nomor">Nomor: 001/0002/A.1/PRD.1/HIPMI-TUP/V/2026</div>
+          <h1 class="cover-title-1">PROPOSAL KEGIATAN</h1>
+          <h2 class="cover-title-2">MUSYAWARAH BESAR (MUBES) TAHUN 2026</h2>
+          <div class="cover-title-3">KABINET ARTHA JAYANA</div>
+          <div style="font-size: 13pt; font-weight: 700; margin-top: 4px;">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+          <div style="font-size: 13pt; font-weight: 700;">TELKOM UNIVERSITY PURWOKERTO</div>
+        </div>
+
+        <!-- Official High-Res Logos -->
+        <div class="cover-logos">
+          <img src="assets/img/logo-telkom-university-purwokerto.png" alt="Telkom University Purwokerto" class="cover-logo-telu">
+          <img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT Telkom Purwokerto" class="cover-logo-hipmi">
+          <img src="assets/img/logo-artha-jayana.png" alt="Kabinet Artha Jayana" class="cover-logo-kabinet">
+        </div>
+
+        <div class="cover-bottom">
+          <div class="cover-bottom-1">UNIT KEGIATAN MAHASISWA</div>
+          <div class="cover-bottom-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+          <div class="cover-bottom-3">TELKOM UNIVERSITY PURWOKERTO</div>
+          <div style="font-size: 14pt; font-weight: 700; margin-top: 8px;">2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 3: BATANG TUBUH PROPOSAL
+         Urutan Baku 1-13 Sesuai Dokumen Tel-U TW 3
+         ========================================== -->
+    <section class="a4-page" id="halaman-isi">
+      <!-- Kop Surat Resmi Halaman Isi -->
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left">
+              <img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U">
+            </td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+              <div class="kop-line-contact">Email: hipmitelkompurwokerto@gmail.com</div>
+            </td>
+            <td class="kop-logo-right">
+              <img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT">
+            </td>
+          </tr>
+        </table>
+      </header>
+
+      <h2 class="doc-title-main">PROPOSAL KEGIATAN MUSYAWARAH BESAR (MUBES) 2026<br>UKM HIPMI PT TELKOM UNIVERSITY PURWOKERTO</h2>
+      <div class="doc-nomor-surat">Nomor: 001/0002/A.1/PRD.1/HIPMI-TUP/V/2026</div>
+
+      <!-- 1. Nama Kegiatan -->
+      <h3 class="section-title">1. Nama Kegiatan</h3>
+      <p class="body-paragraph">
+        Nama kegiatan ini adalah <strong>Musyawarah Besar (MUBES) Himpunan Pengusaha Muda Indonesia (HIPMI) Perguruan Tinggi Telkom University Purwokerto Tahun 2026</strong>.
+      </p>
+
+      <!-- 2. Tema Kegiatan -->
+      <h3 class="section-title">2. Tema Kegiatan</h3>
+      <p class="body-paragraph">
+        Tema kegiatan ini adalah <em>“Navigating Synergy: Melahirkan Pemimpin Pengusaha Muda yang Adaptif, Akuntabel, dan Berkelanjutan”</em>.
+      </p>
+
+      <!-- 3. Latar Belakang Kegiatan -->
+      <h3 class="section-title">3. Latar Belakang Kegiatan</h3>
+      <p class="body-paragraph">
+        Himpunan Pengusaha Muda Indonesia Perguruan Tinggi (HIPMI PT) Telkom University Purwokerto merupakan organisasi kemahasiswaan strategis yang berkomitmen menumbuhkembangkan ekosistem wirausaha, kapasitas kepemimpinan inovatif, serta jejaring kolaborasi bisnis di lingkungan kampus dan regional Banyumas.
+      </p>
+      <p class="body-paragraph">
+        Sepanjang masa bakti periode 2025/2026, kepengurusan Kabinet Artha Jayana telah merealisasikan berbagai program kerja lintas bidang, meliputi kaderisasi, inkubasi bisnis rintisan mahasiswa, enterprise komersial, kemitraan eksternal, teknologi informasi, hingga publikasi media kreatif. Setiap dinamika program kerja dan pengelolaan anggaran yang diamanahkan memerlukan pertanggungjawaban komprehensif, objektif, dan transparan di hadapan forum tertinggi organisasi.
+      </p>
+      <p class="body-paragraph">
+        Musyawarah Besar (MUBES) merupakan forum permusyawaratan tertinggi UKM HIPMI PT Telkom University Purwokerto. Forum ini mengemban mandat konstitusional krusial: menguji dan mengesahkan Laporan Pertanggungjawaban (LPJ) Kabinet Artha Jayana per departemen, menyempurnakan pedoman Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART), memberikan apresiasi resmi kepada jajaran pengurus, serta merumuskan dan menetapkan ketetapan strategis organisasi untuk periode berikutnya.
+      </p>
+
+      <!-- 4. Tujuan Kegiatan -->
+      <h3 class="section-title">4. Tujuan Kegiatan</h3>
+      <p class="body-paragraph">Tujuan dari kegiatan ini adalah:</p>
+      <ol class="formal-list">
+        <li>Memaparkan, menguji, dan mengesahkan Laporan Pertanggungjawaban (LPJ) kepengurusan HIPMI PT Telkom University Purwokerto Kabinet Artha Jayana Periode 2025/2026 secara transparan dan akuntabel.</li>
+        <li>Memberikan apresiasi dan penghargaan resmi organisasi atas dedikasi dan kinerja seluruh jajaran Badan Pengurus Harian, Kepala Bidang, Kepala Departemen, dan Staf Kabinet Artha Jayana.</li>
+        <li>Membahas, menyempurnakan, dan menetapkan Anggaran Dasar / Anggaran Rumah Tangga (AD/ART), Pedoman Pokok Organisasi (PPO), serta Tata Tertib Persidangan MUBES.</li>
+        <li>Merumuskan pokok-pokok pikiran strategis dan rekomendasi haluan kerja bagi kepengurusan periode berikutnya.</li>
+        <li>Menetapkan dan mengesahkan seluruh konsideran ketetapan Musyawarah Besar (MUBES) secara musyawarah mufakat sebagai landasan operasional dan keberlanjutan organisasi periode selanjutnya.</li>
+      </ol>
+
+      <!-- 5. Manfaat Kegiatan -->
+      <h3 class="section-title">5. Manfaat Kegiatan</h3>
+      <p class="body-paragraph">Manfaat dari kegiatan ini adalah:</p>
+      <ol class="formal-list">
+        <li>Bagi Pengurus Kabinet Artha Jayana: Menjadi sarana evaluasi objektif, apresiasi nyata atas capaian program kerja, serta penuntasan amanah kepengurusan secara konstitusional dan bermartabat.</li>
+        <li>Bagi Anggota & Calon Pengurus: Memperoleh pemahaman komprehensif mengenai tata kelola persidangan formal, dinamika kepemimpinan organisasi, serta transfer wawasan strategis dari demisioner.</li>
+        <li>Bagi Telkom University Purwokerto: Mempertegas iklim demokrasi mahasiswa yang sehat, akuntabel, dan mendukung pencapaian indikator Capaian Pelaksanaan Program (CPP) kemahasiswaan yang berdaya saing.</li>
+        <li>Bagi Ekosistem HIPMI Banyumas Raya: Menjamin kesinambungan estafet kaderisasi pengusaha muda di lingkungan kampus yang adaptif terhadap akselerasi ekonomi nasional.</li>
+      </ol>
+
+      <!-- 6. Peserta -->
+      <h3 class="section-title">6. Peserta</h3>
+      <p class="body-paragraph">
+        Acara bersifat internal UKM HIPMI PT Telkom University Purwokerto yang diikuti oleh keseluruhan Panitia Pelaksana, Badan Pengurus Harian (BPH), Kepala Bidang, Kepala Departemen, dan Staf Kabinet Artha Jayana (tanpa mengundang jajaran atasan eksternal luar; estimasi awal 51 orang peserta sidang).
+      </p>
+
+      <!-- 7. Waktu dan Tempat -->
+      <h3 class="section-title">7. Waktu dan Tempat</h3>
+      <p class="body-paragraph">Kegiatan ini akan dilaksanakan pada:</p>
+      <table class="formal-table" style="width: 85%; margin-left: 15px;">
+        <tr>
+          <td style="width: 30%; font-weight: 700;">Hari / Tanggal</td>
+          <td style="width: 5%; text-align: center;">:</td>
+          <td style="width: 65%;">Sabtu, 19 Desember 2026</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700;">Pukul</td>
+          <td style="text-align: center;">:</td>
+          <td>08.00–17.30 WIB</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700;">Tempat</td>
+          <td style="text-align: center;">:</td>
+          <td>Ruang Kelas Connecting, Telkom University Purwokerto</td>
+        </tr>
+      </table>
+
+      <!-- 8-10. Lampiran Rujukan -->
+      <h3 class="section-title">8. Susunan Panitia</h3>
+      <p class="body-paragraph">Terlampir (Lampiran I)</p>
+
+      <h3 class="section-title">9. Rencana Anggaran Biaya</h3>
+      <p class="body-paragraph">Terlampir (Lampiran IV)</p>
+
+      <h3 class="section-title">10. Susunan Acara</h3>
+      <p class="body-paragraph">Terlampir (Lampiran V)</p>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 4: MATRIKS MITIGASI RESIKO TEL-U
+         Format Resmi Kemahasiswaan Telkom University Purwokerto
+         ========================================== -->
+    <section class="a4-page" id="halaman-mitigasi">
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left"><img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U"></td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+            </td>
+            <td class="kop-logo-right"><img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT"></td>
+          </tr>
+        </table>
+      </header>
+
+      <!-- 11. Mitigasi Resiko -->
+      <h3 class="section-title">11. Mitigasi Resiko</h3>
+      <table class="formal-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="width: 4%;">No</th>
+            <th rowspan="2" style="width: 19%;">Uraian Kegiatan</th>
+            <th rowspan="2" style="width: 21%;">Identifikasi Bahaya</th>
+            <th colspan="2" style="width: 14%;">Penilaian Risiko</th>
+            <th rowspan="2" style="width: 7%;">Tingkat Risiko</th>
+            <th rowspan="2" style="width: 22%;">Pengendalian Risiko</th>
+            <th rowspan="2" style="width: 13%;">Penanggung Jawab</th>
+          </tr>
+          <tr>
+            <th style="font-size: 8pt;">Peluang</th>
+            <th style="font-size: 8pt;">Akibat</th>
+          </tr>
+          <tr style="font-size: 7.5pt; color: #4b5563;">
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1</td>
+            <td>Alur & Ketertiban Sidang Pleno</td>
+            <td>Perdebatan interupsi alot, potensi deadlock pembahasan sidang</td>
+            <td class="text-center">2</td>
+            <td class="text-center">2</td>
+            <td class="text-center font-bold">4</td>
+            <td>Penerapan Tatib persidangan baku, penunjukan Presidium Sidang berkompeten, mediasi SC</td>
+            <td>Presidium Sidang & SC</td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td>Kehandalan Suplai Listrik & Proyektor</td>
+            <td>Listrik padam, kabel audio/layar overload</td>
+            <td class="text-center">2</td>
+            <td class="text-center">3</td>
+            <td class="text-center font-bold">6</td>
+            <td>Koordinasi sarpras kampus, penyediaan genset otomatis, APAR di panel listrik</td>
+            <td>Perlengkapan</td>
+          </tr>
+          <tr>
+            <td class="text-center">3</td>
+            <td>Kelayakan Konsumsi Sidang</td>
+            <td>Distribusi katering terlambat, makanan basi</td>
+            <td class="text-center">1</td>
+            <td class="text-center">2</td>
+            <td class="text-center font-bold">2</td>
+            <td>Sampling vendor katering bersertifikasi, jadwal antar 1 jam sebelum ISHOMA, pos medis</td>
+            <td>Konsumsi</td>
+          </tr>
+          <tr>
+            <td class="text-center">4</td>
+            <td>Sound System & Alat Sidang</td>
+            <td>Mikrofon mati, audio feedback, laptop freeze</td>
+            <td class="text-center">2</td>
+            <td class="text-center">2</td>
+            <td class="text-center font-bold">4</td>
+            <td>Gladi bersih H-1, mic wireless cadangan 4 unit, laptop mirroring operator</td>
+            <td>Medkraf & Perlengkapan</td>
+          </tr>
+          <tr>
+            <td class="text-center">5</td>
+            <td>Keamanan Ruang Kelas Connecting &amp; Barang Peserta</td>
+            <td>Akses pihak luar atau kehilangan barang pribadi panitia</td>
+            <td class="text-center">1</td>
+            <td class="text-center">2</td>
+            <td class="text-center font-bold">2</td>
+            <td>Verifikasi daftar hadir internal HIPMI PT, pengawasan pintu kelas, koordinasi keamanan kampus</td>
+            <td>Keamanan</td>
+          </tr>
+          <tr>
+            <td class="text-center">6</td>
+            <td>Pengelolaan Sampah Pasca Acara</td>
+            <td>Sampah botol & kotak nasi berserakan</td>
+            <td class="text-center">2</td>
+            <td class="text-center">1</td>
+            <td class="text-center font-bold">2</td>
+            <td>Trash bag pilah di area Kelas Connecting, operasi semut panitia pasca penutupan sidang</td>
+            <td>Perlengkapan & Acara</td>
+          </tr>
+          <tr>
+            <td class="text-center">7</td>
+            <td>Pengesahan LPJ & Konsideran Ketetapan</td>
+            <td>Ketidaksesuaian draf ketetapan & revisi mendadak saat pleno</td>
+            <td class="text-center">1</td>
+            <td class="text-center">3</td>
+            <td class="text-center font-bold">3</td>
+            <td>Penyiapan draf tatib & konsideran H-3 oleh Sekretaris dan SC, notulensi live di proyektor, tanda tangan terbuka Presidium</td>
+            <td>Presidium & Sekretaris</td>
+          </tr>
+          <tr>
+            <td class="text-center">8</td>
+            <td>Kondisi Fisik & Kelelahan Peserta</td>
+            <td>Peserta pusing/lemas karena sidang panjang</td>
+            <td class="text-center">2</td>
+            <td class="text-center">2</td>
+            <td class="text-center font-bold">4</td>
+            <td>Ventilasi AC Ruang Kelas Connecting dijaga optimal, sesi ice breaking, tim P3K siaga di lokasi</td>
+            <td>Acara & Medis</td>
+          </tr>
+          <tr>
+            <td class="text-center">9</td>
+            <td>Keamanan Berkas Konsideran</td>
+            <td>Draf surat ketetapan tercecer / hilang</td>
+            <td class="text-center">1</td>
+            <td class="text-center">3</td>
+            <td class="text-center font-bold">3</td>
+            <td>Map arsip ganda bertanda tangan basah + digitalisasi cloud PDF real-time</td>
+            <td>Sekretaris</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Keterangan Matriks Risiko -->
+      <div style="font-size: 9.5pt; margin-top: 10px;">
+        <strong>Keterangan :</strong><br>
+        <strong>Tabel Peluang / Kemungkinan :</strong>
+        <table class="formal-table" style="font-size: 8.5pt; margin: 4px 0 8px 0;">
+          <tr>
+            <th style="width: 10%;">Tingkatan</th>
+            <th style="width: 25%;">Kriteria</th>
+            <th style="width: 65%;">Penjelasan</th>
+          </tr>
+          <tr>
+            <td class="text-center">1</td>
+            <td>Jarang / kecil kemungkinan terjadi</td>
+            <td>Risiko kejadian mungkin terjadi pada beberapa kondisi tertentu, namun kecil kemungkinannya.</td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td>Sedang / mungkin terjadi</td>
+            <td>Risiko kejadian mungkin akan terjadi pada beberapa kondisi tertentu dalam persidangan.</td>
+          </tr>
+          <tr>
+            <td class="text-center">3</td>
+            <td>Sering / hampir pasti terjadi</td>
+            <td>Risiko kejadian pasti akan terjadi pada setiap kegiatan ormawa berskala besar.</td>
+          </tr>
+        </table>
+
+        <strong>Tabel Akibat / Keparahan :</strong>
+        <table class="formal-table" style="font-size: 8.5pt; margin: 4px 0 8px 0;">
+          <tr>
+            <th style="width: 10%;">Tingkatan</th>
+            <th style="width: 25%;">Kriteria</th>
+            <th style="width: 65%;">Penjelasan</th>
+          </tr>
+          <tr>
+            <td class="text-center">1</td>
+            <td>Rendah</td>
+            <td>Luka ringan / dinamika kecil tanpa hambatan struktural, peluang dampak rendah.</td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td>Sedang</td>
+            <td>Menimbulkan interupsi sidang sementara, memerlukan tindakan koordinatif panitia pengarah.</td>
+          </tr>
+          <tr>
+            <td class="text-center">3</td>
+            <td>Tinggi</td>
+            <td>Dapat menghentikan kelangsungan sidang konstitusional atau berdampak hukum/kelembagaan.</td>
+          </tr>
+        </table>
+
+        <p style="margin-top: 4px; font-size: 9pt;">
+          <strong>Penilaian Tingkat Risiko = peluang/kemungkinan x akibat/keparahan</strong><br>
+          • Nilai 1 dan 2 = Risiko rendah | • Nilai 3 dan 4 = Risiko sedang | • Nilai 6 dan 9 = Risiko tinggi
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 5: CAPAIAN PELAKSANAAN PROGRAM (CPP) & PENUTUP
+         Format Standar Ormawa Telkom University Purwokerto
+         ========================================== -->
+    <section class="a4-page" id="halaman-cpp">
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left"><img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U"></td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+            </td>
+            <td class="kop-logo-right"><img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT"></td>
+          </tr>
+        </table>
+      </header>
+
+      <!-- 12. Capaian Pelaksanaan Program (CPP) -->
+      <h3 class="section-title">12. Capaian Pelaksanaan Program (CPP)</h3>
+      <p class="body-paragraph">
+        Target Capaian Pelaksanaan Program (CPP) pada pelaksanaan kegiatan Musyawarah Besar (MUBES) HIPMI PT Telkom University Purwokerto Tahun 2026 sebagai berikut:
+      </p>
+
+      <table class="formal-table">
+        <thead>
+          <tr>
+            <th style="width: 6%;">No</th>
+            <th style="width: 25%;">Capaian Pelaksanaan Program (CPP)</th>
+            <th style="width: 57%;">Keterangan</th>
+            <th style="width: 12%;">Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1.</td>
+            <td class="font-bold">Integritas</td>
+            <td>Mampu berkata benar, bersikap jujur, dapat dipercaya, dan bertindak profesional dalam memaparkan serta menguji LPJ di forum sidang.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">2.</td>
+            <td class="font-bold">Tanggung Jawab</td>
+            <td>Mampu bertanggung jawab menyelesaikan seluruh amanah kepengurusan dan kepanitiaan secara tuntas demi hasil terbaik organisasi.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">3.</td>
+            <td class="font-bold">Kedisiplinan</td>
+            <td>Mampu mencerminkan ketaatan terhadap aturan persidangan, SOP kampus, dan ketetapan waktu secara sadar dan sukarela.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">4.</td>
+            <td class="font-bold">Kerjasama</td>
+            <td>Mampu berkolaborasi harmonis antar departemen dan fraksi sidang dengan mengutamakan kepentingan kebersamaan pengusaha muda.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">5.</td>
+            <td class="font-bold">Kepemimpinan</td>
+            <td>Mampu memberikan arahan yang jelas, memecahkan kebuntuan persidangan dengan solusi mufakat, dan menjadi panutan kader.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">6.</td>
+            <td class="font-bold">Komunikasi Efektif</td>
+            <td>Mampu menyampaikan pandangan secara runut, santun, bertanggung jawab, serta menjunjung etika konstitusi kampus.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">7.</td>
+            <td class="font-bold">Memotivasi Diri</td>
+            <td>Mampu mengembangkan daya juang kader dalam menyongsong tantangan kepemimpinan baru dan menjadikan dinamika sebagai proses belajar.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">8.</td>
+            <td class="font-bold">Pengelolaan Diri</td>
+            <td>Mampu mengendalikan diri, bersikap tenang, dan menjaga kepala dingin dalam menghadapi perdebatan sengit pada sidang komisi.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">9.</td>
+            <td class="font-bold">Adaptif</td>
+            <td>Mampu menyesuaikan diri dengan cepat terhadap perubahan regulasi organisasi, menyumbangkan gagasan konstruktif demi kemajuan HIPMI.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+          <tr>
+            <td class="text-center">10.</td>
+            <td class="font-bold">Kompetitif</td>
+            <td>Mampu meningkatkan jiwa persaingan sehat dan semangat kewirausahaan pejuang pengusaha di tingkat perguruan tinggi.</td>
+            <td class="text-center font-bold">R</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size: 8.5pt; font-style: italic; color: #4b5563; margin-bottom: 16px;">*R = Relevan / Target Capaian Standar Kemahasiswaan</div>
+
+      <!-- 13. Penutup -->
+      <h3 class="section-title">13. Penutup</h3>
+      <p class="body-paragraph">
+        Demikian proposal kegiatan Musyawarah Besar (MUBES) HIPMI PT Telkom University Purwokerto Tahun 2026 ini kami susun sebagai gambaran komprehensif mengenai rencana pelaksanaan persidangan konstitusional tertinggi organisasi. Melalui forum ini, kami berkomitmen mewujudkan transparansi kepengurusan Kabinet Artha Jayana, memperkokoh regulasi kelembagaan, serta menjamin regenerasi kepemimpinan mahasiswa pengusaha muda yang adaptif dan berdaya saing.
+      </p>
+      <p class="body-paragraph">
+        Besar harapan kami agar kegiatan ini mendapatkan dukungan penuh dari pihak pimpinan Universitas Telkom Kampus Purwokerto, Direktorat Akademik & Riset, Bagian Kemahasiswaan, Dewan Pembina, serta seluruh civitas akademika terkait. Atas perhatian, arahan, dan perkenan yang diberikan, kami haturkan terima kasih.
+      </p>
+
+      <!-- Checklist Tingkat Risiko -->
+      <div style="margin-top: 14px;">
+        <div style="font-size: 11pt; font-weight: 700; margin-bottom: 4px;">Risiko :</div>
+        <div class="risk-box">
+          <span class="risk-item">&#9744; Rendah</span>
+          <span class="risk-item">&#9745; <strong>Sedang</strong></span>
+          <span class="risk-item">&#9744; Tinggi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 6: HALAMAN PENGESAHAN FORMAL 4 TINGKAT
+         Format Baku Telkom University Purwokerto
+         ========================================== -->
+    <section class="a4-page" id="halaman-pengesahan">
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left"><img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U"></td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+            </td>
+            <td class="kop-logo-right"><img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT"></td>
+          </tr>
+        </table>
+      </header>
+
+      <div style="text-align: center; margin-bottom: 20px;">
+        <h2 class="doc-title-main">HALAMAN PENGESAHAN</h2>
+        <div style="font-size: 11pt;">Purwokerto, 20 Mei 2026</div>
+      </div>
+
+      <table class="pengesahan-table">
+        <!-- Tingkat 1: Pelaksana -->
+        <tr>
+          <td colspan="2" style="font-weight: 700; padding-bottom: 2px;">Hormat kami,</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Ketua Pelaksana MUBES</strong>
+            <div class="sig-space"></div>
+            <strong><u>Yossika Putra Erlangga</u></strong><br>
+            NIM. 103112430026
+          </td>
+          <td>
+            <strong>Sekretaris Panitia MUBES</strong>
+            <div class="sig-space"></div>
+            <strong><u>Salumita Ardiana</u></strong><br>
+            NIM. 109092530004
+          </td>
+        </tr>
+
+        <!-- Tingkat 2: Ormawa & Pembina -->
+        <tr>
+          <td colspan="2" style="font-weight: 700; padding-top: 20px; padding-bottom: 2px;">Menyetujui,</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Pembina HIPMI PT TUP</strong>
+            <div class="sig-space"></div>
+            <strong><u>Kurnia Indah Sumunar, S.E., M.S.Ak</u></strong><br>
+            NIP. 25910001
+          </td>
+          <td>
+            <strong>Ketua Umum HIPMI PT TUP</strong>
+            <div class="sig-space"></div>
+            <strong><u>Raden Aurel Aditya Kusumawaningyun</u></strong><br>
+            NIM. 103112430267
+          </td>
+        </tr>
+
+        <!-- Tingkat 3: Kemahasiswaan & Warek -->
+        <tr>
+          <td>
+            <strong>Wakil Direktur Bidang Akademik & Riset</strong>
+            <div class="sig-space"></div>
+            <strong><u>Dr. Catur Nugroho, S.Sos., M.I.Kom.</u></strong><br>
+            NIP. 14780035-1
+          </td>
+          <td>
+            <strong>Ka.Ur Kemahasiswaan, Karier, dan Alumni</strong>
+            <div class="sig-space"></div>
+            <strong><u>Kadarisman, S.Si.</u></strong><br>
+            NIP. 22960016
+          </td>
+        </tr>
+
+        <!-- Tingkat 4: Direktur Kampus -->
+        <tr>
+          <td colspan="2" style="font-weight: 700; padding-top: 20px; padding-bottom: 2px;">Mengetahui,</td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <strong>Direktur Telkom University Purwokerto</strong>
+            <div class="sig-space"></div>
+            <strong><u>Dr. Tenia Wahyuningrum, S.Kom., M.T.</u></strong><br>
+            NIP. 07820045-1
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 7: LAMPIRAN I — SUSUNAN PANITIA
+         Format Lengkap Sesuai Dokumen Tel-U TW 3
+         ========================================== -->
+    <section class="a4-page" id="lampiran-panitia">
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left"><img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U"></td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+            </td>
+            <td class="kop-logo-right"><img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT"></td>
+          </tr>
+        </table>
+      </header>
+
+      <div style="margin-bottom: 16px;">
+        <div style="font-size: 11pt; font-weight: 700;">Lampiran I Susunan Panitia</div>
+        <h2 class="doc-title-main" style="text-align: left; margin-top: 4px;">
+          SUSUNAN PANITIA KEGIATAN MUSYAWARAH BESAR (MUBES) 2026<br>
+          HIMPUNAN PENGUSAHA MUDA INDONESIA<br>
+          TELKOM UNIVERSITY PURWOKERTO
+        </h2>
+      </div>
+
+      <table class="formal-table" style="font-size: 9pt;">
+        <tbody>
+          <tr>
+            <td style="width: 25%; font-weight: 700;">Pelindung</td>
+            <td style="width: 3%; text-align: center;">:</td>
+            <td style="width: 47%;">Direktur Telkom University Purwokerto</td>
+            <td style="width: 25%;">Dr. Tenia Wahyuningrum, S.Kom., M.T.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Pengarah</td>
+            <td style="text-align: center;">:</td>
+            <td>Wakil Direktur Bidang Akademik & Riset</td>
+            <td>Dr. Catur Nugroho, S.Sos., M.I.Kom.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Penanggung Jawab</td>
+            <td style="text-align: center;">:</td>
+            <td>Kepala Urusan Kemahasiswaan, Karier, dan Alumni</td>
+            <td>Kadarisman, S.Si.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Pembina</td>
+            <td style="text-align: center;">:</td>
+            <td>Kurnia Indah Sumunar, S.E., M.S.Ak</td>
+            <td>NIP. 25910001</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Ketua Panitia Pengarah</td>
+            <td style="text-align: center;">:</td>
+            <td>Faizah, S.TP., M.Si.</td>
+            <td>NIDN. 0608129203</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Steering Committee (SC)</td>
+            <td style="text-align: center;">:</td>
+            <td>Raden Aurel Aditya Kusumawaningyun (Ketum HIPMI)</td>
+            <td>103112430267</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>Raihan Marzo Yudhistira (Kabid OKK)</td>
+            <td>104062430159</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>Bintang Putra Angkasa (Kabid PPB)</td>
+            <td>103112330012</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Ketua Pelaksana</td>
+            <td style="text-align: center;">:</td>
+            <td>Yossika Putra Erlangga</td>
+            <td>103112430026</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Sekretaris Panitia</td>
+            <td style="text-align: center;">:</td>
+            <td>Salumita Ardiana (Salum)</td>
+            <td>109092530004</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Bendahara Panitia</td>
+            <td style="text-align: center;">:</td>
+            <td>Nuriyatul Wafiroh (Afi)</td>
+            <td>104062400057</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Acara &amp; Persidangan</td>
+            <td style="text-align: center;">:</td>
+            <td>1. Muhammad Firdaus Ardiansyah (Koordinator - PO)</td>
+            <td>109082500126</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>2. Siska Yulianti (KK)</td>
+            <td>102092400041</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>3. Putri Rahma Wati (PO)</td>
+            <td>103112400138</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Registrasi, Kestari &amp; Keanggotaan</td>
+            <td style="text-align: center;">:</td>
+            <td>1. Cindy Dwi Cahyaningsih (Koordinator - KK)</td>
+            <td>104062500012</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>2. Aulia Nurussyifa / Syifa (KK)</td>
+            <td>104062500045</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>3. Hanif Fathur Rohman (KK)</td>
+            <td>104062400132</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Perlengkapan &amp; Logistik</td>
+            <td style="text-align: center;">:</td>
+            <td>1. Nayaka Shafwan Bagas Adi Prasetyo (Koordinator - IB)</td>
+            <td>102092400031</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>2. Syahda Nur Lathifah (Enterprise)</td>
+            <td>104062500078</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Konsumsi &amp; Hospitality (51 Orang)</td>
+            <td style="text-align: center;">:</td>
+            <td>1. Almas Mustika Putri Ramadhani (Koordinator - Enterprise)</td>
+            <td>104062400069</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>2. Finsa Annisa (IB)</td>
+            <td>105022400015</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Humas, Protokoler &amp; Keamanan</td>
+            <td style="text-align: center;">:</td>
+            <td>Nefiesta Fatmaidy Udiya / Nafiesta (Koordinator - Harex)</td>
+            <td>104062500091</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Teknologi Informasi (TI)</td>
+            <td style="text-align: center;">:</td>
+            <td>Divisi TI HIPMI PT Tel-U Purwokerto</td>
+            <td>103112430026</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Divisi Media Kreatif &amp; Dokumentasi (Medcraf)</td>
+            <td style="text-align: center;">:</td>
+            <td>1. M. Devfan Adefrid Sutopo / Defvan (Koordinator - Medcraf)</td>
+            <td>104062500115</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>2. Najla Azizah Daniel (Medcraf)</td>
+            <td>104062500033</td>
+          </tr>
+          <tr>
+            <td></td><td></td>
+            <td>3. Zahra Primanda Shafira / Fira (Medcraf)</td>
+            <td>104062500088</td>
+          </tr>
+</tbody>
+      </table>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 8: LAMPIRAN IV — RENCANA ANGGARAN BIAYA (RAB)
+         Format Lengkap Sesuai Dokumen Tel-U TW 3
+         ========================================== -->
+    <section class="a4-page" id="lampiran-rab">
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left"><img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U"></td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+            </td>
+            <td class="kop-logo-right"><img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT"></td>
+          </tr>
+        </table>
+      </header>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size: 11pt; font-weight: 700;">Lampiran IV Rencana Anggaran Biaya</div>
+        <h2 class="doc-title-main" style="text-align: left; margin-top: 4px;">
+          RENCANA ANGGARAN BIAYA KEGIATAN MUSYAWARAH BESAR (MUBES) 2026<br>
+          HIMPUNAN PENGUSAHA MUDA INDONESIA<br>
+          TELKOM UNIVERSITY PURWOKERTO
+        </h2>
+      </div>
+
+      <!-- PEMASUKAN -->
+      <table class="formal-table" style="font-size: 8.5pt;">
+        <thead>
+          <tr style="background-color: #e5e7eb;">
+            <th colspan="7" style="text-align: left; font-size: 9pt; padding: 6px 10px;">PEMASUKAN</th>
+          </tr>
+          <tr>
+            <th style="width: 5%;">NO</th>
+            <th style="width: 38%;">SUMBER DANA</th>
+            <th style="width: 8%;">VOLUME</th>
+            <th style="width: 10%;">SATUAN</th>
+            <th style="width: 15%;">HARGA</th>
+            <th style="width: 14%;">JUMLAH</th>
+            <th style="width: 10%;">KETERANGAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1</td>
+            <td>Dana Kemahasiswaan Telkom University Purwokerto (Acc)</td>
+            <td class="text-center">1</td>
+            <td class="text-center">Paket</td>
+            <td class="text-right">Rp800.000</td>
+            <td class="text-right">Rp800.000</td>
+            <td class="text-center">Kemahasiswaan (Acc)</td>
+          </tr>
+          <tr style="background-color: #f3f4f6; font-weight: 700;">
+            <td colspan="5" class="text-right">TOTAL PEMASUKAN</td>
+            <td class="text-right">Rp800.000</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- PENGELUARAN -->
+      <table class="formal-table" style="font-size: 8pt; margin-top: 14px;">
+        <thead>
+          <tr style="background-color: #e5e7eb;">
+            <th colspan="8" style="text-align: left; font-size: 9pt; padding: 6px 10px;">PENGELUARAN</th>
+          </tr>
+          <tr>
+            <th style="width: 4%;">NO</th>
+            <th style="width: 16%;">DIVISI</th>
+            <th style="width: 28%;">KEBUTUHAN</th>
+            <th style="width: 6%;">VOL</th>
+            <th style="width: 8%;">SAT</th>
+            <th style="width: 12%;">HARGA</th>
+            <th style="width: 13%;">JUMLAH</th>
+            <th style="width: 13%;">KET</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 1. Konsumsi & Hospitality -->
+          <tr>
+            <td class="text-center">1.1</td>
+            <td rowspan="2" style="vertical-align: top; font-weight: 700;">Konsumsi &amp; Hospitality</td>
+            <td>Makan Siang Nasi Kotak Panitia &amp; Pengurus Internal (Est. 51 Orang)</td>
+            <td class="text-center">51</td>
+            <td class="text-center">Kotak</td>
+            <td class="text-right">Rp10.000</td>
+            <td class="text-right">Rp510.000</td>
+            <td class="text-center">Kemahasiswaan</td>
+          </tr>
+          <tr>
+            <td class="text-center">1.2</td>
+            <td>Air Mineral Galon Refill Kelas (2 Galon) &amp; Botol Presidium</td>
+            <td class="text-center">1</td>
+            <td class="text-center">Paket</td>
+            <td class="text-right">Rp40.000</td>
+            <td class="text-right">Rp40.000</td>
+            <td class="text-center">Kemahasiswaan</td>
+          </tr>
+          <tr style="background-color: #f9fafb; font-weight: 700;">
+            <td colspan="6" class="text-right">SUBTOTAL KONSUMSI</td>
+            <td class="text-right">Rp550.000</td>
+            <td></td>
+          </tr>
+
+          <!-- 2. Kesekretariatan & Persidangan -->
+          <tr>
+            <td class="text-center">2.1</td>
+            <td rowspan="2" style="vertical-align: top; font-weight: 700;">Kesekretariatan</td>
+            <td>Kertas HVS A4 80gr &amp; Penggandaan Draf Tatib / LPJ</td>
+            <td class="text-center">1</td>
+            <td class="text-center">Paket</td>
+            <td class="text-right">Rp80.000</td>
+            <td class="text-right">Rp80.000</td>
+            <td class="text-center">Kemahasiswaan</td>
+          </tr>
+          <tr>
+            <td class="text-center">2.2</td>
+            <td>Map Folio Berkas Presidium &amp; ATK Sidang</td>
+            <td class="text-center">1</td>
+            <td class="text-center">Paket</td>
+            <td class="text-right">Rp30.000</td>
+            <td class="text-right">Rp30.000</td>
+            <td class="text-center">Kemahasiswaan</td>
+          </tr>
+          <tr style="background-color: #f9fafb; font-weight: 700;">
+            <td colspan="6" class="text-right">SUBTOTAL KESEKRETARIATAN</td>
+            <td class="text-right">Rp110.000</td>
+            <td></td>
+          </tr>
+
+          <!-- 3. Perlengkapan & Sarana Ruang Kelas Connecting -->
+          <tr>
+            <td class="text-center">3.1</td>
+            <td style="vertical-align: top; font-weight: 700;">Perlengkapan</td>
+            <td>Banner Backdrop Ruang Kelas Connecting 3x2 M Fleksi 280gr</td>
+            <td class="text-center">1</td>
+            <td class="text-center">Buah</td>
+            <td class="text-right">Rp90.000</td>
+            <td class="text-right">Rp90.000</td>
+            <td class="text-center">Kemahasiswaan</td>
+          </tr>
+          <tr style="background-color: #f9fafb; font-weight: 700;">
+            <td colspan="6" class="text-right">SUBTOTAL PERLENGKAPAN</td>
+            <td class="text-right">Rp90.000</td>
+            <td></td>
+          </tr>
+
+          <!-- 4. Keamanan, Medis & Operasional -->
+          <tr>
+            <td class="text-center">4.1</td>
+            <td style="vertical-align: top; font-weight: 700;">Operasional &amp; Medis</td>
+            <td>Baterai Mic Wireless, Trash Bag Pilah &amp; Kotak P3K</td>
+            <td class="text-center">1</td>
+            <td class="text-center">Paket</td>
+            <td class="text-right">Rp50.000</td>
+            <td class="text-right">Rp50.000</td>
+            <td class="text-center">Kemahasiswaan</td>
+          </tr>
+          <tr style="background-color: #f9fafb; font-weight: 700;">
+            <td colspan="6" class="text-right">SUBTOTAL OPERASIONAL &amp; MEDIS</td>
+            <td class="text-right">Rp50.000</td>
+            <td></td>
+          </tr>
+
+          <!-- TOTAL & BALANS -->
+          <tr style="background-color: #e5e7eb; font-weight: 700; font-size: 8.5pt;">
+            <td colspan="6" class="text-right">TOTAL PENGELUARAN</td>
+            <td class="text-right">Rp800.000</td>
+            <td></td>
+          </tr>
+          <tr style="background-color: #d1fae5; font-weight: 700; font-size: 8.5pt;">
+            <td colspan="6" class="text-right">SELISIH (PEMASUKAN - PENGELUARAN)</td>
+            <td class="text-right">Rp0</td>
+            <td class="text-center font-bold" style="color: #065f46;">BALANS</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 9: LAMPIRAN V — SUSUNAN ACARA (RUNDOWN)
+         Format Lengkap Sesuai Dokumen Tel-U TW 3
+         ========================================== -->
+    <section class="a4-page" id="lampiran-acara">
+      <header class="kop-surat">
+        <table class="kop-table">
+          <tr>
+            <td class="kop-logo-left"><img src="assets/img/logo-telkom-university-purwokerto.png" alt="Tel-U"></td>
+            <td class="kop-text-center">
+              <div class="kop-line-1">PANITIA MUSYAWARAH BESAR (MUBES) TAHUN 2026</div>
+              <div class="kop-line-2">HIMPUNAN PENGUSAHA MUDA INDONESIA</div>
+              <div class="kop-line-3">TELKOM UNIVERSITY PURWOKERTO</div>
+              <div class="kop-line-address">Jalan D.I. Panjaitan No. 128, Kec. Purwokerto Selatan, Banyumas 53147</div>
+            </td>
+            <td class="kop-logo-right"><img src="assets/img/logo-hipmi-pt-telu-official.png" alt="HIPMI PT"></td>
+          </tr>
+        </table>
+      </header>
+
+      <div style="margin-bottom: 14px;">
+        <div style="font-size: 11pt; font-weight: 700;">Lampiran V Susunan Acara</div>
+        <h2 class="doc-title-main" style="text-align: left; margin-top: 4px;">
+          SUSUNAN ACARA KEGIATAN MUSYAWARAH BESAR (MUBES) 2026<br>
+          HIMPUNAN PENGUSAHA MUDA INDONESIA<br>
+          TELKOM UNIVERSITY PURWOKERTO
+        </h2>
+      </div>
+
+      <table class="formal-table" style="font-size: 8.5pt;">
+        <thead>
+          <tr>
+            <th style="width: 5%;">NO</th>
+            <th style="width: 48%;">KEGIATAN</th>
+            <th style="width: 12%;">DURASI</th>
+            <th style="width: 15%;">WAKTU</th>
+            <th style="width: 20%;">PIC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-center">1</td>
+            <td>Registrasi &amp; Verifikasi Presensi Internal Panitia/Pengurus serta Coffee Break Pagi</td>
+            <td class="text-center">45 menit</td>
+            <td class="text-center">08.00–08.45</td>
+            <td>Sekretariat & Keamanan</td>
+          </tr>
+          <tr>
+            <td class="text-center">2</td>
+            <td>Upacara Pembukaan: Lagu Indonesia Raya, Mars Telkom University, Hymne & Mars HIPMI</td>
+            <td class="text-center">20 menit</td>
+            <td class="text-center">08.45–09.05</td>
+            <td>Sie Acara & Dirigen</td>
+          </tr>
+          <tr>
+            <td class="text-center">3</td>
+            <td>Laporan Ketua Pelaksana MUBES 2026 (Yossika Putra Erlangga)</td>
+            <td class="text-center">10 menit</td>
+            <td class="text-center">09.05–09.15</td>
+            <td>Ketua Pelaksana</td>
+          </tr>
+          <tr>
+            <td class="text-center">4</td>
+            <td>Sambutan Ketua Umum HIPMI PT TUP (Raden Aurel Aditya Kusumawaningyun)</td>
+            <td class="text-center">15 menit</td>
+            <td class="text-center">09.15–09.30</td>
+            <td>Ketua Umum</td>
+          </tr>
+          <tr>
+            <td class="text-center">5</td>
+            <td>Arahan Steering Committee &amp; Pembukaan Resmi Forum Internal Kabinet Artha Jayana</td>
+            <td class="text-center">25 menit</td>
+            <td class="text-center">09.30–09.55</td>
+            <td>Steering Committee &amp; Acara</td>
+          </tr>
+          <tr>
+            <td class="text-center">6</td>
+            <td>Pembacaan Doa & Foto Bersama Seluruh Peserta Sidang</td>
+            <td class="text-center">15 menit</td>
+            <td class="text-center">09.55–10.10</td>
+            <td>Sie Acara & Medkraf</td>
+          </tr>
+          <tr>
+            <td class="text-center">7</td>
+            <td>Sidang Pleno I: Pembahasan & Pengesahan Agenda serta Tata Tertib Persidangan MUBES 2026</td>
+            <td class="text-center">50 menit</td>
+            <td class="text-center">10.10–11.00</td>
+            <td>Presidium Sementara</td>
+          </tr>
+          <tr>
+            <td class="text-center">8</td>
+            <td>Penetapan dan Serah Terima Palu Sidang ke Presidium Sidang Tetap</td>
+            <td class="text-center">20 menit</td>
+            <td class="text-center">11.00–11.20</td>
+            <td>Presidium Tetap</td>
+          </tr>
+          <tr>
+            <td class="text-center">9</td>
+            <td>Sidang Pleno II (Bagian 1): Pembacaan Laporan Pertanggungjawaban (LPJ) Kabinet Artha Jayana</td>
+            <td class="text-center">40 menit</td>
+            <td class="text-center">11.20–12.00</td>
+            <td>BPH & Seluruh Kepala Dept</td>
+          </tr>
+          <tr>
+            <td class="text-center">10</td>
+            <td>Istirahat, Sholat Dzuhur Berjamaah, dan Makan Siang Bersama (ISHOMA)</td>
+            <td class="text-center">60 menit</td>
+            <td class="text-center">12.00–13.00</td>
+            <td>Konsumsi & Keamanan</td>
+          </tr>
+          <tr>
+            <td class="text-center">11</td>
+            <td>Sidang Pleno II (Bagian 2): Pandangan Umum Peserta, Tanggapan BPH & Pengesahan LPJ</td>
+            <td class="text-center">60 menit</td>
+            <td class="text-center">13.00–14.00</td>
+            <td>Presidium Sidang Tetap</td>
+          </tr>
+          <tr>
+            <td class="text-center">12</td>
+            <td>Seremoni Demisioner Pengurus Kabinet Artha Jayana & Penyerahan Sertifikat Apresiasi</td>
+            <td class="text-center">25 menit</td>
+            <td class="text-center">14.00–14.25</td>
+            <td>SC & Pembina HIPMI</td>
+          </tr>
+          <tr>
+            <td class="text-center">13</td>
+            <td>Sidang Pleno III: Pembagian Komisi (AD/ART, Pedoman Organisasi, dan Rekomendasi Kerja)</td>
+            <td class="text-center">50 menit</td>
+            <td class="text-center">14.25–15.15</td>
+            <td>Presidium & Ketua Komisi</td>
+          </tr>
+          <tr>
+            <td class="text-center">14</td>
+            <td>Istirahat Sholat Ashar & Coffee Break Sore</td>
+            <td class="text-center">20 menit</td>
+            <td class="text-center">15.15–15.35</td>
+            <td>Konsumsi</td>
+          </tr>
+          <tr>
+            <td class="text-center">15</td>
+            <td>Sidang Pleno IV: Pembahasan Rekomendasi Strategis, Arah Kebijakan & Rencana Kerja Periode Berikutnya</td>
+            <td class="text-center">60 menit</td>
+            <td class="text-center">15.35–16.35</td>
+            <td>Presidium & Komisi</td>
+          </tr>
+          <tr>
+            <td class="text-center">16</td>
+            <td>Penetapan & Pengesahan Ketetapan MUBES 2026 serta Penandatanganan Berita Acara</td>
+            <td class="text-center">25 menit</td>
+            <td class="text-center">16.35–17.00</td>
+            <td>Presidium & Sekretaris</td>
+          </tr>
+          <tr>
+            <td class="text-center">17</td>
+            <td>Apresiasi, Penyerahan Simbolis Arsip Ketetapan MUBES, Doa & Penutupan Sidang Pleno</td>
+            <td class="text-center">30 menit</td>
+            <td class="text-center">17.00–17.30</td>
+            <td>Presidium Sidang & MC</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script>
+    // Keyboard shortcut Cmd/Ctrl + P for quick print
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+        e.preventDefault();
+        window.print();
+      }
+    });
+  </script>
+</body>
+</html>

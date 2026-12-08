@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Layar Sidang Proyektor — MUBES HIPMI PT Telkom University Purwokerto 2026</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-hipmi-pt-telu-official.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js" defer></script>
+  <style>
+    :root {
+      --bg-stage: #111111;
+      --bg-panel: #1B1B1B;
+      --bg-panel-soft: #232323;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(185, 149, 80, 0.45);
+      --text-main: #F8F7F3;
+      --text-muted: #A6A39B;
+      --gold: #C79F56;
+      --gold-dark: #9E7C3E;
+      --green: #34D399;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --amber: #FBBF24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #F87171;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg-stage);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* TOPBAR */
+    .sidang-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1.4rem;
+      background: rgba(17, 17, 17, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    body.projector-clean .sidang-controls-bar { display: none; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; }
+    .brand-title { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--amber);
+    }
+    .sync-pill.live .sync-dot { background: var(--green); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .sync-pill.offline .sync-dot { background: var(--red); }
+
+    .sidang-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { background: var(--bg-panel-soft); border-color: rgba(255,255,255,0.25); }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: var(--gold); color: #111111; border-color: var(--gold); font-weight: 700; }
+    .btn-gold:hover { background: #D7B066; }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: rgba(248, 113, 113, 0.35); }
+    .btn-sm { padding: 0.34rem 0.65rem; font-size: 0.74rem; }
+
+    /* MAIN GRID */
+    .stage-wrap {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 1.15rem 1.4rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .stage-wrap { grid-template-columns: 1fr; padding: 0.95rem; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      min-width: 0;
+    }
+    .panel-gold {
+      border-color: var(--border-gold);
+      background: linear-gradient(180deg, rgba(199, 159, 86, 0.08) 0%, var(--bg-panel) 55%);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ACTIVE SESSION HERO */
+    .session-title {
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0.45rem 0 0.4rem;
+    }
+    .session-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 0.95rem;
+    }
+    .session-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.1rem;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-panel-soft);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* TIMER */
+    .timer-display {
+      font-size: clamp(3.3rem, 6.2vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 0.65rem 0;
+      transition: color 0.25s ease;
+    }
+    .timer-display.warn { color: var(--amber); }
+    .timer-display.critical { color: var(--red); animation: pulseTimer 0.9s ease-in-out infinite alternate; }
+    @keyframes pulseTimer {
+      from { opacity: 1; }
+      to { opacity: 0.55; }
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin: 0.75rem 0;
+    }
+    .preset-btn {
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: rgba(199, 159, 86, 0.18);
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    /* LPJ 9 DEPARTEMEN GRID */
+    .lpj-list {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+    .lpj-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.62rem 0.8rem;
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+    .lpj-name { font-size: 0.84rem; font-weight: 700; }
+    .lpj-kadep { font-size: 0.73rem; color: var(--text-muted); }
+    .lpj-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+    .status-badge {
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .st-ok { background: var(--green-bg); color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .st-run { background: rgba(199, 159, 86, 0.2); color: #F2CF88; border-color: rgba(199, 159, 86, 0.45); }
+    .st-wait { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); border-color: var(--border); }
+
+    /* QUORUM & KETETAPAN */
+    .quorum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 600px) {
+      .quorum-grid { grid-template-columns: 1fr; }
+    }
+    .mini-stat {
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+    .mini-stat-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0.3rem 0;
+    }
+
+    .decree-item {
+      padding: 0.65rem 0.8rem;
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* RUNNING STAGE TICKER */
+    .stage-ticker {
+      background: #171717;
+      border-top: 1px solid var(--border);
+      padding: 0.55rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+    }
+    .stage-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: sidangTicker 30s linear infinite;
+    }
+    .stage-ticker-group {
+      display: inline-flex;
+      gap: 2.5rem;
+      padding-right: 2.5rem;
+      flex-shrink: 0;
+    }
+    @keyframes sidangTicker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .shortcut-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    kbd {
+      background: #2C2C2C;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 0.08rem 0.35rem;
+      font-size: 0.68rem;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    select.dark-select {
+      background: var(--bg-panel-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.36rem 0.55rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="sidang-topbar">
+    <a href="mubes-hipmi.html" class="brand">
+      <img src="assets/img/logo-hipmi-pt-telu-official.webp" alt="Logo HIPMI">
+      <div>
+        <div class="brand-title">Layar Sidang Live MUBES 2026</div>
+        <div class="brand-sub">Ruang Kelas Connecting &bull; Telkom University Purwokerto</div>
+      </div>
+    </a>
+
+    <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+      <span class="sync-pill" id="cloudSyncPill">
+        <span class="sync-dot"></span>
+        <span id="cloudSyncLabel">Menghubungkan...</span>
+      </span>
+      <span class="sync-pill tabular" id="projectorClock">--:--:-- WIB</span>
+      <div class="sidang-actions">
+        <button type="button" class="btn btn-sm" id="toggleProjectorCleanBtn" onclick="toggleCleanProjector()">
+          <i data-lucide="eye-off" style="width:14px;height:14px;"></i>
+          <span>Mode Proyektor</span>
+        </button>
+        <button type="button" class="btn btn-sm" onclick="toggleFullscreen()">
+          <i data-lucide="maximize-2" style="width:14px;height:14px;"></i>
+          <span>Fullscreen</span>
+        </button>
+        <a href="portal.html" class="btn btn-sm btn-gold">
+          <i data-lucide="layout-dashboard" style="width:14px;height:14px;"></i>
+          <span>Portal Divisi</span>
+        </a>
+        <a href="presentation.html" class="btn btn-sm">
+          <i data-lucide="presentation" style="width:14px;height:14px;"></i>
+          <span>Presentasi</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <!-- KOLOM KIRI: AGENDA BERJALAN + TIMER INTERUPSI + KUORUM -->
+    <div style="display:grid; gap:1.15rem;">
+      <section class="panel panel-gold" aria-label="Agenda Sidang Berjalan">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="eyebrow" id="sessionEyebrow">AGENDA SIDANG SEDANG BERJALAN</span>
+          <span class="status-badge st-run" id="sessionStatusPill">Berjalan</span>
+        </div>
+        <h1 class="session-title" id="sessionTitle">Memuat agenda sidang...</h1>
+        <p class="session-desc" id="sessionDesc">-</p>
+
+        <div class="session-meta-row">
+          <span>Waktu: <strong id="sessionTime" class="tabular">-</strong></span>
+          <span>Durasi: <strong id="sessionDur">-</strong></span>
+          <span>PIC / Presidium: <strong id="sessionPic">-</strong></span>
+        </div>
+
+        <div class="sidang-controls-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.95rem; padding-top:0.85rem; border-top:1px solid var(--border);">
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="stepSession(-1)">&larr; Sesi Sebelumnya</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="stepSession(1)">Sesi Berikutnya &rarr;</button>
+          </div>
+          <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
+            <select class="dark-select" id="sessionSelectDropdown" onchange="jumpSession(this.value)"></select>
+            <select class="dark-select" id="sessionStatusDropdown" onchange="setActiveSessionStatus(this.value)">
+              <option value="Menunggu">Status: Menunggu</option>
+              <option value="Berjalan">Status: Berjalan</option>
+              <option value="Selesai">Status: Selesai</option>
+              <option value="Tertunda">Status: Tertunda</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Timer Sesi & Interupsi">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span class="eyebrow" id="timerLabelDisplay">TIMER PEMBACAAN LPJ / INTERUPSI</span>
+          <button type="button" class="btn btn-sm" id="bellMuteBtn" onclick="toggleBellMute()">
+            <i data-lucide="volume-2" style="width:14px;height:14px;"></i>
+            <span>Bel Aktif</span>
+          </button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+          <div class="timer-display tabular" id="timerDisplay">10:00</div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.45rem;">
+            <button type="button" class="btn btn-gold" id="timerPlayBtn" onclick="toggleTimerPlay()">
+              <i data-lucide="play" style="width:16px;height:16px;"></i>
+              <span>Mulai</span>
+            </button>
+            <button type="button" class="btn" onclick="resetTimer()">
+              <i data-lucide="rotate-ccw" style="width:15px;height:15px;"></i>
+              <span>Reset</span>
+            </button>
+            <button type="button" class="btn" onclick="adjustTimer(60)">+1m</button>
+            <button type="button" class="btn" onclick="adjustTimer(-60)">-1m</button>
+          </div>
+        </div>
+
+        <div class="preset-row sidang-controls-bar">
+          <button type="button" class="preset-btn" onclick="applyTimerPreset(600, 'Pembacaan LPJ Departemen (10 Menit)')">LPJ (10m)</button>
+          <button type="button" class="preset-btn" onclick="applyTimerPreset(300, 'Pandangan Umum / Tanggapan (5 Menit)')">Tanggapan (5m)</button>
+          <button type="button" class="preset-btn" onclick="applyTimerPreset(120, 'Hak Interupsi / Klarifikasi (2 Menit)')">Interupsi (2m)</button>
+          <button type="button" class="preset-btn" onclick="applyTimerPreset(900, 'Diskusi Sidang Komisi (15 Menit)')">Komisi (15m)</button>
+          <button type="button" class="preset-btn" onclick="applyTimerPreset(60, 'Voting / Pengesahan Akhir (1 Menit)')">Final 1m</button>
+        </div>
+
+        <div class="quorum-grid">
+          <div class="mini-stat">
+            <div class="eyebrow">PRESENSI KUORUM PESERTA</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <div class="mini-stat-val tabular"><span id="quorumVal">42</span> <span style="font-size:0.95rem; font-weight:600; color:var(--text-muted);">/ 51</span></div>
+              <div class="sidang-controls-bar" style="display:flex; gap:0.35rem;">
+                <button type="button" class="btn btn-sm" onclick="changeQuorum(-1)">-1</button>
+                <button type="button" class="btn btn-sm btn-gold" onclick="changeQuorum(1)">+1 Hadir</button>
+              </div>
+            </div>
+            <div style="font-size:0.76rem; color:var(--green);" id="quorumNote">Memenuhi Kuorum (82% hadir)</div>
+          </div>
+
+          <div class="mini-stat">
+            <div class="eyebrow">PROGRES PENGESAHAN LPJ</div>
+            <div class="mini-stat-val tabular"><span id="lpjDoneCount">0</span> <span style="font-size:0.95rem; font-weight:600; color:var(--text-muted);">/ 9 Unit</span></div>
+            <div style="font-size:0.76rem; color:var(--text-muted);" id="lpjSummaryNote">Klik status di samping untuk update live saat sidang.</div>
+          </div>
+        </div>
+
+        <div class="shortcut-hint sidang-controls-bar">
+          <span><kbd>Space</kbd> Mulai/Jeda Timer</span>
+          <span><kbd>&larr;</kbd> / <kbd>&rarr;</kbd> Ganti Sesi</span>
+          <span><kbd>F</kbd> Fullscreen</span>
+          <span><kbd>H</kbd> Mode Proyektor Bersih</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- KOLOM KANAN: STATUS PENGESAHAN LPJ 9 DEPARTEMEN + KETETAPAN -->
+    <div style="display:grid; gap:1.15rem;">
+      <section class="panel" aria-label="Status Pengesahan LPJ 9 Departemen">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <span class="eyebrow">MONITORING PLENO II (LIVE SYNC)</span>
+            <h2 style="font-size:1.15rem; font-weight:800; margin-top:0.2rem;">Status Pengesahan LPJ 9 Departemen</h2>
+          </div>
+          <span style="font-size:0.74rem; color:var(--text-muted);">Perubahan tersinkron real-time ke semua HP</span>
+        </div>
+        <div class="lpj-list" id="liveLpjList"></div>
+      </section>
+
+      <section class="panel" aria-label="Ketetapan MUBES 2026">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <div>
+            <span class="eyebrow">PRODUK HUKUM MUBES</span>
+            <h2 style="font-size:1.1rem; font-weight:800; margin-top:0.15rem;">Ketetapan Resmi Sidang Pleno</h2>
+          </div>
+          <a href="portal.html#pasca" class="btn btn-sm">Kelola di Arsip &rarr;</a>
+        </div>
+        <div style="display:grid; gap:0.55rem;" id="liveDecreesList"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="stage-ticker" aria-label="Informasi Sidang Berjalan">
+    <div class="stage-ticker-track" id="stageTickerTrack">
+      <div class="stage-ticker-group">
+        <span>MUSYAWARAH BESAR (MUBES) 2026 &bull; HIPMI PT TELKOM UNIVERSITY PURWOKERTO</span>
+        <span>RUANG KELAS CONNECTING &bull; SABTU, 19 DESEMBER 2026</span>
+        <span>HARAP MENGGUNAKAN HAK INTERUPSI SESUAI TATA TERTIB PERSIDANGAN</span>
+        <span>SINKRONISASI REAL-TIME AKTIF ANTAR PROYEKTOR &amp; PORTAL PANITIA</span>
+      </div>
+      <div class="stage-ticker-group" aria-hidden="true">
+        <span>MUSYAWARAH BESAR (MUBES) 2026 &bull; HIPMI PT TELKOM UNIVERSITY PURWOKERTO</span>
+        <span>RUANG KELAS CONNECTING &bull; SABTU, 19 DESEMBER 2026</span>
+        <span>HARAP MENGGUNAKAN HAK INTERUPSI SESUAI TATA TERTIB PERSIDANGAN</span>
+        <span>SINKRONISASI REAL-TIME AKTIF ANTAR PROYEKTOR &amp; PORTAL PANITIA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mubes-data.js"></script>
+  <script src="js/supabase-sync.js"></script>
+  <script>
+    let state = null;
+    let localTimerInterval = null;
+    let beepPlayedForZero = false;
+
+    function safeClone(val, fallback = []) {
+      try {
+        return val === undefined ? fallback : JSON.parse(JSON.stringify(val));
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function buildSeedState() {
+      const s = MUBES_DATA.portalSeedData || {};
+      const rabRows = [];
+      (MUBES_DATA.rab && MUBES_DATA.rab.kategori ? MUBES_DATA.rab.kategori : []).forEach(kat => {
+        (kat.items || []).forEach(it => {
+          rabRows.push({
+            kode: 'RAB-' + String(it.no).padStart(2, '0'),
+            kategori: kat.nama,
+            uraian: it.uraian,
+            volume: it.volNum || 1,
+            satuan: it.unitLabel || 'paket',
+            hargaSatuan: it.satuan || 0,
+            statusPersetujuan: 'Rancangan',
+            realisasi: 0,
+            bukti: ''
+          });
+        });
+      });
+      const riskRows = (MUBES_DATA.mitigasiRisiko || []).map(r => ({
+        id: r.id,
+        risiko: r.risiko,
+        divisi: r.kategori,
+        dampak: r.dampak,
+        level: r.level,
+        mitigasi: (r.mitigasi && r.mitigasi[0]) || '',
+        status: 'Terpantau'
+      }));
+      return {
+        settings: safeClone(s.defaultSettings, {}),
+        divisions: safeClone(MUBES_DATA.departemenKabinet, []),
+        tasks: safeClone(s.tasks, []),
+        workPrograms: safeClone(s.workPrograms, []),
+        milestones: safeClone(s.milestones, []),
+        raciAssignments: safeClone(s.raciAssignments, []),
+        documents: safeClone(s.documents, []),
+        inventory: safeClone(s.inventory, []),
+        lpjStatus: safeClone(s.lpjStatus, []),
+        rabItems: rabRows,
+        risks: riskRows,
+        evaluations: safeClone(s.evaluations, []),
+        readinessChecklist: safeClone(s.readinessChecklist, []),
+        operationalRundown: (MUBES_DATA.rundown || []).map(r => ({
+          ...r,
+          statusOperasional: 'Menunggu',
+          waktuAktual: r.waktu,
+          catatanLapangan: ''
+        })),
+        issuesDecisions: safeClone(s.issuesDecisions, []),
+        meetingMinutes: safeClone(s.meetingMinutes, []),
+        decrees: safeClone(s.decrees, []),
+        handoverNotes: safeClone(s.handoverNotes, []),
+        panitiaGuide: safeClone(s.panitiaActionGuide, []),
+        activityLogs: [],
+        sidangLive: safeClone(s.sidangLive, {
+          activeRundownId: 1,
+          quorumCount: 42,
+          timerSeconds: 600,
+          timerDuration: 600,
+          timerRunning: false,
+          timerLabel: 'Pembacaan LPJ Departemen (10 Menit)',
+          timerStartedAt: null,
+          bellMuted: false
+        })
+      };
+    }
+
+    function ensureSidangFields(target) {
+      const seed = buildSeedState();
+      if (!target || typeof target !== 'object') return seed;
+      Object.keys(seed).forEach(k => {
+        if (target[k] === undefined || target[k] === null) target[k] = seed[k];
+      });
+      if (!target.sidangLive) target.sidangLive = seed.sidangLive;
+      return target;
+    }
+
+    function loadLocalState() {
+      const stored = MUBES_SHARED.loadStoredState();
+      state = ensureSidangFields(stored);
+    }
+
+    function persistAndPush(summary, immediate = true) {
+      try {
+        localStorage.setItem(MUBES_SHARED.STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (window.MUBES_CLOUD) {
+        MUBES_CLOUD.pushState(state, 'Layar Sidang / Presidium', summary, immediate);
+      }
+      renderStage();
+    }
+
+    function getDeptName(divId) {
+      const d = (state.divisions || MUBES_DATA.departemenKabinet).find(x => x.id === divId);
+      return d ? d.nama : divId;
+    }
+
+    function getActiveSessionIndex() {
+      const id = Number(state.sidangLive.activeRundownId || 1);
+      const idx = state.operationalRundown.findIndex(r => Number(r.id) === id);
+      return idx >= 0 ? idx : 0;
+    }
+
+    function playChime() {
+      if (state.sidangLive.bellMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [659.25, 880];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.22 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.22 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.22);
+          osc.stop(ctx.currentTime + i * 0.22 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function getRemainingSeconds() {
+      const sl = state.sidangLive;
+      if (!sl.timerRunning || !sl.timerStartedAt) {
+        return Math.max(0, Number(sl.timerSeconds || 0));
+      }
+      const elapsed = Math.floor((Date.now() - Number(sl.timerStartedAt)) / 1000);
+      return Math.max(0, Number(sl.timerSeconds || 0) - elapsed);
+    }
+
+    function renderTimerOnly() {
+      const sec = getRemainingSeconds();
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      const disp = document.getElementById('timerDisplay');
+      if (disp) {
+        disp.textContent = `${mm}:${ss}`;
+        disp.classList.remove('warn', 'critical');
+        if (sec <= 10 && sec > 0) disp.classList.add('critical');
+        else if (sec <= 60 && sec > 0) disp.classList.add('warn');
+        else if (sec === 0) disp.classList.add('critical');
+      }
+      if (sec === 0 && state.sidangLive.timerRunning) {
+        state.sidangLive.timerRunning = false;
+        state.sidangLive.timerSeconds = 0;
+        state.sidangLive.timerStartedAt = null;
+        if (!beepPlayedForZero) {
+          beepPlayedForZero = true;
+          playChime();
+        }
+        renderTimerControls();
+      }
+    }
+
+    function renderTimerControls() {
+      const sl = state.sidangLive;
+      const playBtn = document.getElementById('timerPlayBtn');
+      const lbl = document.getElementById('timerLabelDisplay');
+      const muteBtn = document.getElementById('bellMuteBtn');
+      if (lbl) lbl.textContent = (sl.timerLabel || 'Timer Sesi Sidang').toUpperCase();
+      if (playBtn) {
+        playBtn.innerHTML = sl.timerRunning
+          ? '<i data-lucide="pause" style="width:16px;height:16px;"></i><span>Jeda</span>'
+          : '<i data-lucide="play" style="width:16px;height:16px;"></i><span>Mulai</span>';
+      }
+      if (muteBtn) {
+        muteBtn.innerHTML = sl.bellMuted
+          ? '<i data-lucide="volume-x" style="width:14px;height:14px;"></i><span>Bel Bisu</span>'
+          : '<i data-lucide="volume-2" style="width:14px;height:14px;"></i><span>Bel Aktif</span>';
+      }
+    }
+
+    function renderStage() {
+      const list = state.operationalRundown || [];
+      const idx = getActiveSessionIndex();
+      const ses = list[idx] || list[0];
+
+      if (ses) {
+        document.getElementById('sessionEyebrow').textContent = `SESI ${idx + 1} DARI ${list.length} • AGENDA AKTIF`;
+        document.getElementById('sessionTitle').textContent = ses.sesi;
+        document.getElementById('sessionDesc').textContent = ses.uraian;
+        document.getElementById('sessionTime').textContent = ses.waktu;
+        document.getElementById('sessionDur').textContent = ses.durasi;
+        document.getElementById('sessionPic').textContent = ses.pic;
+        const st = ses.statusOperasional || 'Menunggu';
+        const stPill = document.getElementById('sessionStatusPill');
+        stPill.textContent = st;
+        stPill.className = 'status-badge ' + (st === 'Selesai' ? 'st-ok' : st === 'Berjalan' ? 'st-run' : 'st-wait');
+        document.getElementById('sessionStatusDropdown').value = st;
+        document.getElementById('sessionSelectDropdown').innerHTML = list.map(r =>
+          `<option value="${r.id}" ${Number(r.id) === Number(ses.id) ? 'selected' : ''}>${r.id}. ${r.sesi}</option>`
+        ).join('');
+      }
+
+      const q = Number(state.sidangLive.quorumCount || 0);
+      const total = 51;
+      const pct = Math.min(100, Math.round((q / total) * 100));
+      document.getElementById('quorumVal').textContent = q;
+      const qNote = document.getElementById('quorumNote');
+      if (pct >= 51) {
+        qNote.style.color = 'var(--green)';
+        qNote.textContent = `Memenuhi Kuorum (${pct}% hadir)`;
+      } else {
+        qNote.style.color = 'var(--amber)';
+        qNote.textContent = `Menunggu Kuorum (${pct}% dari min. 51%)`;
+      }
+
+      const lpj = state.lpjStatus || [];
+      const done = lpj.filter(l => l.statusDokumen === 'Disahkan').length;
+      document.getElementById('lpjDoneCount').textContent = done;
+
+      document.getElementById('liveLpjList').innerHTML = lpj.map((l, i) => {
+        const cls = l.statusDokumen === 'Disahkan' ? 'st-ok'
+          : (l.statusDokumen === 'Dipaparkan' || l.statusDokumen === 'Berjalan') ? 'st-run' : 'st-wait';
+        return `
+          <div class="lpj-row">
+            <div>
+              <div class="lpj-name">${getDeptName(l.division_id)}</div>
+              <div class="lpj-kadep">${l.kadep} &bull; <span class="tabular">${l.progresPersen}%</span></div>
+            </div>
+            <div class="lpj-right">
+              <button type="button" class="status-badge ${cls}" title="Klik untuk ubah status pengesahan" onclick="cycleLpjStatus(${i})">
+                ${l.statusDokumen}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('liveDecreesList').innerHTML = (state.decrees || []).map(dc => {
+        const cls = (dc.status === 'Disahkan' || dc.status === 'Diarsipkan') ? 'st-ok' : 'st-run';
+        return `
+          <div class="decree-item">
+            <div style="flex:1 1 220px;">
+              <div style="font-size:0.74rem; color:var(--gold); font-weight:700;" class="tabular">${dc.nomor} &bull; ${dc.sidang}</div>
+              <div style="font-size:0.86rem; font-weight:700; margin-top:0.15rem;">${dc.judul}</div>
+            </div>
+            <span class="status-badge ${cls}">${dc.status}</span>
+          </div>
+        `;
+      }).join('');
+
+      renderTimerControls();
+      renderTimerOnly();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function stepSession(delta) {
+      const list = state.operationalRundown;
+      const idx = getActiveSessionIndex();
+      const nextIdx = Math.max(0, Math.min(list.length - 1, idx + delta));
+      state.sidangLive.activeRundownId = list[nextIdx].id;
+      persistAndPush(`Layar Sidang: Pindah ke sesi ${list[nextIdx].sesi}`);
+    }
+
+    function jumpSession(idVal) {
+      state.sidangLive.activeRundownId = Number(idVal);
+      const ses = state.operationalRundown.find(r => Number(r.id) === Number(idVal));
+      persistAndPush(`Layar Sidang: Fokus sesi ${ses ? ses.sesi : idVal}`);
+    }
+
+    function setActiveSessionStatus(val) {
+      const idx = getActiveSessionIndex();
+      state.operationalRundown[idx].statusOperasional = val;
+      persistAndPush(`Status sesi ${state.operationalRundown[idx].id} -> ${val}`);
+    }
+
+    function toggleTimerPlay() {
+      const sl = state.sidangLive;
+      beepPlayedForZero = false;
+      if (sl.timerRunning) {
+        sl.timerSeconds = getRemainingSeconds();
+        sl.timerRunning = false;
+        sl.timerStartedAt = null;
+        persistAndPush('Timer Sidang dijeda');
+      } else {
+        if (Number(sl.timerSeconds || 0) <= 0) sl.timerSeconds = Number(sl.timerDuration || 600);
+        sl.timerRunning = true;
+        sl.timerStartedAt = Date.now();
+        persistAndPush('Timer Sidang dimulai');
+      }
+    }
+
+    function resetTimer() {
+      const sl = state.sidangLive;
+      beepPlayedForZero = false;
+      sl.timerRunning = false;
+      sl.timerStartedAt = null;
+      sl.timerSeconds = Number(sl.timerDuration || 600);
+      persistAndPush('Timer Sidang di-reset');
+    }
+
+    function adjustTimer(deltaSec) {
+      const sl = state.sidangLive;
+      const rem = getRemainingSeconds();
+      const next = Math.max(0, rem + deltaSec);
+      sl.timerSeconds = next;
+      if (sl.timerRunning) sl.timerStartedAt = Date.now();
+      persistAndPush(`Timer Sidang disesuaikan (${deltaSec > 0 ? '+1m' : '-1m'})`);
+    }
+
+    function applyTimerPreset(seconds, label) {
+      const sl = state.sidangLive;
+      beepPlayedForZero = false;
+      sl.timerDuration = seconds;
+      sl.timerSeconds = seconds;
+      sl.timerLabel = label;
+      sl.timerRunning = false;
+      sl.timerStartedAt = null;
+      persistAndPush(`Preset timer: ${label}`);
+    }
+
+    function toggleBellMute() {
+      state.sidangLive.bellMuted = !state.sidangLive.bellMuted;
+      persistAndPush(state.sidangLive.bellMuted ? 'Bel timer dibisukan' : 'Bel timer diaktifkan');
+    }
+
+    function changeQuorum(delta) {
+      const cur = Number(state.sidangLive.quorumCount || 0);
+      state.sidangLive.quorumCount = Math.max(0, Math.min(120, cur + delta));
+      persistAndPush(`Update kuorum peserta -> ${state.sidangLive.quorumCount}`);
+    }
+
+    function cycleLpjStatus(idx) {
+      const cycle = ['Menunggu review', 'Dipaparkan', 'Disahkan', 'Perlu revisi'];
+      const cur = state.lpjStatus[idx].statusDokumen;
+      const pos = cycle.indexOf(cur);
+      const next = cycle[(pos + 1) % cycle.length];
+      state.lpjStatus[idx].statusDokumen = next;
+      if (next === 'Disahkan') state.lpjStatus[idx].progresPersen = 100;
+      persistAndPush(`Pengesahan LPJ ${getDeptName(state.lpjStatus[idx].division_id)} -> ${next}`);
+    }
+
+    function toggleCleanProjector() {
+      document.body.classList.toggle('projector-clean');
+      const clean = document.body.classList.contains('projector-clean');
+      const btn = document.getElementById('toggleProjectorCleanBtn');
+      if (btn) {
+        btn.innerHTML = clean
+          ? '<i data-lucide="eye" style="width:14px;height:14px;"></i><span>Tampilkan Kontrol</span>'
+          : '<i data-lucide="eye-off" style="width:14px;height:14px;"></i><span>Mode Proyektor</span>';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    function updateClock() {
+      const el = document.getElementById('projectorClock');
+      if (el) {
+        el.textContent = new Date().toLocaleTimeString('id-ID', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        }).replace(/\./g, ':') + ' WIB';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); toggleTimerPlay(); }
+      if (e.key === 'ArrowRight') stepSession(1);
+      if (e.key === 'ArrowLeft') stepSession(-1);
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key.toLowerCase() === 'h') toggleCleanProjector();
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === MUBES_SHARED.STORAGE_KEY) {
+        loadLocalState();
+        renderStage();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      renderStage();
+      updateClock();
+      setInterval(updateClock, 1000);
+      localTimerInterval = setInterval(renderTimerOnly, 250);
+
+      if (window.MUBES_CLOUD) {
+        MUBES_CLOUD.init({
+          initialState: state,
+          onRemoteState: (remotePayload) => {
+            state = ensureSidangFields(remotePayload);
+            renderStage();
+          },
+          onStatusChange: (status, detail) => {
+            const pill = document.getElementById('cloudSyncPill');
+            const lbl = document.getElementById('cloudSyncLabel');
+            if (pill) {
+              pill.className = 'sync-pill ' + (status === 'live' ? 'live' : status === 'offline' ? 'offline' : '');
+            }
+            if (lbl) lbl.textContent = detail || status;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

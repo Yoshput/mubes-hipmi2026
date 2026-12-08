@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#171717">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Mode Presentasi Rapat — Portal MUBES HIPMI PT 2026</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      --bg-page: #F8F7F3;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #171717;
+      --text-primary: #171717;
+      --text-secondary: #525252;
+      --gold: #B99550;
+      --gold-dark: #8F6F31;
+      --gold-soft: #F2E8D5;
+      --border: #E8E4DC;
+      --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #171717;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pres-toolbar {
+      background: #171717;
+      color: #F8F7F3;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.42rem 0.85rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      color: #F8F7F3; text-decoration: none; font-family: inherit;
+    }
+    .btn:hover { background: rgba(255,255,255,0.16); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #FFF; }
+    .btn-gold:hover { background: var(--gold-dark); }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .slide-frame {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-page);
+      border-radius: 16px;
+      padding: clamp(1.75rem, 4vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 780px) {
+      .slide-frame { aspect-ratio: auto; min-height: 70vh; }
+    }
+
+    .slide-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      font-size: 0.78rem; color: var(--text-secondary); font-weight: 600;
+    }
+    .pill {
+      display: inline-block; padding: 0.18rem 0.6rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; background: var(--gold-soft); color: var(--gold-dark);
+    }
+    .slide-h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.85rem, 3.6vw, 2.95rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
+    }
+    .slide-lead { font-size: clamp(1rem, 1.5vw, 1.22rem); color: var(--text-secondary); max-width: 64ch; }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.25rem; }
+    .slide-opening-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .slide-opening-photo {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(23, 23, 23, 0.08);
+    }
+    .slide-opening-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 55%;
+      display: block;
+    }
+    .slide-opening-caption {
+      padding: 0.65rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    @media (max-width: 780px) {
+      .cards-3, .cards-2, .slide-opening-grid { grid-template-columns: 1fr; }
+    }
+
+    .s-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.15rem;
+    }
+    .s-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .s-card p, .s-card li { font-size: 0.88rem; color: var(--text-secondary); }
+
+    .slide-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: var(--bg-surface); border: 1px solid var(--border); margin-top: 1rem; }
+    .slide-table th { background: #F2EFE8; text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); }
+    .slide-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 0.85rem; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-secondary);
+    }
+    .progress-track { height: 4px; background: rgba(255,255,255,0.14); width: 100%; }
+    .progress-bar { height: 100%; background: var(--gold); transition: width 0.25s ease; }
+
+    .notes-drawer {
+      display: none; background: #222; color: #E5E5E5; padding: 0.85rem 1.5rem;
+      font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .notes-drawer.open { display: block; }
+
+    @media print {
+      .pres-toolbar, .progress-track, .notes-drawer { display: none !important; }
+      body { background: #FFF; }
+      .stage { padding: 0; }
+      .slide-frame { box-shadow: none; border: 1px solid #DDD; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="pres-toolbar">
+    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+      <a href="portal.html" class="btn"><i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i><span>Portal Divisi</span></a>
+      <a href="sidang.html" class="btn"><i data-lucide="tv" style="width:15px;height:15px;"></i><span>Layar Sidang</span></a>
+      <a href="mubes-hipmi.html" class="btn"><i data-lucide="globe" style="width:15px;height:15px;"></i><span>Website Publik</span></a>
+      <span style="font-size:0.84rem; font-weight:600; color:#D4D4D4;">Mode Presentasi Rapat &bull; 9 Des 2026</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+      <button class="btn" onclick="prevSlide()"><i data-lucide="arrow-left" style="width:15px;height:15px;"></i><span>Sebelumnya</span></button>
+      <span id="slideCounter" style="font-size:0.82rem; font-weight:700; min-width:56px; text-align:center;">1 / 11</span>
+      <button class="btn btn-gold" onclick="nextSlide()"><span>Berikutnya</span><i data-lucide="arrow-right" style="width:15px;height:15px;"></i></button>
+      <button class="btn" onclick="toggleNotes()"><i data-lucide="sticky-note" style="width:15px;height:15px;"></i><span>Catatan</span></button>
+      <button class="btn" onclick="toggleFullscreen()"><i data-lucide="maximize-2" style="width:15px;height:15px;"></i><span>Penuh</span></button>
+      <button class="btn" onclick="window.print()"><i data-lucide="printer" style="width:15px;height:15px;"></i><span>PDF</span></button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-bar" id="progressBar" style="width:9%"></div></div>
+
+  <main class="stage">
+    <section class="slide-frame" id="slideFrame"></section>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer"></aside>
+
+  <script src="js/mubes-data.js"></script>
+  <script src="js/supabase-sync.js"></script>
+  <script>
+    const SLIDES = [
+      {
+        eyebrow: "01 &bull; OPENING",
+        badge: "MUBES HIPMI PT 2026",
+        title: "Musyawarah Besar (MUBES) 2026",
+        body: `
+          <div class="slide-opening-grid">
+            <div>
+              <p class="slide-lead">HIPMI PT Telkom University Purwokerto &bull; Kabinet Artha Jayana</p>
+              <div class="s-card" style="margin-top:1.15rem; border-left:4px solid var(--gold);">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase;">Tema Utama</div>
+                <div style="font-size:1.45rem; font-weight:800; line-height:1.25; margin:0.25rem 0;">“Estafet Wirausaha Muda Berintegritas”</div>
+                <div style="font-size:0.82rem; color:var(--text-secondary);">Tema Alternatif: “Navigating Synergy: Melahirkan Pemimpin Pengusaha Muda yang Adaptif, Akuntabel, dan Berkelanjutan”</div>
+              </div>
+              <p style="margin-top:1rem; font-size:0.86rem; color:var(--text-secondary);">Jadwal Resmi: <strong>Sabtu, 19 Desember 2026</strong> &bull; Lokasi: <strong>Ruang Kelas Connecting</strong> &bull; Sifat: <strong>Acara Internal Panitia &amp; Pengurus</strong> (tanpa pemilihan umum).</p>
+            </div>
+            <div class="slide-opening-photo">
+              <img src="assets/img/foto-kegiatan/06-hipmi/foto-pelantikan-artha-jayana-pendopo.jpg" alt="Pelantikan Pengurus Kabinet Artha Jayana HIPMI PT Telkom University Purwokerto">
+              <div class="slide-opening-caption">
+                <span>Kabinet Artha Jayana</span>
+                <span style="color:var(--gold-dark);">Pendopo Si Panji Banyumas</span>
+              </div>
+            </div>
+          </div>
+        `,
+        notes: "Buka rapat dengan menekankan bahwa website bukan hanya landing page acara, melainkan portal kerja terpadu untuk seluruh panitia dan 9 departemen."
+      },
+      {
+        eyebrow: "02 &bull; LATAR BELAKANG SISTEM",
+        badge: "MASALAH & SOLUSI",
+        title: "Mengapa Portal Ini Dibuat?",
+        body: `
+          <p class="slide-lead">Menyatukan koordinasi yang sebelumnya tersebar di grup chat dan file terpisah menjadi satu sistem kerja bersama.</p>
+          <div class="cards-2">
+            <div class="s-card"><h3>1. Satu Pusat Informasi Resmi</h3><p>Agenda, alur persidangan, struktur panitia, dan dokumen publik tersaji rapi dalam satu halaman resmi.</p></div>
+            <div class="s-card"><h3>2. Koordinasi Lintas Divisi</h3><p>Setiap dari 9 departemen memiliki workspace, target KPI, PIC, dan tenggat yang transparan.</p></div>
+            <div class="s-card"><h3>3. Akuntabilitas &amp; Dokumen</h3><p>Status LPJ, draf AD/ART, dan rancangan RAB terlacak versinya dan terpisah antara data publik vs internal.</p></div>
+            <div class="s-card"><h3>4. Pemantauan Cepat Saat Rapat</h3><p>Ketua Pelaksana dan koordinator dapat langsung meninjau progres dan kendala melalui Spreadsheet Mode.</p></div>
+          </div>
+        `,
+        notes: "Tekankan manfaat praktis bagi sekretaris, bendahara, koordinator, dan anggota — bukan sekadar tampilan promosi."
+      },
+      {
+        eyebrow: "03 &bull; ARSITEKTUR SISTEM",
+        badge: "3 MODUL UTAMA",
+        title: "Gambaran Sistem Portal MUBES",
+        body: `
+          <p class="slide-lead">Tiga area terintegrasi dengan pemisahan tegas antara konsumsi publik dan workspace internal panitia.</p>
+          <div class="cards-3">
+            <div class="s-card">
+              <h3>/mubes-hipmi</h3>
+              <div style="font-size:0.74rem; font-weight:700; color:var(--gold-dark); margin-bottom:0.35rem;">WEBSITE PUBLIK</div>
+              <p>Informasi MUBES, tema, rundown, 9 departemen LPJ, dokumen publik, struktur panitia, dan ringkasan RAB rancangan.</p>
+            </div>
+            <div class="s-card">
+              <h3>/portal &amp; Spreadsheet</h3>
+              <div style="font-size:0.74rem; font-weight:700; color:var(--gold-dark); margin-bottom:0.35rem;">RUANG KERJA INTERNAL</div>
+              <p>Dashboard progres, arahan panitia (plus Salin Brief WA), 10 sheet manajemen data, formula RAB, dan ekspor CSV/XLSX.</p>
+            </div>
+            <div class="s-card">
+              <h3>/presentation &amp; /sidang</h3>
+              <div style="font-size:0.74rem; font-weight:700; color:var(--gold-dark); margin-bottom:0.35rem;">PROYEKTOR &amp; REALTIME</div>
+              <p>Slide presentasi rapat 16:9 plus <strong>Layar Sidang Live</strong> (Timer Interupsi, Kuorum, &amp; Status LPJ) yang tersinkron real-time via Supabase Cloud.</p>
+            </div>
+          </div>
+          <div class="s-card" style="margin-top:0.85rem; border-left:4px solid var(--gold); padding:0.85rem 1.05rem;">
+            <strong>Demo Langsung Hari Ini:</strong> Buka <strong>Portal Divisi &rarr; PDD/Perkap &rarr; Salin Brief Grup WA</strong> lalu tempel ke grup WhatsApp, dan centang item di HP untuk melihat perubahan masuk real-time ke laptop!
+          </div>
+        `,
+        notes: "Tunjukkan alur demo singkat: Public Site -> Portal Divisi -> Spreadsheet Mode -> Presentation Mode."
+      },
+      {
+        eyebrow: "04 &bull; ARAHAN PERSIAPAN PANITIA",
+        badge: "19 DES 2026 &bull; KELAS CONNECTING",
+        title: "Apa yang Harus Disiapkan Tiap Divisi?",
+        body: `
+          <div class="cards-3">
+            <div class="s-card"><h3>1. PDD (Media)</h3><p>Desain backdrop 3x2M (cantumkan 19 Des 2026), poster internal, signage Kelas Connecting, ID card/sertifikat, template slide LPJ, &amp; kamera hari-H.</p></div>
+            <div class="s-card"><h3>2. Konsumsi</h3><p>Hitung jumlah pasti keseluruhan panitia/pengurus internal, survei 2–3 vendor katering halal, air 2 galon + botol Presidium, antar 1 jam sebelum ISHOMA.</p></div>
+            <div class="s-card"><h3>3. Perkap</h3><p>List kebutuhan Kelas Connecting (meja presidium, proyektor/TV, sound) ke Humas, layout ruang kelas, palu sidang, kabel roll, &amp; gladi 18 Des.</p></div>
+            <div class="s-card"><h3>4. Acara</h3><p>Finalisasi rundown internal 19 Des (tanpa atasan eksternal &amp; pemilu), briefing MC/dirigen/doa, draf Tatib &amp; Komisi, Konsideran Ketetapan, &amp; gladi 18 Des.</p></div>
+            <div class="s-card"><h3>5. Humas</h3><p>Urus surat peminjaman Ruang Kelas Connecting &amp; alat dari Perkap ke kampus, info jadwal ke seluruh panitia internal (tanpa tamu atasan luar), &amp; P3K.</p></div>
+            <div class="s-card"><h3>Kestari &amp; TI</h3><p><strong>Kestari:</strong> daftar hadir/kuorum keseluruhan panitia &amp; pengurus. <strong>TI:</strong> kumpulkan slide LPJ 18 Des &amp; tes proyektor/audio kelas.</p></div>
+          </div>
+        `,
+        notes: "Slide ini langsung membagi tugas untuk 19 Desember 2026 di Ruang Kelas Connecting dengan peserta internal."
+      },
+      {
+        eyebrow: "05 &bull; RENCANA KERJA LINTAS DIVISI",
+        badge: "SIMULASI",
+        title: "Timeline, Milestone & Matriks RACI",
+        body: `
+          <p class="slide-lead">Menghindari tumpang tindih peran dengan pemetaan milestone dan RACI lintas 9 unit resmi.</p>
+          <table class="slide-table">
+            <thead><tr><th>Aktivitas Kunci</th><th>Responsible (R)</th><th>Accountable (A)</th><th>Deadline (Simulasi)</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Validasi jadwal, tema &amp; target peserta</td><td>Ketua Pelaksana</td><td>Steering Committee</td><td>2026-12-09</td><td>Menunggu review</td></tr>
+              <tr><td>Finalisasi Proposal &amp; Surat Izin Kelas Connecting</td><td>Sekretaris &amp; Humas</td><td>Ketua Pelaksana</td><td>2026-12-12</td><td>Berjalan</td></tr>
+              <tr><td>Pengumpulan LPJ 9 Departemen</td><td>9 Departemen Resmi</td><td>Kepala Bidang</td><td>2026-12-15</td><td>Berjalan</td></tr>
+              <tr><td>Verifikasi RAB &amp; Konsumsi 51 Pax</td><td>Bendahara &amp; Enterprise</td><td>Ketua Pelaksana</td><td>2026-12-13</td><td>Menunggu review</td></tr>
+            </tbody>
+          </table>
+        `,
+        notes: "Jelaskan bahwa seluruh PIC dan tanggal di tabel ini adalah template awal yang dapat langsung diedit di Spreadsheet Mode."
+      },
+      {
+        eyebrow: "06 &bull; SPREADSHEET MODE",
+        badge: "10 SHEET AKTIF (SIMULASI)",
+        title: "Pengelolaan Data Praktis Seperti Lembar Kerja",
+        body: `
+          <p class="slide-lead">Mendukung edit sel langsung, filter divisi, sort, formula subtotal RAB, impor CSV dengan pratinjau, serta ekspor CSV/XLSX.</p>
+          <div class="cards-2">
+            <div class="s-card">
+              <h3>10 Sheet Terstruktur</h3>
+              <ul style="padding-left:1.1rem; display:grid; gap:0.2rem;">
+                <li>1. Master Tugas &bull; 2. Rencana Kerja Divisi</li>
+                <li>3. Timeline &amp; Milestone &bull; 4. Matriks PIC / RACI</li>
+                <li>5. Anggaran &amp; RAB (Formula) &bull; 6. Dokumen</li>
+                <li>7. Risiko &amp; Mitigasi &bull; 8. Inventaris</li>
+                <li>9. LPJ 9 Departemen &bull; 10. Evaluasi</li>
+              </ul>
+            </div>
+            <div class="s-card">
+              <h3>Contoh Formula RAB (${typeof MUBES_SHARED !== 'undefined' && MUBES_SHARED.getMetrics().isLiveLocal ? 'Data Lokal Aktif' : 'Rancangan Awal'})</h3>
+              <p>Total Rancangan: <strong>Rp ${(typeof MUBES_SHARED !== 'undefined' ? MUBES_SHARED.getMetrics().totalRab : 800000).toLocaleString('id-ID')}</strong> (${typeof MUBES_SHARED !== 'undefined' ? MUBES_SHARED.getSettings().targetPesertaResmi : '51 Orang'})</p>
+              <p style="margin-top:0.4rem;">Konsumsi: Rp 550.000 &bull; Kesekretariatan: Rp 110.000 &bull; Perlengkapan: Rp 90.000 &bull; Operasional: Rp 50.000.</p>
+            </div>
+          </div>
+        `,
+        notes: "Jika perlu, klik tombol 'Portal Divisi' di atas untuk mendemonstrasikan edit sel langsung di Spreadsheet Mode."
+      },
+      {
+        eyebrow: "07 &bull; MONITORING KETUA PELAKSANA",
+        badge: "SIMULASI & VALIDASI",
+        title: "Ringkasan Pengawasan & Isu Kritis",
+        body: `
+          <div class="cards-2">
+            <div class="s-card">
+              <h3>Metrik Terintegrasi (${typeof MUBES_SHARED !== 'undefined' && MUBES_SHARED.getMetrics().isLiveLocal ? 'Tersinkron Portal' : 'Data Simulasi'})</h3>
+              <p style="margin-top:0.4rem;">&bull; <strong>${typeof MUBES_SHARED !== 'undefined' ? MUBES_SHARED.getMetrics().totalTasks : 10}</strong> tugas aktif lintas 9 departemen resmi</p>
+              <p>&bull; Progres rata-rata saat ini: <strong>${typeof MUBES_SHARED !== 'undefined' ? MUBES_SHARED.getMetrics().avgProgress : 63}%</strong></p>
+              <p>&bull; Filter cepat berdasarkan departemen dan status</p>
+            </div>
+            <div class="s-card" style="border-left:4px solid var(--gold);">
+              <h3>Status Validasi Data Master</h3>
+              <p style="margin-top:0.4rem;">&bull; <strong>Jadwal &amp; Lokasi:</strong> Terkonfirmasi — Sabtu, 19 Des 2026 di Ruang Kelas Connecting</p>
+              <p>&bull; <strong>Sifat Acara:</strong> Internal (keseluruhan isi panitia &amp; pengurus, tanpa atasan eksternal)</p>
+              <p>&bull; <strong>Perlu Finalisasi:</strong> Periode (2025/2026 vs 2026/2027) &amp; jumlah pasti kepala konsumsi</p>
+              <p>&bull; <strong>RAB:</strong> Penyesuaian rancangan Rp 800.000 dengan kuota final panitia</p>
+            </div>
+          </div>
+        `,
+        notes: "Minta keputusan rapat untuk 4 item konfirmasi ini agar website publik tidak menampilkan data yang bertentangan."
+      },
+      {
+        eyebrow: "08 &bull; DOKUMEN & AKUNTABILITAS",
+        badge: "TATA KELOLA",
+        title: "Pusat Dokumen & Kontrol Akses",
+        body: `
+          <p class="slide-lead">Memisahkan dokumen yang layak tayang ke publik dari berkas kerja internal panitia.</p>
+          <div class="cards-2">
+            <div class="s-card">
+              <h3>Status Dokumen Jujur</h3>
+              <p>Link hanya aktif untuk file yang benar-benar tersedia (seperti Proposal Formal A4). Dokumen yang belum final ditandai “Belum tersedia”.</p>
+            </div>
+            <div class="s-card">
+              <h3>Pemisahan Hak Akses</h3>
+              <p>Role Demo membedakan akses Viewer, Anggota, Koordinator, Sekretaris, Bendahara (anggaran), SC, Ketua Pelaksana, dan Admin.</p>
+            </div>
+          </div>
+        `,
+        notes: "Jelaskan bahwa saat ini portal berjalan sebagai prototype frontend (localStorage) dan siap dihubungkan ke backend/database."
+      },
+      {
+        eyebrow: "09 &bull; ROADMAP IMPLEMENTASI",
+        badge: "BERTAHAP",
+        title: "Tahapan Pengembangan Portal",
+        body: `
+          <div class="cards-2">
+            <div class="s-card"><h3>Phase 1: MVP &amp; Redesign (Selesai)</h3><p>Website Executive Minimalist bebas pemilu, Portal Divisi 9 departemen, 10 sheet Spreadsheet Mode, dan Presentation Mode.</p></div>
+            <div class="s-card"><h3>Phase 2: Integrasi &amp; Operasional (Aktif Lokal)</h3><p>Single shared store lintas modul, pengaturan validasi master, CRUD divisi, Salin Brief WA, siap disambungkan ke database backend.</p></div>
+            <div class="s-card"><h3>Phase 3: Eksekusi Hari H (Selesai di Portal)</h3><p>Checklist kesiapan Ruang Kelas Connecting, rundown operasional live, log isu &amp; keputusan, notulensi sidang, LPJ, dan realisasi RAB.</p></div>
+            <div class="s-card"><h3>Phase 4: Pasca MUBES &amp; Arsip (Selesai di Portal)</h3><p>Arsip ketetapan MUBES, rekap evaluasi &amp; rekomendasi, rekap RAB final, dan ekspor paket backup JSON/CSV untuk serah terima.</p></div>
+          </div>
+        `,
+        notes: "Tunjukkan bahwa Phase 1 sudah siap dipakai untuk koordinasi sambil menyiapkan integrasi backend di Phase 2."
+      },
+      {
+        eyebrow: "10 &bull; KEPUTUSAN RAPAT",
+        badge: "PERLU KONFIRMASI",
+        title: "Keputusan yang Dibutuhkan Hari Ini",
+        body: `
+          <div class="s-card" style="margin-top:0.5rem;">
+            <ol style="padding-left:1.25rem; display:grid; gap:0.65rem; font-size:0.96rem;">
+              <li><strong>Finalisasi Jumlah Kepala Konsumsi:</strong> Rekap jumlah pasti keseluruhan panitia &amp; pengurus internal untuk porsi makan siang 19 Des 2026.</li>
+              <li><strong>Konfirmasi Periode Kepengurusan:</strong> Penyeragaman penulisan periode (2025/2026 vs 2026/2027) pada seluruh dokumen resmi.</li>
+              <li><strong>Persetujuan Surat Ruang Kelas Connecting:</strong> List kebutuhan sarana dari Perkap diserahkan ke Humas paling lambat 11 Desember 2026.</li>
+              <li><strong>Komitmen Update Progres:</strong> Tiap koordinator (PDD, Konsumsi, Perkap, Acara, Humas) mencentang kesiapan di Portal Divisi.</li>
+            </ol>
+          </div>
+        `,
+        notes: "Catat langsung hasil keputusan rapat di sini atau di Spreadsheet Mode setelah presentasi."
+      },
+      {
+        eyebrow: "11 &bull; CLOSING",
+        badge: "TERIMA KASIH",
+        title: "Satu Portal, Satu Data, Koordinasi yang Lebih Terarah.",
+        body: `
+          <p class="slide-lead" style="margin-top:0.75rem;">Satu portal untuk menyatukan informasi, koordinasi, akuntabilitas, dan keberlanjutan organisasi.</p>
+          <div class="s-card" style="margin-top:2rem; background:#171717; color:#F8F7F3; border-color:#171717;">
+            <div style="font-family:var(--font-serif); font-size:1.75rem; font-weight:700; color:#E8D5B0;">“Bersama, melangkah untuk HIPMI yang lebih baik.”</div>
+            <div style="margin-top:0.65rem; font-size:0.88rem; color:#A3A3A3;">HIPMI PT Telkom University Purwokerto &bull; Kabinet Artha Jayana</div>
+          </div>
+        `,
+        notes: "Selesai! Lanjutkan ke sesi tanya jawab dan demo langsung Portal Divisi jika diminta."
+      }
+    ];
+
+    let currentIdx = 0;
+
+    function renderSlide() {
+      const s = SLIDES[currentIdx];
+      document.getElementById('slideFrame').innerHTML = `
+        <div class="slide-top">
+          <span>${s.eyebrow}</span>
+          <span class="pill">${s.badge}</span>
+        </div>
+        <div style="margin-block:auto;">
+          <h1 class="slide-h1">${s.title}</h1>
+          ${s.body}
+        </div>
+        <div class="slide-footer">
+          <span>MUBES HIPMI PT Telkom University Purwokerto 2026</span>
+          <span>Slide ${currentIdx + 1} dari ${SLIDES.length}</span>
+        </div>
+      `;
+      document.getElementById('slideCounter').textContent = `${currentIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('progressBar').style.width = `${((currentIdx + 1) / SLIDES.length) * 100}%`;
+      document.getElementById('notesDrawer').innerHTML = `<strong>Catatan Pembicara (Slide ${currentIdx + 1}):</strong> ${s.notes}`;
+      if (typeof gsap !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        gsap.from('#slideFrame > div', { y: 12, opacity: 0, duration: 0.3, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' });
+      }
+    }
+
+    // Touch swipe support for Android/iOS mobile presentation
+    let touchStartX = 0;
+    document.getElementById('slideFrame').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.getElementById('slideFrame').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (dx < -45) nextSlide();
+      if (dx > 45) prevSlide();
+    }, { passive: true });
+
+    function nextSlide() { if (currentIdx < SLIDES.length - 1) { currentIdx++; renderSlide(); } }
+    function prevSlide() { if (currentIdx > 0) { currentIdx--; renderSlide(); } }
+    function toggleNotes() { document.getElementById('notesDrawer').classList.toggle('open'); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      if (e.key.toLowerCase() === 'n') toggleNotes();
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+
+    renderSlide();
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
