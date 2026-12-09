@@ -1319,7 +1319,7 @@
     .video-modal-shell {
       position: relative;
       width: 100%;
-      max-width: 360px;
+      max-width: 400px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1336,19 +1336,22 @@
     }
     .video-modal-phone {
       width: 100%;
-      max-width: 332px;
-      max-height: 76vh;
+      max-width: 375px;
+      max-height: 82vh;
     }
     .video-modal-phone .iphone17-screen {
-      max-height: calc(76vh - 20px);
+      max-height: calc(82vh - 20px);
     }
     .video-modal-player {
       width: 100%;
       height: 100%;
       background: #0F1012;
       object-fit: contain;
-      padding-top: 34px;
-      padding-bottom: 14px;
+      padding-top: 30px;
+      padding-bottom: 12px;
+    }
+    .video-modal-player::-webkit-media-controls-fullscreen-button {
+      display: none !important;
     }
   </style>
 </head>
@@ -1545,7 +1548,7 @@
                 <div class="iphone17-island" aria-hidden="true"><span class="iphone17-lens"></span></div>
 
                 <div class="iphone17-video-stage">
-                  <video src="assets/video/tutorial-mubes-2026.mp4" poster="assets/video/tutorial-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+                  <video id="inlinePreviewVideo" src="assets/video/tutorial-mubes-2026.mp4" poster="assets/video/tutorial-poster.jpg" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
                 </div>
                 <div class="iphone17-homebar" aria-hidden="true"></div>
               </div>
@@ -1931,7 +1934,7 @@
             </div>
             <div class="iphone17-island" aria-hidden="true"><span class="iphone17-lens"></span></div>
             <div class="iphone17-video-stage">
-              <video id="tutorialVideoEl" class="video-modal-player" controls playsinline preload="metadata" poster="assets/video/tutorial-poster.jpg">
+              <video id="tutorialVideoEl" class="video-modal-player" controls controlsList="nofullscreen nodownload noplaybackrate" disablePictureInPicture disableRemotePlayback playsinline preload="none" poster="assets/video/tutorial-poster.jpg">
                 <source src="assets/video/tutorial-mubes-2026.mp4" type="video/mp4">
                 Browser Anda belum mendukung pemutar video HTML5.
               </video>
@@ -2441,10 +2444,28 @@
       });
     }
 
-    // Video Tutorial Modal
+    // Video Tutorial Modal & Lazy Auto-Play (ringan saat scroll, fix 9:16 tanpa fullscreen)
+    function initInlineVideoObserver() {
+      const preview = document.getElementById('inlinePreviewVideo');
+      if (!preview || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const modalOpen = document.getElementById('videoTutorialModal')?.classList.contains('open');
+          if (entry.isIntersecting && !modalOpen) {
+            preview.play().catch(() => {});
+          } else {
+            preview.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      obs.observe(preview);
+    }
+
     function openVideoModal() {
       const modal = document.getElementById('videoTutorialModal');
       const vid = document.getElementById('tutorialVideoEl');
+      const preview = document.getElementById('inlinePreviewVideo');
+      if (preview) preview.pause();
       if (!modal) return;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -2476,6 +2497,7 @@
       renderPanitia();
       renderTransparency();
       initMobileAppBar();
+      initInlineVideoObserver();
       initGsapAnimations();
       if (typeof lucide !== 'undefined') lucide.createIcons();
       if (window.MUBES_CLOUD) MUBES_CLOUD.init({});
