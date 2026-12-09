@@ -36,8 +36,8 @@ const MUBES_DATA = {
     prodiSekretarisPelaksana: "S1 Rekayasa Perangkat Lunak, 2025",
 
     bendaharaPelaksana: "Nuriyatul Wafiroh (Afi)",
-    nimBendaharaPelaksana: "103122400057",
-    prodiBendaharaPelaksana: "S1 Rekayasa Perangkat Lunak, 2024",
+    nimBendaharaPelaksana: "104062400057",
+    prodiBendaharaPelaksana: "S1 Teknik Logistik, 2024",
 
     ketuaUmumHipmi: "Raden Aurel Aditya Kusumawaningyun",
     nimKetuaUmumHipmi: "103112430267",
@@ -528,6 +528,7 @@ const MUBES_DATA = {
 
   // Data Portal Divisi & Spreadsheet Mode (Berbasis 9 Departemen Resmi — Status SIMULASI untuk demo/rapat)
   portalSeedData: {
+    seedVersion: "2026-12-09-panitia-v3",
     isSimulation: true,
     simulationBanner: "DATA SIMULASI / CONTOH RAPAT — Progres tugas, tenggat, dan status review pada portal ini adalah data awal untuk presentasi. Gunakan Spreadsheet Mode atau workspace divisi untuk memperbarui data aktual.",
     roles: [

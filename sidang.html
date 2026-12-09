@@ -343,6 +343,14 @@
       padding: 0.36rem 0.55rem;
       font-family: inherit;
       font-size: 0.78rem;
+      max-width: 100%;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 680px) {
+      .sidang-topbar { padding: 0.65rem 0.9rem; }
+      .panel { padding: 1rem; }
+      select.dark-select { width: 100%; }
     }
   </style>
 </head>
@@ -565,6 +573,7 @@
         status: 'Terpantau'
       }));
       return {
+        seedVersion: s.seedVersion || '2026-12-09-panitia-v3',
         settings: safeClone(s.defaultSettings, {}),
         divisions: safeClone(MUBES_DATA.departemenKabinet, []),
         tasks: safeClone(s.tasks, []),
@@ -610,6 +619,13 @@
         if (target[k] === undefined || target[k] === null) target[k] = seed[k];
       });
       if (!target.sidangLive) target.sidangLive = seed.sidangLive;
+      if (target.seedVersion !== seed.seedVersion) {
+        target.panitiaGuide = seed.panitiaGuide;
+        target.operationalRundown = (target.operationalRundown || []).map(r => (
+          r && r.pic === 'Kestari & Keamanan' ? { ...r, pic: 'Sekretaris, Acara & Humas' } : r
+        ));
+        target.seedVersion = seed.seedVersion;
+      }
       return target;
     }
 
