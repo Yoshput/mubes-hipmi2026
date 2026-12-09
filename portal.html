@@ -425,7 +425,7 @@
     </div>
     <div style="display:flex; align-items:center; gap:0.4rem; flex-shrink:0;">
       <span id="saveStatusIndicator" class="pill pill-gold">Menghubungkan...</span>
-      <button type="button" class="btn" style="padding:0.2rem 0.55rem; font-size:0.72rem; min-height:26px;" onclick="resetDemoData()">Reset</button>
+      <button type="button" id="resetPortalBtn" class="btn" style="padding:0.2rem 0.55rem; font-size:0.72rem; min-height:26px;" onclick="resetDemoData()">Reset</button>
     </div>
   </div>
 
@@ -793,7 +793,7 @@
           tanggalResmi: "Sabtu, 19 Desember 2026",
           waktuResmi: "08.00–17.30 WIB",
           lokasiResmi: "Ruang Kelas Connecting, Telkom University Purwokerto",
-          periodeResmi: "2025/2026 (Validasi 2026/2027)",
+          periodeResmi: "2025/2026",
           targetPesertaResmi: "Seluruh Panitia & Pengurus Internal (Est. 51 Orang)",
           isConfirmed: true
         }
@@ -870,11 +870,22 @@
     }
 
     function resetDemoData() {
-      if (!confirm('Reset seluruh perubahan lokal kembali ke data simulasi awal?')) return;
+      if (currentRole !== 'admin' && currentRole !== 'ketua_pelaksana') {
+        showToast('Tombol Reset hanya untuk Admin / Ketua Pelaksana.');
+        return;
+      }
+      if (!confirm('Reset seluruh perubahan kembali ke data awal?')) return;
       appState = buildInitialState();
       undoStack = [];
-      saveState('Data simulasi direset ke kondisi awal.');
+      saveState('Data portal direset ke kondisi awal.');
       renderAll();
+    }
+
+    function updateResetButtonAccess() {
+      const btn = document.getElementById('resetPortalBtn');
+      if (!btn) return;
+      const allowed = currentRole === 'admin' || currentRole === 'ketua_pelaksana';
+      btn.style.display = allowed ? 'inline-flex' : 'none';
     }
 
     function getRoleObj() {
@@ -2327,6 +2338,7 @@
     }
 
     function renderAll() {
+      updateResetButtonAccess();
       renderSheetTabs();
       renderDashboard();
       renderMyDivision();

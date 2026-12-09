@@ -93,7 +93,6 @@ const MUBES_DATA = {
     { id: "VAL-01", field: "Tanggal Pelaksanaan", detail: "Ditetapkan Sabtu, 19 Desember 2026.", status: "Terkonfirmasi" },
     { id: "VAL-02", field: "Lokasi Kegiatan", detail: "Ditetapkan di Ruang Kelas Connecting, Telkom University Purwokerto.", status: "Terkonfirmasi" },
     { id: "VAL-03", field: "Sifat & Peserta Acara", detail: "Acara internal (seluruh isi panitia & pengurus; tidak mengundang atasan eksternal luar). Hitung jumlah pasti kepala untuk konsumsi.", status: "Terkonfirmasi (Internal)" },
-    { id: "VAL-04", field: "Periode Kepengurusan", detail: "Identitas Kabinet Artha Jayana tercantum 2025/2026, sedangkan footer lama mencantumkan 2026/2027.", status: "Perlu konfirmasi" },
     { id: "VAL-05", field: "Status RAB (Rp 800.000)", detail: "Rancangan awal kebutuhan konsumsi & operasional; sesuaikan dengan jumlah final panitia internal & Ruang Kelas Connecting.", status: "Rancangan" }
   ],
 
@@ -636,7 +635,7 @@ const MUBES_DATA = {
       { id: "CHK-08", kategori: "Undangan Internal", item: "Distribusi jadwal fix 19 Des 2026 & lokasi Kelas Connecting ke seluruh panitia/pengurus (tanpa atasan eksternal)", pic: "Cindy Dwi Cahyaningsih & Nefiesta", status: "Proses", catatan: "Acara internal; fokus pengurusan surat izin ruang." }
     ],
     issuesDecisions: [
-      { id: "ISS-01", waktu: "2026-12-08", kategori: "Data Master", isu: "Perbedaan periode (2025/2026 vs 2026/2027) dan target peserta (51 vs 120)", urgensi: "Tinggi", pic: "Ketua Pelaksana & Sekretaris", keputusan: "Dibahas & dikunci pada rapat 9 Desember 2026", status: "Terbuka" },
+      { id: "ISS-01", waktu: "2026-12-08", kategori: "Data Master", isu: "Penetapan periode Kabinet Artha Jayana (2025/2026) dan format acara internal", urgensi: "Tinggi", pic: "Ketua Pelaksana & Sekretaris", keputusan: "Periode resmi dikunci 2025/2026 dengan peserta internal panitia & pengurus (est. 51 orang)", status: "Diputuskan" },
       { id: "ISS-02", waktu: "2026-12-08", kategori: "Agenda Sidang", isu: "Penghapusan agenda pemilihan umum dan fokus penuh pada MUBES (LPJ & Komisi)", urgensi: "Tinggi", pic: "Steering Committee & Acara", keputusan: "Website, Proposal Formal, dan Rundown Pleno IV telah diperbarui tanpa pemilihan umum", status: "Diputuskan" },
       { id: "ISS-03", waktu: "2026-12-08", kategori: "Operasional Aula", isu: "Antisipasi pemadaman listrik & audio feedback saat Sidang Pleno", urgensi: "Sedang", pic: "Perlengkapan & TI", keputusan: "Wajib gladi bersih H-1 dan koordinasi genset/UPS Sarpras", status: "Diputuskan" }
     ],
@@ -690,7 +689,7 @@ const MUBES_DATA = {
       tanggalResmi: "Sabtu, 19 Desember 2026",
       waktuResmi: "08.00–17.30 WIB",
       lokasiResmi: "Ruang Kelas Connecting, Telkom University Purwokerto",
-      periodeResmi: "2025/2026 (Validasi 2026/2027)",
+      periodeResmi: "2025/2026",
       targetPesertaResmi: "Seluruh Panitia & Pengurus Internal (Est. 51 Orang)",
       isConfirmed: true
     },
