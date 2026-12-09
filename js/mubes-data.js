@@ -552,16 +552,16 @@ const MUBES_DATA = {
       "Rekomendasi periode berikutnya"
     ],
     tasks: [
-      { task_id: "TSK-01", division_id: "bendum", title: "Rekonsiliasi & Audit Arus Kas Kabinet", description: "Menyusun laporan arus kas masuk-keluar Kabinet Artha Jayana untuk lampiran LPJ Bendahara.", category: "Administrasi dan dokumen", owner: "Muhammad Naufal Hanif", contributors: "Nabilah, Nuriyatul Wafiroh", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-01", due_date: "2026-12-14", progress: 65, budget_estimate: 0, dependency: "Bukti transaksi seluruh departemen", risk: "Nota fisik belum lengkap", attachment_url: "", notes: "Menunggu rekapitulasi akhir dari 3 departemen.", updated_at: "2026-12-08" },
-      { task_id: "TSK-02", division_id: "bendum", title: "Finalisasi RAB MUBES & Pengajuan Kemahasiswaan", description: "Memastikan rincian RAB Rp 800.000 (atau penyesuaian terbaru) tervalidasi sebelum pengesahan proposal.", category: "Persiapan MUBES", owner: "Nuriyatul Wafiroh (Afi)", contributors: "Yossika Putra Erlangga", priority: "Tinggi", status: "Menunggu review", start_date: "2026-12-03", due_date: "2026-12-12", progress: 80, budget_estimate: 800000, dependency: "Konfirmasi jumlah peserta (51 vs 120)", risk: "Selisih kuota konsumsi", attachment_url: "proposal-mubes-hipmi.html", notes: "Perlu konfirmasi final jumlah peserta rapat.", updated_at: "2026-12-08" },
-      { task_id: "TSK-03", division_id: "kabid", title: "Sinkronisasi Format LPJ Lintas Bidang (OKK, PPB, PRD)", description: "Menyeragamkan template KPI dan capaian program kerja 3 bidang agar mudah dievaluasi saat Pleno II.", category: "Koordinasi internal", owner: "Raihan Marzo Yudhistira", contributors: "Bintang Putra Angkasa, Ma'ruf Sarifudin", priority: "Tinggi", status: "Selesai", start_date: "2026-11-28", due_date: "2026-12-08", progress: 100, budget_estimate: 0, dependency: "-", risk: "-", attachment_url: "", notes: "Template LPJ sudah dibagikan ke seluruh Kadep.", updated_at: "2026-12-08" },
-      { task_id: "TSK-04", division_id: "po", title: "Penyusunan Draf Revisi AD/ART & PPO", description: "Menyiapkan bahan pembahasan Komisi A dan Komisi B terkait pedoman operasional organisasi.", category: "Administrasi dan dokumen", owner: "Luluk Aulia Putri Salma", contributors: "Muhammad Firdaus Ardiansyah, Putri Rahma Wati", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-02", due_date: "2026-12-15", progress: 55, budget_estimate: 80000, dependency: "Masukan dari BPH & SC", risk: "Pasal belum final sebelum hari-H", attachment_url: "", notes: "Masih dalam tahap penyelarasan klausul tata tertib.", updated_at: "2026-12-08" },
-      { task_id: "TSK-05", division_id: "kaderisasi", title: "Verifikasi Daftar Peserta & Hak Suara MUBES", description: "Memvalidasi daftar hadir aktif pengurus, anggota, dan delegasi untuk kuorum sidang.", category: "Persiapan MUBES", owner: "Siska Yulianti", contributors: "Cindy Dwi Cahyaningsih, Aulia Nurussyifa, Hanif Fathur Rohman", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-04", due_date: "2026-12-14", progress: 50, budget_estimate: 30000, dependency: "Konfirmasi target peserta", risk: "Perubahan daftar delegasi mendadak", attachment_url: "", notes: "Menunggu konfirmasi target 51 peserta.", updated_at: "2026-12-08" },
-      { task_id: "TSK-06", division_id: "inkubasi", title: "Kompilasi Portofolio & LPJ Inkubasi Bisnis", description: "Merangkum capaian bootcamp, jumlah tenant binaan, dan rekomendasi inkubasi periode berikutnya.", category: "Rekomendasi periode berikutnya", owner: "Finsa Annisa", contributors: "Nayaka Shafwan Bagas Adi Prasetyo", priority: "Sedang", status: "Berjalan", start_date: "2026-12-02", due_date: "2026-12-16", progress: 60, budget_estimate: 0, dependency: "TSK-03", risk: "Dokumentasi metrik tenant tersebar", attachment_url: "", notes: "Data 4 program utama sedang direkap.", updated_at: "2026-12-08" },
-      { task_id: "TSK-07", division_id: "enterprise", title: "Laporan Unit Usaha & Koordinasi Konsumsi Sidang", description: "Menyusun LPJ Enterprise sekaligus menyiapkan vendor katering konsumsi 51 kotak makan siang.", category: "Kebutuhan teknis/logistik", owner: "Almas Mustika Putri Ramadhani", contributors: "Syahda Nur Lathifah", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-05", due_date: "2026-12-17", progress: 45, budget_estimate: 550000, dependency: "TSK-02", risk: "Kenaikan harga paket konsumsi", attachment_url: "", notes: "Sampling 2 vendor katering di sekitar kampus.", updated_at: "2026-12-08" },
-      { task_id: "TSK-08", division_id: "harmonisasi", title: "Surat Peminjaman Kelas Connecting & Info Internal", description: "Mengurus surat peminjaman Ruang Kelas Connecting & alat ke kampus serta distribusi info internal ke seluruh pengurus & panitia (tanpa mengundang atasan eksternal luar).", category: "Pelaksanaan hari-H", owner: "Aisyah Akhmad", contributors: "Nefiesta Fatmaidy Udiya", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-09", due_date: "2026-12-16", progress: 25, budget_estimate: 0, dependency: "List alat dari Perkap", risk: "Antrean izin pemakaian kelas connecting", attachment_url: "", notes: "Tanggal fix 19 Des 2026; acara bersifat internal.", updated_at: "2026-12-08" },
-      { task_id: "TSK-09", division_id: "medkraf", title: "Desain Backdrop 19 Des 2026, Signage & Slide LPJ", description: "Menyiapkan backdrop Kelas Connecting (Sabtu, 19 Desember 2026), penunjuk ruang, dan template slide LPJ.", category: "Kebutuhan teknis/logistik", owner: "Azevedo Ardhani", contributors: "M. Devfan Adefrid Sutopo, Najla Azizah Daniel, Zahra Primanda Shafira", priority: "Sedang", status: "Berjalan", start_date: "2026-12-04", due_date: "2026-12-16", progress: 70, budget_estimate: 90000, dependency: "Penetapan tema resmi", risk: "Waktu cetak mendekati hari-H", attachment_url: "", notes: "Tanggal 19 Desember 2026 & lokasi Kelas Connecting sudah fix.", updated_at: "2026-12-08" },
-      { task_id: "TSK-10", division_id: "ti", title: "Pengembangan Portal MUBES, Spreadsheet & Mode Presentasi", description: "Membangun portal terpadu publik + workspace divisi + spreadsheet mode untuk koordinasi panitia.", category: "Persiapan MUBES", owner: "Azaila Dwi Putri Fajarwati", contributors: "Yossika Putra Erlangga, Muhammad Omar Nadiv, Hilkia Farrel Azaria", priority: "Tinggi", status: "Menunggu review", start_date: "2026-12-07", due_date: "2026-12-09", progress: 90, budget_estimate: 0, dependency: "Validasi data panitia", risk: "Perlu backend untuk penyimpanan multi-user", attachment_url: "portal.html", notes: "Siap dipresentasikan 9 Desember 2026 sebagai MVP.", updated_at: "2026-12-08" }
+      { task_id: "TSK-01", division_id: "bendum", title: "Rekonsiliasi & Audit Arus Kas Kabinet", description: "Menyusun laporan arus kas masuk-keluar Kabinet Artha Jayana untuk lampiran LPJ Bendahara.", category: "Administrasi dan dokumen", owner: "Muhammad Naufal Hanif", contributors: "Nabilah, Nuriyatul Wafiroh", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-01", due_date: "2026-12-14", progress: 65, budget_estimate: 0, dependency: "Bukti transaksi seluruh departemen", risk: "Nota fisik belum lengkap", attachment_url: "", notes: "Menunggu rekapitulasi akhir dari 3 departemen.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-02", division_id: "bendum", title: "Finalisasi RAB MUBES & Pengajuan Kemahasiswaan", description: "Memastikan rincian RAB Rp 800.000 (atau penyesuaian terbaru) tervalidasi sebelum pengesahan proposal.", category: "Persiapan MUBES", owner: "Nuriyatul Wafiroh (Afi)", contributors: "Yossika Putra Erlangga", priority: "Tinggi", status: "Menunggu review", start_date: "2026-12-03", due_date: "2026-12-12", progress: 80, budget_estimate: 800000, dependency: "Konfirmasi jumlah peserta (51)", risk: "Selisih kuota konsumsi", attachment_url: "proposal-mubes-hipmi.html", notes: "Perlu konfirmasi final jumlah peserta rapat.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-03", division_id: "kabid", title: "Sinkronisasi Format LPJ Lintas Bidang (OKK, PPB, PRD)", description: "Menyeragamkan template KPI dan capaian program kerja 3 bidang agar mudah dievaluasi saat Pleno II.", category: "Koordinasi internal", owner: "Raihan Marzo Yudhistira", contributors: "Bintang Putra Angkasa, Ma'ruf Sarifudin", priority: "Tinggi", status: "Selesai", start_date: "2026-11-28", due_date: "2026-12-08", progress: 100, budget_estimate: 0, dependency: "-", risk: "-", attachment_url: "", notes: "Template LPJ sudah dibagikan ke seluruh Kadep.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-04", division_id: "po", title: "Penyusunan Draf Revisi AD/ART & PPO", description: "Menyiapkan bahan pembahasan Komisi A dan Komisi B terkait pedoman operasional organisasi.", category: "Administrasi dan dokumen", owner: "Luluk Aulia Putri Salma", contributors: "Muhammad Firdaus Ardiansyah, Putri Rahma Wati", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-02", due_date: "2026-12-15", progress: 55, budget_estimate: 80000, dependency: "Masukan dari BPH & SC", risk: "Pasal belum final sebelum hari-H", attachment_url: "", notes: "Masih dalam tahap penyelarasan klausul tata tertib.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-05", division_id: "kaderisasi", title: "Verifikasi Daftar Peserta & Hak Suara MUBES", description: "Memvalidasi daftar hadir aktif pengurus, anggota, dan delegasi untuk kuorum sidang.", category: "Persiapan MUBES", owner: "Siska Yulianti", contributors: "Cindy Dwi Cahyaningsih, Aulia Nurussyifa, Hanif Fathur Rohman", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-04", due_date: "2026-12-14", progress: 50, budget_estimate: 30000, dependency: "Konfirmasi target peserta", risk: "Perubahan daftar delegasi mendadak", attachment_url: "", notes: "Menunggu konfirmasi target 51 peserta.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-06", division_id: "inkubasi", title: "Kompilasi Portofolio & LPJ Inkubasi Bisnis", description: "Merangkum capaian bootcamp, jumlah tenant binaan, dan rekomendasi inkubasi periode berikutnya.", category: "Rekomendasi periode berikutnya", owner: "Finsa Annisa", contributors: "Nayaka Shafwan Bagas Adi Prasetyo", priority: "Sedang", status: "Berjalan", start_date: "2026-12-02", due_date: "2026-12-16", progress: 60, budget_estimate: 0, dependency: "TSK-03", risk: "Dokumentasi metrik tenant tersebar", attachment_url: "", notes: "Data 4 program utama sedang direkap.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-07", division_id: "enterprise", title: "Laporan Unit Usaha & Koordinasi Konsumsi Sidang", description: "Menyusun LPJ Enterprise sekaligus menyiapkan vendor katering konsumsi 51 kotak makan siang.", category: "Kebutuhan teknis/logistik", owner: "Almas Mustika Putri Ramadhani", contributors: "Syahda Nur Lathifah", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-05", due_date: "2026-12-17", progress: 45, budget_estimate: 550000, dependency: "TSK-02", risk: "Kenaikan harga paket konsumsi", attachment_url: "", notes: "Sampling 2 vendor katering di sekitar kampus.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-08", division_id: "harmonisasi", title: "Surat Peminjaman Kelas Connecting & Info Internal", description: "Mengurus surat peminjaman Ruang Kelas Connecting & alat ke kampus serta distribusi info internal ke seluruh pengurus & panitia (tanpa mengundang atasan eksternal luar).", category: "Pelaksanaan hari-H", owner: "Aisyah Akhmad", contributors: "Nefiesta Fatmaidy Udiya", priority: "Tinggi", status: "Berjalan", start_date: "2026-12-09", due_date: "2026-12-16", progress: 25, budget_estimate: 0, dependency: "List alat dari Perkap", risk: "Antrean izin pemakaian kelas connecting", attachment_url: "", notes: "Tanggal fix 19 Des 2026; acara bersifat internal.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-09", division_id: "medkraf", title: "Desain Backdrop 19 Des 2026, Signage & Slide LPJ", description: "Menyiapkan backdrop Kelas Connecting (Sabtu, 19 Desember 2026), penunjuk ruang, dan template slide LPJ.", category: "Kebutuhan teknis/logistik", owner: "Azevedo Ardhani", contributors: "M. Devfan Adefrid Sutopo, Najla Azizah Daniel, Zahra Primanda Shafira", priority: "Sedang", status: "Berjalan", start_date: "2026-12-04", due_date: "2026-12-16", progress: 70, budget_estimate: 90000, dependency: "Penetapan tema resmi", risk: "Waktu cetak mendekati hari-H", attachment_url: "", notes: "Tanggal 19 Desember 2026 & lokasi Kelas Connecting sudah fix.", updated_at: "2026-12-08", isSimulation: true },
+      { task_id: "TSK-10", division_id: "ti", title: "Pengembangan Portal MUBES, Spreadsheet & Mode Presentasi", description: "Membangun portal terpadu publik + workspace divisi + spreadsheet mode untuk koordinasi panitia.", category: "Persiapan MUBES", owner: "Azaila Dwi Putri Fajarwati", contributors: "Yossika Putra Erlangga, Muhammad Omar Nadiv, Hilkia Farrel Azaria", priority: "Tinggi", status: "Menunggu review", start_date: "2026-12-07", due_date: "2026-12-09", progress: 90, budget_estimate: 0, dependency: "Validasi data panitia", risk: "Perlu backend untuk penyimpanan multi-user", attachment_url: "portal.html", notes: "Siap dipresentasikan 9 Desember 2026 sebagai MVP.", updated_at: "2026-12-08", isSimulation: true }
     ],
     workPrograms: [
       { division_id: "bendum", program: "Audit & Transparansi LPJ Keuangan", tujuan: "Menjamin akuntabilitas kas Kabinet Artha Jayana", output: "Buku Kas & Rekap RAB MUBES", kpi: "100% transaksi terdokumentasi", pic: "Muhammad Naufal Hanif", timeline: "Minggu 1–2 Des", kebutuhan: "Bukti transfer & nota", anggaran: 0, status: "Berjalan" },
@@ -812,6 +812,317 @@ const MUBES_DATA = {
         ]
       }
     ]
+  },
+
+  // Data Executive Control Center — Mode Ketua Pelaksana
+  executiveSeedData: {
+    execVersion: "2026-12-09-exec-v1",
+    questionStatuses: ["BELUM DIBAHAS", "SUDAH DIBAHAS", "PERLU TINDAK LANJUT", "SELESAI"],
+    decisionCategories: ["Operasional", "Administrasi", "Anggaran", "Persidangan", "Perlengkapan", "Komunikasi", "Teknis"],
+    meetingTemplates: [
+      {
+        id: "sekre_bendum",
+        kode: "SEKRE & BENDUM",
+        nama: "Sekretaris & Bendahara",
+        koordinator: "Salumita Ardiana & Nuriyatul Wafiroh (Afi)",
+        questions: [
+          "Apakah kelengkapan dokumen administrasi sudah lengkap?",
+          "Apakah validasi proposal dan surat-surat resmi sudah selesai?",
+          "Bagaimana status pengesahan RAB?",
+          "Apakah seluruh bukti transaksi terdokumentasi?",
+          "Apakah format notulensi dan berita acara sidang sudah siap?",
+          "Bagaimana mekanisme rekap realisasi anggaran?"
+        ]
+      },
+      {
+        id: "acara",
+        kode: "ACARA",
+        nama: "A. Acara & Persidangan",
+        koordinator: "Aulia Nurussyifa / Syifa",
+        questions: [
+          "Apakah rundown final sudah selesai?",
+          "Apakah alur empat sidang pleno sudah jelas?",
+          "Siapa MC, moderator, presidium, dan notulis?",
+          "Apakah tata tertib sidang sudah siap?",
+          "Apakah sembilan materi LPJ sudah dijadwalkan?",
+          "Apakah draft AD/ART, PPO, dan ketetapan tersedia?",
+          "Apakah skenario keterlambatan atau deadlock sudah disiapkan?"
+        ]
+      },
+      {
+        id: "humas",
+        kode: "HUMAS",
+        nama: "B. Humas",
+        koordinator: "Cindy Dwi Cahyaningsih",
+        questions: [
+          "Apakah daftar peserta sudah lengkap?",
+          "Berapa orang yang sudah mengonfirmasi kehadiran?",
+          "Siapa yang belum memberikan konfirmasi?",
+          "Apakah informasi waktu dan lokasi sudah disampaikan?",
+          "Apakah komunikasi antarpanitia dan pengurus berjalan?"
+        ]
+      },
+      {
+        id: "pdd",
+        kode: "PDD",
+        nama: "C. PDD",
+        koordinator: "M. Devfan Adefrid Sutopo",
+        questions: [
+          "Apakah desain kebutuhan acara sudah selesai?",
+          "Apakah materi presentasi dan visual sidang tersedia?",
+          "Siapa PIC dokumentasi?",
+          "Apakah perangkat dokumentasi siap?",
+          "Apakah penyimpanan dan backup file tersedia?"
+        ]
+      },
+      {
+        id: "perkap",
+        kode: "PERKAP",
+        nama: "D. Perlengkapan",
+        koordinator: "Hanif Fathur Rohman",
+        questions: [
+          "Apakah peminjaman ruangan sudah dikonfirmasi?",
+          "Apakah meja, kursi, dan layout ruangan sudah ditentukan?",
+          "Apakah mic, speaker, kabel XLR, HDMI, terminal listrik, dan proyektor tersedia?",
+          "Apakah perlengkapan cadangan tersedia?",
+          "Apakah gladi teknis sudah dijadwalkan?"
+        ]
+      },
+      {
+        id: "konsumsi",
+        kode: "KONSUMSI",
+        nama: "E. Konsumsi",
+        koordinator: "Putri Rahma Wati",
+        questions: [
+          "Berapa jumlah peserta dan panitia final?",
+          "Apakah menu dan vendor sudah ditentukan?",
+          "Berapa anggaran konsumsi?",
+          "Kapan makanan dikirim?",
+          "Siapa PIC distribusi?",
+          "Apakah air minum dan konsumsi cadangan tersedia?"
+        ]
+      },
+      {
+        id: "ti",
+        kode: "TI & AV",
+        nama: "F. TI & AV",
+        koordinator: "Divisi TI HIPMI PT",
+        questions: [
+          "Apakah website dan portal berfungsi?",
+          "Apakah spreadsheet tersinkronisasi?",
+          "Apakah layar sidang dan timer berfungsi?",
+          "Apakah laptop, proyektor, audio, dan jaringan sudah diuji?",
+          "Apakah backup offline tersedia?",
+          "Siapa operator teknis saat hari H?"
+        ]
+      }
+    ],
+    meetings: [
+      {
+        id: "MTG-01",
+        judul: "Rapat Koordinasi Persiapan MUBES HIPMI PT 2026",
+        tanggal: "2026-12-09",
+        waktu: "19.30 WIB",
+        lokasi: "Online / Ruang Sekretariat",
+        status: "Terjadwal",
+        peserta: "Ketua Pelaksana, Sekretaris, Bendahara, Steering Committee, Seluruh Koordinator Divisi",
+        koordinatorHadir: ["Syifa (Acara)", "Cindy (Humas)", "Devfan (PDD)", "Hanif (Perkap)", "Putri (Konsumsi)", "TI & AV"],
+        activeAgendaIndex: 0,
+        agendas: [
+          {
+            id: "AG-01",
+            divisiId: "sekre_bendum",
+            judul: "Sekretaris & Bendahara — Administrasi, Proposal & RAB",
+            pic: "Salumita Ardiana & Nuriyatul Wafiroh (Afi)",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Salum & Afi",
+            tindakLanjutDeadline: "2026-12-12",
+            checklist: [
+              { q: "Apakah kelengkapan dokumen administrasi sudah lengkap?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah validasi proposal dan surat-surat resmi sudah selesai?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Bagaimana status pengesahan RAB?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah seluruh bukti transaksi terdokumentasi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah format notulensi dan berita acara sidang sudah siap?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Bagaimana mekanisme rekap realisasi anggaran?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          },
+          {
+            id: "AG-02",
+            divisiId: "acara",
+            judul: "Divisi Acara & Persidangan — Rundown, Pleno I–IV & Tatib",
+            pic: "Aulia Nurussyifa / Syifa",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Syifa",
+            tindakLanjutDeadline: "2026-12-14",
+            checklist: [
+              { q: "Apakah rundown final sudah selesai?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah alur empat sidang pleno sudah jelas?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Siapa MC, moderator, presidium, dan notulis?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah tata tertib sidang sudah siap?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah sembilan materi LPJ sudah dijadwalkan?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah draft AD/ART, PPO, dan ketetapan tersedia?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah skenario keterlambatan atau deadlock sudah disiapkan?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          },
+          {
+            id: "AG-03",
+            divisiId: "humas",
+            judul: "Divisi Humas — Konfirmasi Peserta & Info Internal",
+            pic: "Cindy Dwi Cahyaningsih",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Cindy",
+            tindakLanjutDeadline: "2026-12-13",
+            checklist: [
+              { q: "Apakah daftar peserta sudah lengkap?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Berapa orang yang sudah mengonfirmasi kehadiran?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Siapa yang belum memberikan konfirmasi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah informasi waktu dan lokasi sudah disampaikan?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah komunikasi antarpanitia dan pengurus berjalan?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          },
+          {
+            id: "AG-04",
+            divisiId: "pdd",
+            judul: "Divisi PDD — Desain, Materi Visual & Dokumentasi",
+            pic: "M. Devfan Adefrid Sutopo",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Devfan",
+            tindakLanjutDeadline: "2026-12-15",
+            checklist: [
+              { q: "Apakah desain kebutuhan acara sudah selesai?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah materi presentasi dan visual sidang tersedia?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Siapa PIC dokumentasi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah perangkat dokumentasi siap?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah penyimpanan dan backup file tersedia?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          },
+          {
+            id: "AG-05",
+            divisiId: "perkap",
+            judul: "Divisi Perlengkapan — Izin Ruang, Layout & Audio",
+            pic: "Hanif Fathur Rohman",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Hanif",
+            tindakLanjutDeadline: "2026-12-15",
+            checklist: [
+              { q: "Apakah peminjaman ruangan sudah dikonfirmasi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah meja, kursi, dan layout ruangan sudah ditentukan?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah mic, speaker, kabel XLR, HDMI, terminal listrik, dan proyektor tersedia?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah perlengkapan cadangan tersedia?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah gladi teknis sudah dijadwalkan?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          },
+          {
+            id: "AG-06",
+            divisiId: "konsumsi",
+            judul: "Divisi Konsumsi — Kuota Final, Vendor & Distribusi",
+            pic: "Putri Rahma Wati",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Putri",
+            tindakLanjutDeadline: "2026-12-15",
+            checklist: [
+              { q: "Berapa jumlah peserta dan panitia final?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah menu dan vendor sudah ditentukan?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Berapa anggaran konsumsi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Kapan makanan dikirim?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Siapa PIC distribusi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah air minum dan konsumsi cadangan tersedia?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          },
+          {
+            id: "AG-07",
+            divisiId: "ti",
+            judul: "Divisi TI & AV — Portal, Layar Sidang & Backup Offline",
+            pic: "Divisi TI HIPMI PT",
+            status: "BELUM DIBAHAS",
+            catatan: "",
+            kendala: "",
+            keputusan: "",
+            tindakLanjutPic: "Divisi TI",
+            tindakLanjutDeadline: "2026-12-18",
+            checklist: [
+              { q: "Apakah website dan portal berfungsi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah spreadsheet tersinkronisasi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah layar sidang dan timer berfungsi?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah laptop, proyektor, audio, dan jaringan sudah diuji?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Apakah backup offline tersedia?", status: "BELUM DIBAHAS", catatan: "" },
+              { q: "Siapa operator teknis saat hari H?", status: "BELUM DIBAHAS", catatan: "" }
+            ]
+          }
+        ]
+      }
+    ],
+    decisions: [
+      { id: "DEC-01", nomor: "KEP-001/MUBES/XII/2026", tanggal: "2026-12-08", kategori: "Operasional", topik: "Penetapan Jadwal, Lokasi & Sifat Acara", hasil: "MUBES dilaksanakan Sabtu, 19 Desember 2026 (08.00–17.30 WIB) di Ruang Kelas Connecting secara internal tanpa tamu eksternal.", pic: "Yossika Putra Erlangga", deadline: "2026-12-09", status: "Selesai", catatan: "Sudah diterapkan di seluruh halaman web." },
+      { id: "DEC-02", nomor: "KEP-002/MUBES/XII/2026", tanggal: "2026-12-09", kategori: "Operasional", topik: "Finalisasi Susunan Kepanitiaan 5+1 Divisi", hasil: "Struktur panitia resmi ditetapkan dengan koordinator Acara (Syifa), Humas (Cindy), PDD (Devfan), Perlengkapan (Hanif), Konsumsi (Putri), dan TI & AV.", pic: "Yossika Putra Erlangga", deadline: "2026-12-09", status: "Selesai", catatan: "Sudah disinkronkan ke portal dan proposal." },
+      { id: "DEC-03", nomor: "KEP-003/MUBES/XII/2026", tanggal: "2026-12-09", kategori: "Anggaran", topik: "Validasi Final RAB & Kuota Konsumsi", hasil: "Menunggu konfirmasi jumlah pasti peserta internal (estimasi 51 orang) untuk mengunci RAB konsumsi Rp 800.000.", pic: "Nuriyatul Wafiroh (Afi) & Putri", deadline: "2026-12-13", status: "Belum Dikerjakan", catatan: "Wajib dibahas di rapat koordinasi." }
+    ],
+    riskRegister: [
+      { id: "RSK-01", risiko: "Sidang molor", kategori: "Persidangan", kemungkinan: 4, dampak: 4, pic: "Aulia Nurussyifa / Syifa", rencanaCadangan: "Terapkan timekeeper ketat per sesi LPJ (maks 10 menit) dan potong jeda non-esensial.", status: "Mitigasi Aktif" },
+      { id: "RSK-02", risiko: "Deadlock persidangan", kategori: "Persidangan", kemungkinan: 3, dampak: 5, pic: "Steering Committee & Presidium", rencanaCadangan: "Skors sidang 5–10 menit untuk lobi informal antar fraksi yang dipimpin SC.", status: "Terpantau" },
+      { id: "RSK-03", risiko: "Materi LPJ belum masuk", kategori: "Substansi", kemungkinan: 4, dampak: 4, pic: "Kepala Bidang & Sekretaris", rencanaCadangan: "Tagih H-4 via WhatsApp; wajib kumpul template ringkas 1 hari sebelum H-3.", status: "Mitigasi Aktif" },
+      { id: "RSK-04", risiko: "Dokumen ketetapan belum siap", kategori: "Administrasi", kemungkinan: 3, dampak: 5, pic: "Salumita Ardiana & Acara", rencanaCadangan: "Siapkan draf konsideran dan template ketetapan H-3 agar tinggal isi klausul saat pleno.", status: "Terpantau" },
+      { id: "RSK-05", risiko: "Proyektor atau listrik bermasalah", kategori: "Teknis", kemungkinan: 2, dampak: 5, pic: "Hanif Fathur Rohman & TI", rencanaCadangan: "Koordinasi Sarpras kampus untuk genset/teknisi dan siapkan kabel HDMI & terminal cadangan.", status: "Terpantau" },
+      { id: "RSK-06", risiko: "Mic atau audio tidak berfungsi", kategori: "Teknis", kemungkinan: 3, dampak: 4, pic: "Hanif Fathur Rohman & TI", rencanaCadangan: "Sediakan baterai AA/AAA cadangan, mic kabel cadangan, dan speaker portabel.", status: "Terpantau" },
+      { id: "RSK-07", risiko: "Peserta tidak memenuhi kuorum", kategori: "Persidangan", kemungkinan: 3, dampak: 5, pic: "Cindy Dwi Cahyaningsih & Acara", rencanaCadangan: "Broadcast pengingat H-2 & H-1 pagi; terapkan mekanisme skors kuorum sesuai AD/ART/Tatib.", status: "Mitigasi Aktif" },
+      { id: "RSK-08", risiko: "Konsumsi terlambat", kategori: "Logistik", kemungkinan: 3, dampak: 3, pic: "Putri Rahma Wati", rencanaCadangan: "Kunci jam pengantaran vendor 1 jam sebelum ISHOMA (11.00 WIB) dan siapkan kontak cadangan.", status: "Terpantau" },
+      { id: "RSK-09", risiko: "Perlengkapan tidak tersedia", kategori: "Logistik", kemungkinan: 2, dampak: 4, pic: "Hanif Fathur Rohman", rencanaCadangan: "Checklist peminjaman sarpras diselesaikan H-5 dan cek ulang fisik saat gladi bersih H-1.", status: "Terpantau" },
+      { id: "RSK-10", risiko: "Kehilangan dokumen", kategori: "Administrasi", kemungkinan: 2, dampak: 5, pic: "Salumita Ardiana", rencanaCadangan: "Simpan ganda fisik dalam map arsiparis + backup digital JSON/PDF di cloud & flashdisk.", status: "Terpantau" },
+      { id: "RSK-11", risiko: "Kendala jaringan dan website", kategori: "Teknis", kemungkinan: 3, dampak: 3, pic: "Divisi TI HIPMI PT", rencanaCadangan: "Portal mendukung mode lokal/offline browser; siapkan hotspot cadangan dan file slide lokal.", status: "Terpantau" }
+    ],
+    reminders: [
+      { id: "REM-10", label: "H-10", targetDate: "2026-12-09", nama: "Validasi progres seluruh divisi dan data peserta", pic: "Ketua Pelaksana & Humas", status: "Berjalan", tindakanBerikutnya: "Pimpin rapat sinkronisasi & kunci daftar peserta internal.", catatan: "" },
+      { id: "REM-07", label: "H-7", targetDate: "2026-12-12", nama: "Finalisasi rundown, perlengkapan, dan anggaran", pic: "Acara, Perkap & Bendahara", status: "Belum dimulai", tindakanBerikutnya: "Pastikan rundown 4 pleno, daftar alat sarpras, dan draf RAB disetujui.", catatan: "" },
+      { id: "REM-05", label: "H-5", targetDate: "2026-12-14", nama: "Konfirmasi vendor, konsumsi, dan peminjaman ruang", pic: "Konsumsi, Humas & Perkap", status: "Belum dimulai", tindakanBerikutnya: "Kunci vendor katering & terima surat izin Ruang Kelas Connecting.", catatan: "" },
+      { id: "REM-03", label: "H-3", targetDate: "2026-12-16", nama: "Finalisasi LPJ, materi sidang, dan dokumen ketetapan", pic: "Sekretaris, Acara & 9 Kadep", status: "Belum dimulai", tindakanBerikutnya: "Kumpulkan seluruh file LPJ & draf konsideran ke operator TI.", catatan: "" },
+      { id: "REM-02", label: "H-2", targetDate: "2026-12-17", nama: "Gladi bersih dan simulasi teknis", pic: "Acara, Perkap, PDD & TI", status: "Belum dimulai", tindakanBerikutnya: "Uji proyektor, mic, layar sidang, dan simulasi alur pleno.", catatan: "" },
+      { id: "REM-01", label: "H-1", targetDate: "2026-12-18", nama: "Pengecekan seluruh kebutuhan dan briefing panitia", pic: "Ketua Pelaksana & Seluruh Koor", status: "Belum dimulai", tindakanBerikutnya: "Pastikan backdrop terpasang, logistik masuk ruang, dan briefing final.", catatan: "" },
+      { id: "REM-00", label: "H-0", targetDate: "2026-12-19", nama: "Operasional hari pelaksanaan MUBES 2026", pic: "Seluruh Panitia & Presidium", status: "Belum dimulai", tindakanBerikutnya: "Buka registrasi 08.00 WIB di Ruang Kelas Connecting & kontrol via D-Day Center.", catatan: "" }
+    ],
+    dDayControls: [
+      { id: "DD-01", bagian: "1. Registrasi dan presensi", pic: "Cindy & Syifa", status: "Belum Dimulai", catatan: "Siapkan daftar hadir & pantau kuorum pembukaan.", updatedAt: "-" },
+      { id: "DD-02", bagian: "2. Kesiapan ruangan", pic: "Hanif Fathur Rohman", status: "Belum Dimulai", catatan: "Ruang Kelas Connecting, layout meja presidium, AC & kebersihan.", updatedAt: "-" },
+      { id: "DD-03", bagian: "3. Kesiapan peralatan", pic: "Hanif & Divisi TI", status: "Belum Dimulai", catatan: "Mic, speaker, proyektor, kabel HDMI, terminal listrik & palu sidang.", updatedAt: "-" },
+      { id: "DD-04", bagian: "4. Monitoring rundown live", pic: "Aulia Nurussyifa / Syifa", status: "Belum Dimulai", catatan: "Terintegrasi dengan sesi aktif pada Layar Sidang (sidang.html).", updatedAt: "-" },
+      { id: "DD-05", bagian: "5. Monitoring empat sidang pleno", pic: "Acara & Presidium", status: "Belum Dimulai", catatan: "Pleno I (Tatib), Pleno II (LPJ), Pleno III (Komisi), Pleno IV (Ketetapan).", updatedAt: "-" },
+      { id: "DD-06", bagian: "6. Monitoring LPJ sembilan departemen", pic: "Ketua Pelaksana & Kabid", status: "Belum Dimulai", catatan: "Pantau progres presentasi & pengesahan 9 unit resmi.", updatedAt: "-" },
+      { id: "DD-07", bagian: "7. Monitoring konsumsi", pic: "Putri Rahma Wati", status: "Belum Dimulai", catatan: "Kedatangan katering jam 11.00 WIB, distribusi ISHOMA & air minum.", updatedAt: "-" },
+      { id: "DD-08", bagian: "8. Monitoring dokumentasi", pic: "M. Devfan Adefrid Sutopo", status: "Belum Dimulai", catatan: "Foto pembukaan, sesi sidang, serah terima dokumen & backup file.", updatedAt: "-" },
+      { id: "DD-09", bagian: "9. Isu dan keputusan mendadak", pic: "Yossika Putra Erlangga", status: "Belum Dimulai", catatan: "Catat kendala lapangan dan eskalasi keputusan cepat.", updatedAt: "-" },
+      { id: "DD-10", bagian: "10. Penutupan dan pengarsipan", pic: "Salumita Ardiana", status: "Belum Dimulai", catatan: "Penandatanganan berita acara, ketetapan MUBES & serah terima ruang.", updatedAt: "-" }
+    ],
+    dataValidations: [
+      { id: "DV-01", item: "Tema proposal vs Tema halaman utama", detailDokumen: "Proposal mencantumkan 'Navigating Synergy: Melahirkan Pemimpin Pengusaha Muda yang Adaptif, Akuntabel, dan Berkelanjutan', sedangkan halaman utama mencantumkan 'Estafet Wirausaha Muda Berintegritas'.", status: "PERLU KONFIRMASI", pihakBerwenang: "Ketua Pelaksana & Steering Committee", catatan: "Putuskan apakah tema utama tunggal atau sub-tema resmi keduanya." },
+      { id: "DV-02", item: "Istilah Medkraf pada proposal vs PDD pada website", detailDokumen: "Proposal & struktur kabinet memakai istilah Medkraf (Media Kreatif), sedangkan portal panitia memakai PDD (Media Kreatif & Dokumentasi).", status: "SESUAI", pihakBerwenang: "Ketua Pelaksana & Koor PDD", catatan: "Keduanya merujuk tim yang sama (Devfan, Najla, Zahra); sudah ditandai sebagai 'PDD / Medkraf'." },
+      { id: "DV-03", item: "Fungsi keamanan dan medis dalam mitigasi proposal", detailDokumen: "Mitigasi proposal mencantumkan pengawasan akses pintu, P3K, obat maag, dan APAR; penugasan operasionalnya dibagi antara Humas (P3K/akses) dan Perkap (kelistrikan/ruang).", status: "PERLU KONFIRMASI", pihakBerwenang: "Koor Humas (Cindy) & Koor Perkap (Hanif)", catatan: "Pastikan PIC kotak P3K dan pengawasan pintu masuk ruang kelas." },
+      { id: "DV-04", item: "RAB Rp 800.000 berstatus rancangan awal", detailDokumen: "Anggaran Rp 800.000 (makan siang 51 orang + kesekretariatan + banner + operasional) masih berstatus rancangan awal menunggu pengesahan final.", status: "PERLU KONFIRMASI", pihakBerwenang: "Bendahara Panitia (Afi) & Kemahasiswaan", catatan: "Jangan dikunci sebelum konfirmasi akhir Kemahasiswaan & kuota peserta." },
+      { id: "DV-05", item: "Status LPJ sembilan departemen", detailDokumen: "Progres LPJ 9 departemen di portal saat ini masih berupa draf/simulasi awal dan belum seluruhnya final.", status: "PERLU KONFIRMASI", pihakBerwenang: "Kepala Bidang & 9 Kepala Departemen", catatan: "Target pengumpulan draf final H-3 (16 Des 2026)." },
+      { id: "DV-06", item: "Estimasi peserta 51 orang", detailDokumen: "Target peserta internal tercantum estimasi 51 orang (panitia & pengurus internal tanpa tamu eksternal).", status: "PERLU KONFIRMASI", pihakBerwenang: "Koor Humas (Cindy) & Sekretaris (Salum)", catatan: "Cocokkan jumlah pasti untuk kuorum sidang dan pemesanan kotak makan siang." }
+    ],
+    postEvent: {
+      evaluasiPelaksanaan: "",
+      rekapPresensi: "Target: 51 Orang Internal (Belum diisi hari-H)",
+      laporanKetua: "",
+      rekomendasiBerikutnya: ""
+    }
   }
 };
 

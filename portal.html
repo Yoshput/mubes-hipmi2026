@@ -451,6 +451,7 @@
     <div class="controls-right">
       <label for="roleSelector" style="font-size:0.76rem; color:var(--text-secondary);">Role:</label>
       <select id="roleSelector" onchange="changeRole(this.value)"></select>
+      <a href="ketua.html" id="execCenterNavBtn" class="btn btn-primary" title="Executive Control Center (Mode Ketua)"><i data-lucide="shield-check" style="width:16px;height:16px;"></i><span class="btn-label">Mode Ketua</span></a>
       <a href="presentation.html" class="btn btn-gold" title="Mode Presentasi"><i data-lucide="presentation" style="width:16px;height:16px;"></i><span class="btn-label">Presentasi</span></a>
       <a href="mubes-hipmi.html" class="btn" title="Website Publik"><i data-lucide="globe" style="width:16px;height:16px;"></i><span class="btn-label">Publik</span></a>
     </div>
@@ -883,9 +884,10 @@
 
     function updateResetButtonAccess() {
       const btn = document.getElementById('resetPortalBtn');
-      if (!btn) return;
       const allowed = currentRole === 'admin' || currentRole === 'ketua_pelaksana';
-      btn.style.display = allowed ? 'inline-flex' : 'none';
+      if (btn) btn.style.display = allowed ? 'inline-flex' : 'none';
+      const execBtn = document.getElementById('execCenterNavBtn');
+      if (execBtn) execBtn.style.display = allowed ? 'inline-flex' : 'none';
     }
 
     function getRoleObj() {
